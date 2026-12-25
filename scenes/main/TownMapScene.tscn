@@ -45,7 +45,7 @@ scale = Vector2(2.5, 2.5)
 position = Vector2(5056, 2944)
 
 [node name="StudentID" parent="." unique_id=653469270 instance=ExtResource("3_pickup")]
-position = Vector2(6048, 3040)
+position = Vector2(6048, 3008)
 scale = Vector2(1.2, 1.2)
 item_name = "Student_ID"
 
@@ -57,7 +57,7 @@ plant_name = "茶梯田"
 plant_description = "這裡曾有台灣第一座製茶示範工廠，文山包種茶冠軍就出自這裡。民國64年全國競賽，石碇茶農大獲全勝。"
 
 [node name="Info_School" parent="." unique_id=483901000 instance=ExtResource("10_sign")]
-position = Vector2(5888, 3072)
+position = Vector2(5760, 3008)
 scale = Vector2(0.28264666, 0.3011016)
 sign_title = "永安國小"
 sign_description = "1997年停招，最後一屆只有7個學生。

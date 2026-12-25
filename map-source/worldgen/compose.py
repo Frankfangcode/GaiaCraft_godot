@@ -163,17 +163,18 @@ def painted(fn):
 # ---------------- 茶園（一圈一圈）、山路、駁坎、護欄
 import terrain as TR
 import signs as SG
+import mosaic as MO
 
 tea_field = L.tea | L.terrace
 painted(lambda rgb: TR.paint_tea(rgb, L.tea))
 painted(lambda rgb: TR.paint_terraces(rgb, L.terrace, L.TERRACE_CENTER))
-painted(lambda rgb: [TR.stone_steps(rgb, *a) for a in ((196.4, 94.4, 97.6), (196.4, 89.2, 91.6), (182.2, 97.0, 98.0), (183.2, 100.6, 102.4))])
+painted(lambda rgb: [TR.stone_steps(rgb, *a) for a in ((196.4, 94.4, 97.6), (196.4, 89.2, 91.6), (182.2, 95.9, 98.0), (183.2, 100.6, 102.4))])
 WD.block |= tea_field
 WD.reserved |= binary_dilation(tea_field, iterations=1)
 
 HW_PX, LANE_PX, PAVE_PX = painted(TR.paint_roads)
 WAY = L.road | L.lane | L.pulloff
-_busy = P.up(binary_dilation(L.paths, iterations=1) | L.clearings | L.plaza | L.school_yard | L.pulloff | L.beach) | binary_dilation(WPX, iterations=6) | HW_PX | LANE_PX
+_busy = P.up(binary_dilation(L.paths, iterations=1) | L.clearings | L.plaza | L.school_yard | L.pulloff | L.beach | L.rect(170, 95, 194, 98)) | binary_dilation(WPX, iterations=6) | HW_PX | LANE_PX
 WALL_PX, RAIL_PX = painted(lambda rgb: TR.walls_and_rails(rgb, _busy))
 
 
@@ -295,16 +296,18 @@ sign('zhitan', '直潭', 147, 92, 'blue', 'sign_zhitan')
 anchor('food_cart', 151, 93)
 # ---- 直潭：照原本那張手繪地圖（assets/maps/TownMap.jpeg）的相對位置，1 格對 1 格放
 #      學校在左上、門口石階接馬路；水塔和藍屋頂小屋在牆的左邊；老房子、攤位、水井在牆的正後方；茶莊在牆的右邊，上面一小片茶園
-WD.put('old_school', 180.5, 93, foot=(23, 3), kind='house', fade=True, wtex=OLD + 'town_school_banyan.png', tag='school')
-WD.put('School_Basketball_Net_1', 191.5, 96, foot=(2, 1), fade=True)
-WD.put('School_Flag_1', 186.5, 94, foot=(1, 1), fade=True)
-WD.put(TL.CUSTOM + 'SchoolBell.png', 177, 95, foot=(1, 1), fade=True, tag='school_bell',
+WD.put('old_school', 180.5, 92, foot=(23, 3), kind='house', fade=True, wtex=OLD + 'town_school_banyan.png', tag='school')
+WD.put('School_Basketball_Net_1', 191.5, 95, foot=(2, 1), fade=True)
+WD.put('School_Flag_1', 186.5, 93, foot=(1, 1), fade=True)
+WD.put(TL.CUSTOM + 'SchoolBell.png', 177, 94, foot=(1, 1), fade=True, tag='school_bell',
        im=pix(img(TL.CUSTOM + 'SchoolBell.png'), 40, (22, 36)),
        info=story('school_bell'), script='res://scripts/story/SchoolBell.gd', vars=dict(stamp_id='school_bell'))
-anchor('school_sign', 184, 96)
-anchor('student_id', 189, 95)
-for x in (171.5, 174, 176.5, 179, 186, 188.5, 191):
-    WD.put('Garden_Bush_%d' % (9 + int(x) % 7), x, 97, foot=(1, 1), kind='bush', reserve=0, sway=0.3)
+anchor('school_sign', 180, 94)
+anchor('student_id', 189, 94)
+# 校舍下面坡道的擋土牆：五塊馬賽克用彩色的線串起來（mosaic.py；題材照遊客照片，構圖重畫）
+WD.put('mosaic_wall_left', 176.5, 97, foot=(8, 2), wtex=MO.wall_left(), hires=True, tag='mosaic_left', info=story('mosaic_left'), shadow=False, vars=dict(prompt_clear=82.0), dx=3)
+WD.put('mosaic_wall_right', 188.5, 97, foot=(10, 2), wtex=MO.wall_right(L.lake), hires=True, tag='mosaic_right', info=story('mosaic_right'), shadow=False, vars=dict(prompt_clear=82.0))
+WD.put('Garden_Bush_12', 171.6, 96, foot=(1, 1), kind='bush', reserve=0, sway=0.3)
 WD.put('old_signpost', 194, 96, foot=(1, 1), wtex=OLD + 'town_signpost.png', hires=True)
 # 牆與牆後面的村子
 WD.put('old_lost_village_wall', 194.8, 108, foot=(21, 3), wtex=OLD + 'lost_village_wall.png', tag='lost_village_wall', hires=True)

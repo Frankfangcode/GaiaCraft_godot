@@ -183,6 +183,10 @@ func run() -> void:
 	var things := scene.get_node("MapLayered/Props")
 	var wall: Vector2 = things.get_node("lost_village_wall").position
 	check(here.school.y < wall.y and here.school.x < wall.x, "the school is up and left of the lost village wall")
+	for side in ["mosaic_left", "mosaic_right"]:
+		var mosaic: Node2D = things.get_node(side)
+		check(mosaic.position.y > here.school.y and mosaic.position.y < wall.y and absf(mosaic.position.x - here.school.x) < 420.0, "%s is on the retaining wall just below the school" % side)
+		check(mosaic.info_description.length() > 20, "%s can be read" % side)
 	check(here.tea_hill.y < here.school.y and here.tea_hill.x > here.school.x, "the tea hill is up and right of the school")
 	check(things.get_node("tea_farmstead").position.y < here.school.y and scene.get_node("TeaGrandma").position.distance_to(things.get_node("tea_farmstead").position) < 320.0, "the farmhouse and the tea grandma are on the tea hill")
 	check(things.get_node("town_tea_shop").position.x > wall.x and things.get_node("tower_hut").position.x < wall.x, "tea shop right of the wall, water tower left")

@@ -5,6 +5,8 @@ const FieldTheme = preload("res://scripts/FieldTheme.gd")
 @export var info_title: String = ""
 @export_multiline var info_description: String = ""
 @export var zone_margin := 48.0
+## 牆上有圖的物件：提示要讓出這個高度，不要蓋住圖（0 = 不讓）
+@export var prompt_clear := 0.0
 
 var can_interact := false
 var _prompt: Label
@@ -64,6 +66,8 @@ func _process(delta: float) -> void:
 	# Anchor near the approached edge; roofs and distant object origins cannot hide the hint.
 	var point := interaction_point(_player.global_position)
 	_prompt.global_position = point + Vector2(-_prompt.size.x * 0.5, -44)
+	if prompt_clear > 0.0:
+		_prompt.global_position.y = minf(_prompt.global_position.y, global_position.y - prompt_clear - _prompt.size.y)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not can_interact or _busy or DialogueManager.is_active or SceneChanger.is_transitioning:
