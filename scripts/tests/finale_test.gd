@@ -99,7 +99,7 @@ func run() -> void:
 	qm.stage = 0
 	var sound = root.get_node("Soundscape")
 	check(sound._players.size() == 4 and sound._steps.grass.size() == 3, "soundscape assets loaded")
-	check(sound._near(Vector2(1600, 3400), "w", 8) > 0.5, "lake is audible from the pier")
+	check(sound._near(scene.get_node("WaterGauge").position, "w", 8) > 0.5, "lake is audible from the pier")
 
 	atmo._auto_quality = true
 	for i in range(20):
@@ -110,7 +110,7 @@ func run() -> void:
 
 	var saver = root.get_node("SaveGame")
 	check(saver.resume_position({"scene": saver.TOWN, "position": [99, 99]}) == saver.TOWN_SPAWN, "saves from the old map resume at the spawn")
-	check(saver.resume_position({"scene": saver.TOWN, "map": saver.MAP_REV, "position": [1696, 3200]}) == Vector2(1696, 3200), "current saves keep their position")
+	check(saver.resume_position({"scene": saver.TOWN, "map": saver.MAP_REV, "position": [5504, 3200]}) == Vector2(5504, 3200), "current saves keep their position")
 	check(saver.TOWN_SPAWN == scene.get_node("Player").position, "fallback matches the real spawn")
 
 	print("== 支線互動點與護照")
@@ -169,7 +169,46 @@ func run() -> void:
 		check(book._body.get_child_count() >= 1, "handbook tab builds: " + tab)
 		if _english:
 			_no_chinese(book._root, "handbook/" + tab)
-	check(book._minimap() != null and book._minimap().get_width() == 160, "minimap texture built from the surface map")
+	check(book._minimap() != null and book._minimap().get_width() == 222 * 3, "handbook map picture covers the whole map")
+	# 地名：照真實位置、每個都站得上去、走過才能直接過去
+	var places = load("res://scripts/maps/Places.gd")
+	var here := {}
+	for p in places.LIST:
+		here[p.id] = places.at(p.id)
+		check(places.at(p.id) != Vector2.INF and saver.safe_position(player, places.at(p.id)) == places.at(p.id), "place %s is a free tile" % p.id)
+	check(here.shuidiliao.y < here.zhitan.y and here.shuidiliao.x > here.zhitan.x, "Shuidiliao is up on the highway, north-east of Zhitan")
+	check(here.bagua.x < here.tutan.x and here.tutan.x < here.zhitan.x, "west to east: tea garden, Tutan, Zhitan")
+	check(here.entrance.y < here.tushitou.y and here.tushitou.y < here.qiandao.y and here.qiandao.y < here.bagua.y, "Tutan Road runs downhill past both lookouts")
+	check(not places.visited("bagua"), "unvisited place")
+	qm.set_flag("been_bagua")
+	await root.get_node("SceneChanger").travel(player, here.bagua)
+	check(player.global_position == here.bagua, "travel moves the player to a visited place")
+	await root.get_node("SceneChanger").travel(player, saver.TOWN_SPAWN)
+	check(player.global_position == saver.TOWN_SPAWN, "and back")
+	book._show("map")
+	await process_frame
+	await process_frame
+	var view: Control = book._body.get_child(book._body.get_child_count() - 1)
+	var go: Button = view.get_child(0)
+	for spec in [["bagua", true], ["shuidiliao", false]]:
+		var tap := InputEventMouseButton.new()
+		tap.button_index = MOUSE_BUTTON_LEFT
+		tap.pressed = true
+		tap.position = view._to_map(places.at(spec[0]))
+		view._gui_input(tap)
+		check(view.chosen == spec[0] and go.visible == spec[1], "tapping a place name offers travel only after visiting (%s)" % spec[0])
+	var again := InputEventMouseButton.new()
+	again.button_index = MOUSE_BUTTON_LEFT
+	again.pressed = true
+	again.position = view._to_map(places.at("bagua"))
+	view._gui_input(again)
+	go.pressed.emit()
+	check(not book.is_open, "travel closes the handbook")
+	await create_timer(1.2).timeout
+	check(player.global_position == here.bagua and not root.get_node("SceneChanger").is_transitioning, "the map button really goes there")
+	await root.get_node("SceneChanger").travel(player, saver.TOWN_SPAWN)
+	book.open("settings")
+	await process_frame
 	book.close()
 	await process_frame
 	check(not book.is_open and not paused, "handbook closes and resumes")

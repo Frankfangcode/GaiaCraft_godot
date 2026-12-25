@@ -6,8 +6,8 @@ const KEY := "yongan.adventure.v1"
 const TOWN := "res://scenes/main/TownMapScene.tscn"
 const WATER := "res://scenes/main/WatermapScene.tscn"
 ## 大地圖重做過就換一個代號：舊存檔的進度照舊，只有人回到出生點，才不會卡進新的牆裡
-const MAP_REV := "world-v2"
-const TOWN_SPAWN := Vector2(320, 1696)
+const MAP_REV := "yongan-geo-v1"
+const TOWN_SPAWN := Vector2(4928, 2944)      # 直潭；要和 worldgen 的 spawn 一樣（finale_test 會檢查）
 var session_active := false
 var snapshot := {}
 var status := ""
@@ -96,7 +96,7 @@ func start_new() -> void:
 	session_active = true
 	Journey.reset()
 	_apply({})
-	await SceneChanger.change_scene(TOWN, Vector2(320, 1696))
+	await SceneChanger.change_scene(TOWN, TOWN_SPAWN)
 	_restoring = false
 	_last_json = ""
 	save_now()
@@ -196,4 +196,4 @@ func safe_position(player: CharacterBody2D, wanted: Vector2) -> Vector2:
 				var point := snapped + Vector2(x, y) * 32
 				if _free(player, point):
 					return point
-	return Vector2(576, 448) if get_tree().current_scene.scene_file_path == WATER else Vector2(320, 1696)
+	return Vector2(576, 448) if get_tree().current_scene.scene_file_path == WATER else TOWN_SPAWN

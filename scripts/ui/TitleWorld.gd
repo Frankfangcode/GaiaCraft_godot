@@ -6,13 +6,8 @@ const MAP := "res://scenes/maps/WorldMap.tscn"
 const LANTERN := preload("res://scripts/story/LakeLantern.gd")
 const GLOW_LIGHTS := 24
 ## [鏡頭起點, 鏡頭終點]
-const VISTAS := [
-	[Vector2(1500, 3120), Vector2(1880, 3260)],
-	[Vector2(1000, 1960), Vector2(1260, 1800)],
-	[Vector2(1500, 860), Vector2(1240, 1040)],
-	[Vector2(2050, 1560), Vector2(2380, 1620)],
-	[Vector2(3300, 1000), Vector2(3160, 1240)],
-]
+## 標題畫面背景的鏡頭路線：[起點, 終點]，由 worldgen 寫進 world_meta.json（vistas）
+var _vistas: Array = []
 const SECONDS := 15.0
 
 var _view: SubViewport
@@ -28,6 +23,8 @@ var _halos: Array = []
 var _night := 0.0
 
 func _ready() -> void:
+	for v in Atmosphere.meta().get("vistas", [[[5216, 3008], [5696, 3328]]]):
+		_vistas.append([Vector2(v[0][0], v[0][1]), Vector2(v[1][0], v[1][1])])
 	stretch = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -107,8 +104,8 @@ func _process(delta: float) -> void:
 	_t += delta
 	if _t >= SECONDS:
 		_t = 0.0
-		_index = (_index + 1) % VISTAS.size()
-	var v: Array = VISTAS[_index]
+		_index = (_index + 1) % _vistas.size()
+	var v: Array = _vistas[_index]
 	_cam.position = (v[0] as Vector2).lerp(v[1], _t / SECONDS)
 	_shade.color.a = maxf(1.0 - _t / 1.4, (_t - SECONDS + 1.2) / 1.2)
 	_shade.visible = _shade.color.a > 0.0

@@ -54,7 +54,7 @@ var _critters: Node
 var _wind_t := 0.0
 var _state := {"ambient": Color.WHITE, "lights": 0.0, "daylight": 1.0, "cloud": 0.1, "mist": 0.0}
 var surface_rows: PackedStringArray = PackedStringArray()
-var surface_origin := Vector2(-16, -656)
+var surface_origin := Vector2(-16, -16)
 var _meta := {}
 var focus := {}             # world_meta.json 的 focus：{sunken: [x, y], turtle_island: [x, y]}
 var _override := -1.0       # 演出暫時借用的時刻（不寫進設定）
@@ -295,7 +295,7 @@ func meta() -> Dictionary:
 		if data is Dictionary:
 			_meta = data
 			surface_rows = PackedStringArray(_meta.get("surface", []))
-			var o = _meta.get("origin", [-16, -656])
+			var o = _meta.get("origin", [-16, -16])
 			surface_origin = Vector2(o[0], o[1])
 			focus = _meta.get("focus", {})
 	return _meta

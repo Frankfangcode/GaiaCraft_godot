@@ -19,7 +19,7 @@ AI 呼叫一律經過 `worker/`（Cloudflare Worker）；**API key 永遠不進�
 - 田野資料只用 `docs/永安的記憶_給叔叔.pdf` 與既有 GDD／EcoData；不可捏造地方史，不確定就說不確定。
 
 ## 主地圖（2026-11 起）
-- `TownMapScene` 的地圖是 `scenes/maps/WorldMap.tscn`（LimeZu 圖塊，160×120 格，每格 32px＝玩家一步）。
+- `TownMapScene` 的地圖是 `scenes/maps/WorldMap.tscn`（LimeZu 圖塊，222×172 格，每格 32px＝玩家一步）；水庫岸線、道路、步道、茶園、地標照真實地理（`map-source/worldgen/geo.py`，資料來自 OpenStreetMap）。
 - 這張圖和 `assets/maps/world/*`、`data/maps/TownMapScene.json` 都由 `map-source/worldgen/` 產生，**不要手改產物**；改 `layout.py`／`compose.py` 再重產，接著跑 `python3 map-source/apply_world_anchors.py` 搬劇情點。
 - 舊的手繪地圖在 `scenes/main/TownMapScene_painted.tscn`（不匯出）。
 

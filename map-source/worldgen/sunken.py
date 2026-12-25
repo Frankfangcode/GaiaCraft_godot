@@ -21,7 +21,7 @@ STONE = (174, 166, 150)
 
 def _g(tx, ty):
     """design tile -> grid art px (centre x, bottom y)."""
-    return int(tx * T + T / 2), (ty + OY + 1) * T
+    return int(tx * T + T / 2), int((ty + OY + 1) * T)
 
 
 def stele_image():
@@ -54,7 +54,7 @@ def draw(can, water, wpx=None):
     D = ImageDraw.Draw(uw)
 
     # --- the old street, running from the stone steps on the beach down into the lake
-    pts = [(42.5, 96), (42.5, 103), (46, 109), (57, 114), (68, 113), (79, 110), (90, 107)]
+    pts = [(163, 99), (163, 105), (160.5, 111), (161, 116), (168, 119), (174, 123.5), (180, 130), (188, 134)]
     px = [(int(x * T + 8), int((y + OY) * T + 8)) for x, y in pts]
     D.line(px, fill=(70, 66, 68, 255), width=40, joint='curve')     # kerb
     D.line(px, fill=ASPH + (255,), width=34, joint='curve')
@@ -67,8 +67,8 @@ def draw(can, water, wpx=None):
             D.line([a_, b_], fill=(206, 170, 70, 255), width=2)
 
     # --- 石階: stone steps going from the sand into the water
-    sx0, sx1 = 41 * T + 2, 44 * T - 2
-    sy0, sy1 = (95 + OY) * T + 8, (102 + OY) * T
+    sx0, sx1 = 162 * T + 2, 165 * T - 2
+    sy0, sy1 = (97 + OY) * T + 4, (104 + OY) * T
     steps = Image.new('RGBA', (W, H))
     SD = ImageDraw.Draw(steps)
     SD.rectangle([sx0 - 3, sy0, sx1 + 2, sy1], fill=(96, 84, 76, 255))
@@ -88,18 +88,18 @@ def draw(can, water, wpx=None):
         return (cx - im.size[0] // 2, by - im.size[1], cx + im.size[0] // 2, by)
 
     boxes = [
-        put('24_Additional_Houses_Japanese_House', 32.5, 115),          # 老學校
-        put('Farmer_House_1', 49, 107),
-        put('24_Additional_Houses_Post_Apocalyptic_House_1', 62, 112, flip=True),
-        put('Farmer_House_2', 74, 107),
-        put(None, 55, 117, im=img(TL.CUSTOM + 'StoneStele.png').resize((44, 54), Image.NEAREST)),
-        put('Tree_Trunk_Oak_Big', 40, 118),
-        put('Camping_Tree_Dead_2', 67, 117),
-        put('Well_Stone', 44, 112),
+        put('24_Additional_Houses_Japanese_House', 153, 112),          # 老學校
+        put('Farmer_House_1', 166.5, 117),
+        put('24_Additional_Houses_Post_Apocalyptic_House_1', 162, 126, flip=True),
+        put('Farmer_House_2', 181, 129),
+        put(None, 171, 128, im=img(TL.CUSTOM + 'StoneStele.png').resize((44, 54), Image.NEAREST)),
+        put('Tree_Trunk_Oak_Big', 152, 117),
+        put('Camping_Tree_Dead_2', 174, 131),
+        put('Well_Stone', 157.5, 116),
     ]
 
     # --- electric poles: drawn whole underwater, then the part above the surface on top
-    poles = [(39.5, 104), (47.5, 115), (58, 109), (69.5, 110), (79, 106)]
+    poles = [(165.6, 104), (162.6, 112), (169, 121.5), (176, 125), (186.5, 131)]
     pole = img(single('City_Props_Electric_Pole_1'))
     tops = []
     for (tx, ty) in poles:
@@ -151,7 +151,7 @@ def draw(can, water, wpx=None):
         CD.arc([cx - 14, wy - 3, cx + 14, wy + 5], 200, 340, fill=(150, 214, 196, 140))
         CD.line([cx - 5, wy, cx + 5, wy], fill=(222, 246, 236, 220))
     # a few fish shadows
-    for (fx, fy) in [(38, 108), (57, 104), (64, 117), (45, 117)]:
+    for (fx, fy) in [(158, 104), (171, 114), (155, 119), (178, 119)]:
         x, y = int(fx * T), int((fy + OY) * T)
         CD.ellipse([x, y, x + 6, y + 2], fill=(28, 84, 80, 150))
         CD.polygon([(x + 6, y + 1), (x + 9, y - 1), (x + 9, y + 3)], fill=(28, 84, 80, 150))
@@ -160,7 +160,7 @@ def draw(can, water, wpx=None):
     y0 = min(b[1] for b in boxes) - 24
     x1 = max(b[2] for b in boxes) + 24
     y1 = max(b[3] for b in boxes) + 24
-    return (x0, max(y0, 0), x1, min(y1, H)), (52, 109)
+    return (x0, max(y0, 0), x1, min(y1, H)), (163, 113)
 
 
 def jade_recolor(can, water):

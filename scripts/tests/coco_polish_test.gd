@@ -54,7 +54,7 @@ func run() -> void:
 	Input.action_press("ui_right")
 	for i in range(60):
 		await physics_frame
-		if player.position.x >= 416.0:
+		if player.position.x >= coco.position.x - 32.0:
 			break
 	Input.action_release("ui_right")
 	while player.is_moving:

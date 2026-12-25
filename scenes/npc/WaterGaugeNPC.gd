@@ -44,10 +44,10 @@ func _simulate() -> void:
 	match pick:
 		0:
 			QuestManager.set_water_level("high")
-			await DialogueManager.say("水位 95%：水滿滿的，台北不缺水；水面下的老村莊完全看不見了。\n（去南邊的沙灘看看水面。）")
+			await DialogueManager.say("水位 95%：水滿滿的，台北不缺水；水面下的老村莊完全看不見了。\n（回到河岸上，看看水面。）")
 		1:
 			QuestManager.set_water_level("mid")
-			await DialogueManager.say("水位 62%：水位偏低。從沙灘往水裡看，隱隱約約看得到屋子的影子。\n再低一點，屋頂就會露出來。")
+			await DialogueManager.say("水位 62%：水位偏低。從河岸往水裡看，隱隱約約看得到屋子的影子。\n再低一點，屋頂就會露出來。")
 		2:
 			QuestManager.set_water_level("low")
 			await DialogueManager.say("水位 35%：老村莊的屋頂、電線桿都清清楚楚。\n阿公會很高興看到老家——可是台北要開始限水了。你希望水位高，還是低？")

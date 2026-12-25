@@ -35,40 +35,40 @@ data_path = "res://data/maps/TownMapScene.json"
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1211361317 instance=ExtResource("1_player")]
-position = Vector2(320, 1696)
+position = Vector2(4928, 2944)
 
 [node name="Grandpa" parent="." unique_id=100000001 instance=ExtResource("7_grandpa")]
-position = Vector2(992, 1984)
+position = Vector2(5024, 2784)
 scale = Vector2(2.5, 2.5)
 
 [node name="Coco" parent="." unique_id=100000002 instance=ExtResource("8_coco")]
-position = Vector2(416, 1760)
+position = Vector2(5056, 2944)
 
 [node name="StudentID" parent="." unique_id=653469270 instance=ExtResource("3_pickup")]
-position = Vector2(2240, 1536)
+position = Vector2(6208, 3328)
 scale = Vector2(1.2, 1.2)
 item_name = "Student_ID"
 
 [node name="Info_TeaTerrace" parent="." unique_id=323150441 instance=ExtResource("6_info")]
-position = Vector2(1472, 1056)
+position = Vector2(1728, 3872)
 scale = Vector2(1.5, 1.5)
 object_texture = ExtResource("91_tea_art")
 plant_name = "茶梯田"
 plant_description = "這裡曾有台灣第一座製茶示範工廠，文山包種茶冠軍就出自這裡。民國64年全國競賽，石碇茶農大獲全勝。"
 
 [node name="Info_School" parent="." unique_id=483901000 instance=ExtResource("10_sign")]
-position = Vector2(1920, 1536)
+position = Vector2(5920, 3392)
 scale = Vector2(0.28264666, 0.3011016)
 sign_title = "永安國小"
 sign_description = "1997年停招，最後一屆只有7個學生。
 碧山村消失後，孩子的笑聲也跟著沉入水底。"
 
 [node name="WaterGauge" parent="." unique_id=390306319 instance=ExtResource("9_gauge")]
-position = Vector2(1696, 3360)
+position = Vector2(5632, 3872)
 
 [node name="FoodCart" parent="." unique_id=675033357 instance=ExtResource("12_cart")]
 visible = false
-position = Vector2(1504, 1856)
+position = Vector2(4832, 2976)
 scale = Vector2(1.2172873, 1.2172873)
 
 [node name="Ambience" type="Node2D" parent="." unique_id=761706742]
@@ -77,68 +77,68 @@ script = ExtResource("90_ambience")
 [node name="WaterTint" type="Sprite2D" parent="." unique_id=1593701983]
 z_index = -9
 texture_filter = 1
-position = Vector2(752, 3072)
+position = Vector2(4608, 3104)
 texture = ExtResource("24_tint")
 centered = false
 script = ExtResource("25_tint_script")
 scale = Vector2(2, 2)
 
 [node name="Turtle_1" parent="." unique_id=1180328963 instance=ExtResource("20_turtle")]
-position = Vector2(1056, 2848)
+position = Vector2(5088, 3040)
 
 [node name="Turtle_2" parent="." unique_id=1967045368 instance=ExtResource("20_turtle")]
-position = Vector2(1312, 2912)
+position = Vector2(5696, 3584)
 species = "sinensis"
 spot_id = "t2"
 
 [node name="Turtle_3" parent="." unique_id=654485050 instance=ExtResource("20_turtle")]
-position = Vector2(1568, 2880)
+position = Vector2(5824, 3712)
 spot_id = "t3"
 
 [node name="Turtle_4" parent="." unique_id=385835440 instance=ExtResource("20_turtle")]
-position = Vector2(1856, 2880)
+position = Vector2(6048, 3840)
 species = "slider"
 spot_id = "t4"
 
 [node name="Turtle_5" parent="." unique_id=1311367806 instance=ExtResource("20_turtle")]
-position = Vector2(2112, 2912)
+position = Vector2(6272, 4032)
 spot_id = "t5"
 
 [node name="Azalea_1" parent="." unique_id=1657130473 instance=ExtResource("21_azalea")]
-position = Vector2(2688, 704)
+position = Vector2(3232, 4256)
 
 [node name="Azalea_2" parent="." unique_id=294700589 instance=ExtResource("21_azalea")]
-position = Vector2(2944, 832)
+position = Vector2(3264, 4480)
 kind = "broadleaf"
 bush_id = "a2"
 
 [node name="Azalea_3" parent="." unique_id=689258966 instance=ExtResource("21_azalea")]
-position = Vector2(3328, 1152)
+position = Vector2(3488, 4768)
 kind = "wulai_bud"
 bush_id = "a3"
 
 [node name="Azalea_4" parent="." unique_id=1314786127 instance=ExtResource("21_azalea")]
-position = Vector2(3392, 1408)
+position = Vector2(3904, 4992)
 kind = "broadleaf"
 bush_id = "a4"
 
 [node name="TrapCage_1" parent="." unique_id=576942653 instance=ExtResource("22_trap")]
-position = Vector2(480, 640)
+position = Vector2(1376, 4352)
 
 [node name="TrapCage_2" parent="." unique_id=1212180250 instance=ExtResource("22_trap")]
-position = Vector2(2304, 384)
+position = Vector2(800, 3968)
 
 [node name="PatrolMember" parent="." unique_id=1647971713 instance=ExtResource("23_patrol")]
-position = Vector2(1472, 800)
+position = Vector2(1376, 4064)
 
 [node name="TeaGrandma" parent="." instance=ExtResource("fin_npc")]
-position = Vector2(1280, 1056)
+position = Vector2(1504, 3872)
 role = "tea_grandma"
 
 [node name="Captain" parent="." instance=ExtResource("fin_npc")]
-position = Vector2(1600, 3360)
+position = Vector2(5536, 3872)
 role = "captain"
 
 [node name="Chairperson" parent="." instance=ExtResource("fin_npc")]
-position = Vector2(2112, 2048)
+position = Vector2(6656, 3424)
 role = "chairperson"

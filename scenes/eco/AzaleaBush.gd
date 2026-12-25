@@ -34,4 +34,4 @@ func interact() -> void:
 		if n >= 4:
 			QuestManager.set_objective("4 叢都看過了。回去告訴阿公：烏來杜鵑開了沒？")
 		else:
-			QuestManager.set_objective("沿著東邊湖岸的草地檢查杜鵑叢（%d/4），看烏來杜鵑開了沒" % n)
+			QuestManager.set_objective("沿著永安景觀步道檢查杜鵑叢（%d/4），看烏來杜鵑開了沒" % n)

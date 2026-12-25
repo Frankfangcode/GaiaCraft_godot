@@ -14,11 +14,8 @@ const SURFACE := {
 }
 
 ## 地圖上的地名（世界座標）
-const PLACES := [
-	[Vector2(1000, 760), "茶梯田"], [Vector2(1720, 1400), "永安國小"], [Vector2(1300, 1800), "土地公廟"], [Vector2(1650, 3010), "南岸沙灘"],
-	[Vector2(3010, 700), "淡蘭古道"], [Vector2(4250, 420), "神龜島"], [Vector2(1680, 3640), "失落的村莊"], [Vector2(2190, 2290), "橘子園"],
-	[Vector2(4100, 2500), "翡翠水庫"], [Vector2(3080, 1130), "老茶廠"],
-]
+const Places = preload("res://scripts/maps/Places.gd")
+const MAP_PICTURE := "res://assets/maps/world/minimap.png"
 
 var is_open := false
 var music_volume := 0.7
@@ -33,7 +30,7 @@ var _detail: Label
 var _tab_buttons := {}
 var _tab := "passport"
 var _was_paused := false
-var _map_tex: ImageTexture
+var _map_tex: Texture2D
 var _map_rows := 0
 
 func _ready() -> void:
@@ -287,12 +284,18 @@ func _describe(st: Dictionary) -> void:
 	_detail.text = text
 
 # ---------------------------------------------------------------- 地圖
-func _minimap() -> ImageTexture:
+func _minimap() -> Texture2D:
 	if _map_tex != null:
 		return _map_tex
+	Atmosphere.meta()
 	var rows: PackedStringArray = Atmosphere.surface_rows
 	if rows.is_empty():
 		return null
+	_map_rows = rows.size()
+	# 整張地圖縮小的樣子；讀不到才用格子顏色拼一張
+	if ResourceLoader.exists(MAP_PICTURE):
+		_map_tex = load(MAP_PICTURE)
+		return _map_tex
 	var w := rows[0].length()
 	var img := Image.create(w, rows.size(), false, Image.FORMAT_RGB8)
 	for y in range(rows.size()):
@@ -320,6 +323,7 @@ func _build_map() -> void:
 	view.set_script(preload("res://scripts/ui/MiniMap.gd"))
 	view.set("texture", tex)
 	view.set("origin", Atmosphere.surface_origin)
+	view.set("cells", Vector2(Atmosphere.surface_rows[0].length(), Atmosphere.surface_rows.size()))
 	var marks: Array = []
 	var player := scene.get_node_or_null("Player") as Node2D
 	if player:
@@ -336,12 +340,34 @@ func _build_map() -> void:
 		elif id is String and not id.is_empty() and not QuestManager.flag("stamp_" + id):
 			marks.append({"pos": node.global_position, "kind": "todo", "name": node.get("info_title")})
 	view.set("marks", marks)
-	view.set("places", PLACES)
+	var spots: Array = []
+	for p in Places.LIST:
+		spots.append({"id": p.id, "pos": Places.at(p.id), "name": p.name, "label": p.label, "been": Places.visited(p.id)})
+	view.set("places", spots)
+	_body.add_child(view)
+	var go := UIKit.button("直接過去", true, 14)
+	go.visible = false
+	go.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	go.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	go.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	go.offset_right = -10
+	go.offset_bottom = -10
+	view.add_child(go)
 	view.connect("picked", func(text: String):
 		_detail.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		_detail.text = text)
-	_body.add_child(view)
-	_detail.text = "綠點是你，黃點是可以聊天的人，白色小點是還沒蓋章的地方。"
+	view.connect("place_picked", func(id: String):
+		var p: Dictionary = Places.by_id(id)
+		GameFeel.play_cue("open")
+		_detail.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_detail.text = "【%s】%s　%s" % [Language.text(p.name), Language.text(p.sub), Language.text("走過了，可以直接過去。" if Places.visited(id) else "還沒去過。先走一趟，之後就可以直接過去。")]
+		go.visible = Places.visited(id)
+		go.set_meta("place", id))
+	go.pressed.connect(func():
+		var there: Vector2 = Places.at(str(go.get_meta("place", "")))
+		close()
+		SceneChanger.travel(player, there))
+	_detail.text = "綠點是你，黃點是可以聊天的人，白色小點是還沒蓋章的地方。點地名，走過的地方可以直接過去。"
 
 # ---------------------------------------------------------------- 設定
 func _row(list: VBoxContainer, text: String) -> HBoxContainer:

@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 		_marker = Node2D.new()
 		_marker.z_index = 90
 		scene.add_child(_marker)
-		_marker.position = Vector2(384, 1760)
+		_marker.position = coco_marker()
 		_marker.draw.connect(func():
 			_marker.draw_arc(Vector2.ZERO, 14, 0, TAU, 32, Color("f4d66a"), 3, true)
 			_marker.draw_circle(Vector2.ZERO, 4, Color("fff3b0")))
@@ -79,6 +79,10 @@ func refresh() -> void:
 	if next != info:
 		info = next
 		changed.emit()
+
+## 教學第一步的金色圓圈：Coco 左邊那一格
+func coco_marker() -> Vector2:
+	return preload("res://scripts/maps/Places.gd").start("coco_marker", Vector2(5024, 2944))
 
 func _step(title: String, objective: String, target_path: String, point := Vector2.ZERO) -> Dictionary:
 	return {"title": title, "objective": objective, "target": target_path, "point": point}
@@ -96,7 +100,7 @@ func resolve() -> Dictionary:
 		return _step("帶故事回家", "返回岸上，把鐵茶罐交給阿公", "TeleportToSurface")
 	match tutorial_step():
 		0:
-			return _step("和 Coco 一起出發 · 1/3", "點前方的金色圓圈，試著走到 Coco 身邊", "", Vector2(384, 1760))
+			return _step("和 Coco 一起出發 · 1/3", "點前方的金色圓圈，試著走到 Coco 身邊", "", coco_marker())
 		1, 2:
 			return _step("和 Coco 一起出發 · 2/3", "直接點 Coco，聽聽牠想說什麼", "Coco")
 	if not InventoryManager.has_item("Turtle_Blessing") and not QuestManager.flag("coco_rescued"):

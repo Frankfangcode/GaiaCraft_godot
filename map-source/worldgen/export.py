@@ -22,7 +22,16 @@ def wpos(ax, ay):
 
 
 # ---------------------------------------------------------------- ground
-C.can.convert('RGB').save(OUT + '/assets/maps/world/ground.png')
+# 收成 256 色：畫面更像像素畫，網頁版也少下載 4–5 MB
+C.can.convert('RGB').quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(OUT + '/assets/maps/world/ground.png', optimize=False)
+
+# ---------------------------------------------------------------- 手冊用的小地圖（一格 = 3 px）
+prev = C.can.copy()
+for p in sorted([p for p in WD.props if not p.bake], key=lambda p: p.ay):
+    x0, y0, _, _ = p.rect
+    im_ = C.tinted(p) if p.kind in ('tree', 'bush') else p.im
+    prev.alpha_composite(im_.crop((max(0, -x0), max(0, -y0), im_.size[0], im_.size[1])), (max(0, x0), max(0, y0)))
+prev.convert('RGB').resize((L.W * 3, L.H * 3), Image.LANCZOS).save(OUT + '/assets/maps/world/minimap.png')
 
 # ---------------------------------------------------------------- water effect map (half art resolution)
 #   R = distance from the shore into the water (0..1 over 48 art px) — drives foam lines and depth shimmer
@@ -32,7 +41,7 @@ d = np.clip(GI['d_in'] / 48.0, 0, 1)
 wm = np.zeros((C.PH, C.PW, 4), np.float32)
 wm[..., 0] = d
 wm[..., 1] = GI['sunk']
-wm[..., 2] = np.kron(GI['river'], np.ones((T, T), np.float32))
+wm[..., 2] = np.kron(GI['river'] & ~L.lake, np.ones((T, T), np.float32))
 wm[..., 3] = GI['wpx']
 wm[..., 2] = gaussian_filter(wm[..., 2], 3.0)
 half = (wm.reshape(C.PH // 2, 2, C.PW // 2, 2, 4).mean(axis=(1, 3)) * 255).astype(np.uint8)
@@ -158,6 +167,9 @@ for p in sorted(sprites, key=lambda p: (p.ay, p.ax)):
     mat = ''
     if p.sway > 0 and not p.wtex:
         mat = '\nmaterial = SubResource("%s")' % ('sway_tree' if p.kind == 'tree' else 'sway_bush')
+    if p.kind in ('tree', 'bush') and p.shade != 1.0:
+        cr, cg, cb = C.TR.shade_rgb(p.shade)
+        mat += '\nself_modulate = Color(%.3f, %.3f, %.3f, 1)' % (cr, cg, cb)
     nodes.append('[node name="%s" type="Sprite2D" parent="Props"]\nposition = Vector2(%d, %d)\ntexture_filter = 1\nscale = Vector2(%d, %d)\ntexture = %s\ncentered = false\noffset = Vector2(%d, %d)%s%s\n' % (name, wx, wy, sc, sc, tex, -(w // 2), -h, meta, mat))
 
 head = '[gd_scene load_steps=%d format=3]\n\n' % (len(ext) + len(sub) + 1)
@@ -193,11 +205,15 @@ surf[GI['dirt']] = 'd'
 surf[C.tea_field] = 't'
 surf[GI['sand']] = 's'
 surf[L.plaza] = 'c'
-surf[L.road] = 'r'
+surf[C.WAY] = 'r'
 surf[C.water] = 'w'
 surf[WD.walk_extra] = 'p'
 json.dump({'lights': lights, 'surface': [''.join(r) for r in surf], 'cell': 32, 'origin': [OFF, OFF - OYW],
-           'focus': {'sunken': anch['sunken_focus'], 'turtle_island': anch['turtle_focus']}},
+           'focus': {'sunken': anch['sunken_focus'], 'turtle_island': anch['turtle_focus']},
+           'places': {k: [x * 32, y * 32] for k, (x, y) in C.PLACE_AT.items()},
+           'start': {'spawn': anch['spawn'], 'coco_marker': [anch['coco'][0] - 32, anch['coco'][1]]},
+           'vistas': [[[ax * 32, ay * 32], [bx * 32, by * 32]] for (ax, ay), (bx, by) in
+                      (((166, 92), (178, 104)), ((50, 118), (38, 128)), ((116, 92), (132, 100)), ((158, 86), (172, 88)), ((176, 60), (166, 74)), ((94, 38), (88, 46)))]},
           open(OUT + '/data/maps/world_meta.json', 'w'), ensure_ascii=False)
 
 # water tint for the sunken village: the clean shallow-water colour, shaped like the village zone,

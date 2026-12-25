@@ -90,13 +90,13 @@ func _patrol() -> void:
 	match QuestManager.stage:
 		0:
 			await DialogueManager.say("阿公：阿公今天腳不太舒服，走不動。\n巡守隊的例行工作，今天換你當一天的「小小巡守隊員」，幫阿公跑一趟好不好？")
-			await DialogueManager.say("阿公：第一件事——去南邊的沙灘，數一數今天出來曬太陽的「柴棺龜」有幾隻。")
-			await DialogueManager.say("阿公：記住，柴棺龜的記號是：眼睛後面「一條」粗粗的黃線、殼扁扁的。\n別的烏龜也會混在裡面，要看清楚喔。沙灘上總共有 5 隻，每隻都要看。")
+			await DialogueManager.say("阿公：第一件事——去學校前面的河岸，數一數今天出來曬太陽的「柴棺龜」有幾隻。")
+			await DialogueManager.say("阿公：記住，柴棺龜的記號是：眼睛後面「一條」粗粗的黃線、殼扁扁的。\n別的烏龜也會混在裡面，要看清楚喔。河岸上總共有 5 隻，每隻都要看。")
 			QuestManager.stage = 1
-			QuestManager.set_quest(1, "柴棺龜點名", "到南邊的沙灘檢查 5 隻烏龜（0/5），數數看有幾隻柴棺龜")
+			QuestManager.set_quest(1, "柴棺龜點名", "沿著直潭的河岸檢查 5 隻烏龜（0/5），數數看有幾隻柴棺龜")
 		1:
 			if QuestManager.count("turtles_checked") < 5:
-				await DialogueManager.say("阿公：沙灘上有 5 隻烏龜，每隻都要走過去看（目前 %d/5）。\n記號是：一條粗黃線、扁扁的殼。" % QuestManager.count("turtles_checked"))
+				await DialogueManager.say("阿公：河岸上有 5 隻烏龜，每隻都要走過去看（目前 %d/5）。\n記號是：一條粗黃線、扁扁的殼。" % QuestManager.count("turtles_checked"))
 				return
 			var real := QuestManager.count("mutica_count")
 			var opts := ["%d 隻" % (real - 1), "%d 隻" % real, "%d 隻" % (real + 1)]
@@ -107,21 +107,21 @@ func _patrol() -> void:
 				await DialogueManager.say("阿公：嗯……阿公算過，今天應該是 %d 隻。沒關係，記住：一條粗黃線＋扁殼才是柴棺龜，斑龜是很多條細紋，紅耳龜有紅耳朵。" % real)
 			await DialogueManager.say("阿公：你剛剛有沒有看到一隻「紅耳朵」的？那是紅耳龜，外來種，不是我們這裡的。\n第二件事：回去找到牠，用巡守隊的方法處理。")
 			QuestManager.stage = 2
-			QuestManager.set_quest(2, "紅耳龜通報", "回到沙灘找到紅耳龜，選出巡守隊該做的事")
+			QuestManager.set_quest(2, "紅耳龜通報", "回到河岸找到紅耳龜，選出巡守隊該做的事")
 		2:
 			if not QuestManager.flag("slider_reported"):
-				await DialogueManager.say("阿公：紅耳龜還在沙灘上。想想看，巡守隊員看到外來種應該怎麼做？")
+				await DialogueManager.say("阿公：紅耳龜還在河岸上。想想看，巡守隊員看到外來種應該怎麼做？")
 				return
 			await DialogueManager.say("阿公：拍照、記位置、通報——這就是巡守隊的做法。\n以前很多人以為「放生」是做好事，其實把寵物龜放到野外，是害了牠、也害了本來住在這裡的龜。")
 			if not Journey.camera_given:
 				await _give_camera(false)
-			await DialogueManager.say("阿公：第三件事，是花的事。\n東邊湖岸的草地上，我們種了幾叢「烏來杜鵑」。你去看看開了沒有。")
+			await DialogueManager.say("阿公：第三件事，是花的事。\n沿著水庫往西走，到塗潭有一條「永安景觀步道」，旁邊我們種了幾叢「烏來杜鵑」。你去看看開了沒有。")
 			await DialogueManager.say("阿公：烏來杜鵑的葉子「細細長長」像柳葉；旁邊還有公園那種寬葉子的杜鵑，別認錯了。草地上總共 4 叢，每叢都看一下。")
 			QuestManager.stage = 3
-			QuestManager.set_quest(3, "烏來杜鵑開了沒", "到東邊湖岸的草地檢查 4 叢杜鵑（0/4），找出烏來杜鵑並看看開花了沒")
+			QuestManager.set_quest(3, "烏來杜鵑開了沒", "到塗潭的永安景觀步道檢查 4 叢杜鵑（0/4），找出烏來杜鵑並看看開花了沒")
 		3:
 			if QuestManager.count("azalea_checked") < 4:
-				await DialogueManager.say("阿公：湖岸草地上有 4 叢杜鵑（目前 %d/4）。葉子細長的才是烏來杜鵑。" % QuestManager.count("azalea_checked"))
+				await DialogueManager.say("阿公：步道旁邊有 4 叢杜鵑（目前 %d/4）。葉子細長的才是烏來杜鵑。" % QuestManager.count("azalea_checked"))
 				return
 			var ans := await DialogueManager.choose("阿公：烏來杜鵑開了沒？", ["兩叢都開了", "一叢開了，另一叢還是花苞", "都還沒開"])
 			if ans == 1:
@@ -130,22 +130,22 @@ func _patrol() -> void:
 				await DialogueManager.say("阿公：阿公早上遠遠看，是一叢開了、一叢還是花苞。同一條溪邊的花，也不一定同時開。")
 			await DialogueManager.say("阿公：你知道嗎？烏來杜鵑本來就長在北勢溪邊。水庫蓋好、水淹上來，它的老家和阿公的老家一起沉到水底，有一陣子野外一株都找不到。")
 			await DialogueManager.say("阿公：現在這些，是大家一株一株種回來的。所以每年春天去看它開了沒，是巡守隊的功課。")
-			await DialogueManager.say("阿公：第四件事比較辛苦。北邊茶山步道，有人偷放「捕獸籠」抓食蛇龜。你去把籠子拆掉，步道口的巡守隊員會告訴你在哪。")
+			await DialogueManager.say("阿公：第四件事比較辛苦。八卦茶園的小路上，有人偷放「捕獸籠」抓食蛇龜。你去把籠子拆掉，茶園口的巡守隊員會告訴你在哪。")
 			QuestManager.stage = 4
-			QuestManager.set_quest(4, "拆除捕獸籠", "到北邊茶山步道找出 2 個捕獸籠（%d/2）並拆除" % QuestManager.count("traps_removed"))
+			QuestManager.set_quest(4, "拆除捕獸籠", "到八卦茶園的小路找出 2 個捕獸籠（%d/2）並拆除" % QuestManager.count("traps_removed"))
 			if QuestManager.count("traps_removed") >= 2:
 				QuestManager.set_objective("籠子已經拆掉了，回報阿公")
 		4:
 			if QuestManager.count("traps_removed") < 2:
-				await DialogueManager.say("阿公：籠子還沒拆完（%d/2）。去北邊茶山步道，問問步道口的巡守隊員。" % QuestManager.count("traps_removed"))
+				await DialogueManager.say("阿公：籠子還沒拆完（%d/2）。去八卦茶園，問問茶園口的巡守隊員。" % QuestManager.count("traps_removed"))
 				return
 			await DialogueManager.say("阿公：兩個都拆了？好。\n這種事做一次沒用，要一直做。巡守隊這幾年就是這樣守下來的。")
-			await DialogueManager.say("阿公：最後一件事，去觀景台看「水位計」，記下今天水庫的水位，順便看看水位高低會有什麼不一樣。\n這也是每天要記的。")
+			await DialogueManager.say("阿公：最後一件事，去學校前面的棧橋，看盡頭的「水位計」，記下今天水庫的水位，順便看看水位高低會有什麼不一樣。\n這也是每天要記的。")
 			QuestManager.stage = 5
-			QuestManager.set_quest(5, "讀水位", "到觀景台的水位計，讀今天的水位，試試看不同水位會看到什麼")
+			QuestManager.set_quest(5, "讀水位", "到直潭棧橋盡頭的水位計，讀今天的水位，試試看不同水位會看到什麼")
 		5:
 			if not QuestManager.flag("water_read"):
-				await DialogueManager.say("阿公：水位計在觀景台那邊（往西邊走）。看完再回來。")
+				await DialogueManager.say("阿公：水位計在棧橋盡頭，從學校前面走下去就是。看完再回來。")
 				return
 			var ans := await DialogueManager.choose("阿公：今天水位幾成？", ["滿水位，100%", "偏低，大概 62%", "剩 20%，快乾了"])
 			if ans == 1:
@@ -182,7 +182,7 @@ func _quiz() -> void:
 		await DialogueManager.say("阿公：（笑）巡守做完了。想聽水底寮的老故事、給阿公看你拍的照片，都再來找阿公。")
 		QuestManager.clear_quest()
 	else:
-		await DialogueManager.say("阿公：3 題只對 %d 題，再去沙灘和湖邊看一看，等一下再來考一次。" % score)
+		await DialogueManager.say("阿公：3 題只對 %d 題，再去河岸和步道看一看，等一下再來考一次。" % score)
 
 # ---------------- 原本的老家故事 ----------------
 func _hometown() -> void:

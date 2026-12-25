@@ -41,7 +41,7 @@ func run() -> void:
 		check(walker.navigator.active and not walker.navigator.searching, "guide destination reachable: " + target_name)
 		walker.navigator.cancel()
 	walker.set_physics_process(true)
-	check(guide.tutorial_step() == 0 and guide.info.point == Vector2(384, 1760), "new journey begins with ground tap lesson")
+	check(guide.tutorial_step() == 0 and guide.info.point == guide.coco_marker(), "new journey begins with ground tap lesson")
 	await shot("tutorial-zh")
 	root.get_node("Language").set_language("en", false)
 	await shot("tutorial-en")

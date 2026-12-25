@@ -106,6 +106,30 @@ func _wait_video_or_skip() -> void:
 		_video_player.stop()
 
 ## 影片過場換場（播完影片再切換場景）
+## 同一張地圖裡換地方（手冊的「直接過去」）：畫面暗下來，把人放到那一格，再亮起來
+func travel(player: CharacterBody2D, world_pos: Vector2) -> void:
+	if is_transitioning or player == null:
+		return
+	is_transitioning = true
+	TouchControls.set_cinematic_mode(true)
+	var tween := create_tween()
+	tween.tween_property(_color_rect, "modulate:a", 1.0, 0.3)
+	await tween.finished
+	while is_instance_valid(player) and player.get("is_moving") == true:
+		await get_tree().process_frame
+	if is_instance_valid(player):
+		player.navigator.cancel()
+		player.global_position = SaveGame.safe_position(player, world_pos)
+		var cam := player.get_node_or_null("Camera2D") as Camera2D
+		if cam:
+			cam.reset_smoothing()
+	await get_tree().process_frame
+	var fade_out := create_tween()
+	fade_out.tween_property(_color_rect, "modulate:a", 0.0, 0.3)
+	await fade_out.finished
+	TouchControls.set_cinematic_mode(false)
+	is_transitioning = false
+
 func change_scene_with_video(
 		video_path: String,
 		scene_path: String,

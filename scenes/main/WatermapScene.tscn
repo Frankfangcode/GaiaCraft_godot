@@ -37,7 +37,7 @@ position = Vector2(585.00006, 445)
 [node name="TeleportToSurface" parent="." unique_id=1125034755 instance=ExtResource("5_tp")]
 position = Vector2(585, 167)
 target_scene_path = "res://scenes/main/TownMapScene.tscn"
-spawn_location = Vector2(1632, 3328)
+spawn_location = Vector2(5568, 3840)
 
 [node name="Memory_Blackboard" parent="." unique_id=262903572 instance=ExtResource("6_info")]
 position = Vector2(896, 352)

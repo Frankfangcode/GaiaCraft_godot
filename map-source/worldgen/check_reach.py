@@ -35,6 +35,10 @@ for p in WD.props:
     bad += not ok
     if not ok or '-v' in sys.argv:
         print('prop', p.tag, (tx0, ty1 - L.OY), 'foot', p.foot, 'OK' if ok else 'UNREACHABLE', 'walkable-inside=%d' % len(inside))
+for k, (x, y) in C.PLACE_AT.items():          # 地名要能站上去
+    if not seen[y, x]:
+        bad += 1
+        print('place', k, (x, y), 'NOT WALKABLE')
 print('FAIL %d' % bad if bad else 'ALL REACHABLE')
 from PIL import Image
 c = np.zeros((L.H, L.W, 3), np.uint8); c[walk] = (90, 160, 90); c[seen] = (220, 220, 120); c[~walk] = (40, 40, 40)

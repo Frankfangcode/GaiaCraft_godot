@@ -39,7 +39,7 @@ func interact() -> void:
 		if n >= 5:
 			QuestManager.set_objective("5 隻都看過了！回去跟阿公報告：今天有幾隻柴棺龜？")
 		else:
-			QuestManager.set_objective("沿著南邊的沙灘檢查烏龜（%d/5），回報柴棺龜的數量" % n)
+			QuestManager.set_objective("沿著直潭的河岸檢查烏龜（%d/5），回報柴棺龜的數量" % n)
 	if species == "slider":
 		await _slider_report(card)
 

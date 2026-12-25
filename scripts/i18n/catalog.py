@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2]
 TOKEN=re.compile(r'#[^\n]*|""".*?"""|"(?:\\.|[^"\\])*"',re.S)
 def files():
  paths=list((ROOT/'scripts').glob('*.gd'))+list((ROOT/'scripts/eco').glob('*.gd'))+list((ROOT/'scripts/fx').glob('*.gd'))+list((ROOT/'scripts/story').glob('*.gd'))+list((ROOT/'scripts/ui').glob('*.gd'))
- paths+=[p for p in (ROOT/'scenes').rglob('*.gd')]
+ paths+=[p for p in (ROOT/'scenes').rglob('*.gd')]+[ROOT/'scripts/maps/Places.gd']
  paths+=[ROOT/p for p in ['scenes/main/TitleScene.tscn','scenes/main/TownMapScene.tscn','scenes/main/WatermapScene.tscn','scenes/maps/TownMapLayered.tscn','scenes/maps/WatermapLayered.tscn']]
  for d in ['npc','eco','story','items','plants','props','teleport']: paths+=list((ROOT/'scenes'/d).glob('*.tscn'))
  return sorted(set(p for p in paths if p.stem not in ['setup_autotile','trailer_capture','MapPainter','MapLayers','Language','LanguageMenu']))

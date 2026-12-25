@@ -12,15 +12,12 @@ from tiles import img, single, crop, T, Blob, mask_at
 import layout as L
 import ground as G
 import paint as P
-import tea as TEA
 import props_art as PA
 
 R = np.random.default_rng(42)
 W, H = L.W, L.H
 PW, PH = W * T, H * T
 OY = L.OY   # design rows (layout/put/anchor) are shifted by OY into grid rows
-TIERS_G = [dict(t, y0=t['y0'] + OY, y1=t['y1'] + OY) for t in L.TIERS]
-TEA_BASE_G = dict(L.TEA_BASE, y0=L.TEA_BASE['y0'] + OY, y1=L.TEA_BASE['y1'] + OY)
 
 
 def pix(im, colors=48, size=None):
@@ -39,7 +36,7 @@ def pix(im, colors=48, size=None):
 
 class Prop:
     __slots__ = ('name', 'im', 'ax', 'ay', 'foot', 'kind', 'fade', 'info', 'tag', 'bake', 'flip', 'wtex',
-                 'sway', 'light', 'script', 'vars', 'shadow')
+                 'sway', 'light', 'script', 'vars', 'shadow', 'shade')
 
     def __init__(self, name, im, ax, ay, foot, kind, fade, info, tag, flip=False):
         self.name, self.im, self.ax, self.ay, self.foot = name, im, ax, ay, foot
@@ -50,11 +47,29 @@ class Prop:
         self.script = None
         self.vars = {}
         self.shadow = True
+        self.shade = 1.0
 
     @property
     def rect(self):  # art px
         w, h = self.im.size
         return (self.ax - w // 2, self.ay - h, self.ax - w // 2 + w, self.ay)
+
+
+_LUSH = {}
+
+
+def lush(name):
+    """素材裡的橡樹、松樹陰影偏灰，整片山會灰灰的；把灰色的部分染回深綠。"""
+    if name not in _LUSH:
+        a = np.asarray(img(single(name))).astype(np.float32).copy()
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        lum = 0.3 * r + 0.5 * g + 0.2 * b
+        grey = (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 46) & (g >= r - 6) & (lum > 58) & (a[..., 3] > 0)
+        for c, k in enumerate((0.56, 1.02, 0.72)):
+            ch = a[..., c]
+            ch[grey] = np.clip(ch[grey] * 0.25 + lum[grey] * k * 0.75, 0, 255)
+        _LUSH[name] = Image.fromarray(a.astype(np.uint8), 'RGBA')
+    return _LUSH[name]
 
 
 class World:
@@ -84,7 +99,7 @@ class World:
             else:
                 im = pix(full, 56, half)
         if im is None:
-            im = img(name) if TL.os.path.exists(name) else img(single(name))
+            im = img(name) if TL.os.path.exists(name) else (lush(name) if kind == 'tree' else img(single(name)))
         if flip:
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
         w, h = im.size
@@ -100,6 +115,9 @@ class World:
         p.shadow = shadow
         self.props.append(p)
         fw, fh = foot
+        if kind == 'house' or info or script or keep_hires:      # 門口、牌子前面留空，不要長樹擋住
+            hw = max(fw, w // T) / 2
+            self.reserved[max(0, ty + 1):ty + 5, max(0, int(tx - hw)):int(tx + hw) + 2] = True
         x0 = int(math.floor(tx - fw / 2 + 0.5))
         if info or script:
             block = False   # interactive props carry their own Footprint collision (approach edges)
@@ -142,227 +160,80 @@ def painted(fn):
     return out
 
 
-# ---------------- terraces (tea hill): bottom lip + 2-row rock face
-CL = TL.TERR
-_STONE_CACHE = {}
+# ---------------- 茶園（一圈一圈）、山路、駁坎、護欄
+import terrain as TR
+import signs as SG
+
+tea_field = L.tea
+HEDGE_PX = painted(lambda rgb: TR.paint_tea(rgb, tea_field))
+WD.block |= tea_field
+WD.reserved |= binary_dilation(tea_field, iterations=1)
+
+HW_PX, LANE_PX, PAVE_PX = painted(TR.paint_roads)
+WAY = L.road | L.lane | L.pulloff
+_busy = P.up(binary_dilation(L.paths, iterations=1) | L.clearings | L.plaza | L.school_yard | L.pulloff | L.beach) | binary_dilation(WPX, iterations=6) | HW_PX | LANE_PX
+WALL_PX, RAIL_PX = painted(lambda rgb: TR.walls_and_rails(rgb, _busy))
 
 
-def terr(cx, cy):
-    """Terrace tiles; the rock face is recoloured to grey stone (石砌駁坎)."""
-    t = crop(CL, cx, cy)
-    if cy < 45:
-        return t
-    if (cx, cy) not in _STONE_CACHE:
-        a = np.asarray(t).astype(float)
-        r, g, b = a[..., 0], a[..., 1], a[..., 2]
-        brown = (r > b + 18) & (r > g)
-        lum = 0.35 * r + 0.45 * g + 0.2 * b
-        for c, k in enumerate((1.05, 1.0, 0.9)):
-            ch = a[..., c]
-            ch[brown] = ch[brown] * 0.25 + np.clip(lum[brown] * k * 1.08, 0, 255) * 0.75
-        _STONE_CACHE[(cx, cy)] = Image.fromarray(a.astype(np.uint8))
-    return _STONE_CACHE[(cx, cy)]
+def down(px_mask, thr):
+    return px_mask.reshape(H, T, W, T).mean(axis=(1, 3)) > thr
 
 
-TEA_SOIL = [(104, 80, 62), (124, 96, 70), (142, 112, 80), (160, 130, 92)]
-LOOKOUT_X0 = 50          # the east end of the top tier is the 觀景台 plaza (no tea rows)
-
-tea_field = np.zeros((H, W), bool)
-for t in L.TIERS + [L.TEA_BASE]:
-    tea_field |= L.rect(t['x0'] + 1, t['y0'] + 1, t['x1'] - 1, t['y1'] - 1)
-tea_field &= ~L.paths
-LOOKOUT = L.rect(LOOKOUT_X0, L.TIERS[0]['y0'], L.TIERS[0]['x1'], L.TIERS[0]['y1'])
-soil_field = tea_field & ~LOOKOUT
-soil_px = P.smooth_mask(L.thicken(soil_field), sigma=3.0, wobble=0.07, seed=90)
-soil_px = P.ragged(soil_px, 91, 0.5)
-painted(lambda rgb: G.paint_region(rgb, soil_px, TEA_SOIL, 92, speck=0.07, tone_scale=30))
-
-# tea rows: one tile of bushes, one tile of walkway
-hedge = np.zeros((H, W), bool)
-for t in TIERS_G + [TEA_BASE_G]:
-    y = t['y0'] + 1
-    while y <= t['y1'] - 1:
-        hedge[y, t['x0'] + 2:t['x1'] - 1] = True
-        y += 2
-for sx, sw in L.STAIRS:
-    hedge[:, sx - 1:sx + sw + 1] = False
-hedge[:, 41:47] = False
-hedge[22 + OY:38 + OY, 11:28] = False   # 茶農老厝 sits here
-hedge[TIERS_G[0]['y0']:TIERS_G[0]['y1'] + 1, LOOKOUT_X0:] = False   # 觀景台
-RUNS = []
-for y in range(H):
-    x = 0
-    while x < W:
-        if hedge[y, x]:
-            x1 = x
-            while x1 + 1 < W and hedge[y, x1 + 1]:
-                x1 += 1
-            # break long rows into runs of 5–9 tiles with a one-tile gap to walk through
-            a = x
-            while a <= x1:
-                run = int(R.integers(5, 10))
-                b = min(x1, a + run - 1)
-                if x1 - b <= 2:
-                    b = x1
-                if b - a >= 1:
-                    RUNS.append((a, b, y))
-                else:
-                    hedge[y, a:b + 1] = False
-                if b < x1:
-                    hedge[y, b + 1] = False
-                a = b + 2
-            x = x1 + 1
-        else:
-            x += 1
-painted(lambda rgb: TEA.paint_rows(rgb, RUNS, 5))
-WD.block |= hedge
-WD.reserved |= tea_field | hedge
-
-STONE = (174, 166, 150)
-for t in TIERS_G:
-    yb, x0, x1 = t['y1'], t['x0'], t['x1']
-    for x in range(x0, x1 + 1):
-        col = 8 if x == x0 else (10 if x == x1 else 9)
-        stamp(terr(col, 44), x * T, yb * T)
-        stamp(terr(col, 45), x * T, (yb + 1) * T)
-        stamp(terr(col, 46), x * T, (yb + 2) * T)
-    for y in range(t['y0'], yb):
-        stamp(terr(8, 43), x0 * T, y * T)
-        stamp(terr(10, 43), x1 * T, y * T)
-    WD.block[yb + 1:yb + 3, x0:x1 + 1] = True
-    WD.block[t['y0']:yb + 1, x0] = True
-    WD.block[t['y0']:yb + 1, x1] = True
-    WD.reserved[t['y0']:yb + 3, x0:x1 + 1] = True
-    # stairs cut into the lip + face
-    for sx, sw in L.STAIRS:
-        px0, px1 = sx * T, (sx + sw) * T
-        py0, py1 = yb * T + 6, (yb + 3) * T
-        DR.rectangle([px0 - 2, py0 - 2, px1 + 1, py1 - 1], fill=(92, 78, 70, 255))
-        for i, yy in enumerate(range(py0, py1, 6)):
-            DR.rectangle([px0, yy, px1 - 1, yy + 5], fill=STONE + (255,))
-            DR.line([px0, yy, px1 - 1, yy], fill=(214, 206, 190, 255))
-            DR.line([px0, yy + 5, px1 - 1, yy + 5], fill=(122, 112, 102, 255))
-        WD.block[yb + 1:yb + 3, sx:sx + sw] = False
-        WD.block[yb, sx:sx + sw] = False
-
-
-def _wall_ao(rgb):
-    """Ground just below each retaining wall sits in its shade."""
-    by = P.bayer(PH, PW)
-    for t in TIERS_G:
-        y = (t['y1'] + 3) * T
-        xa, xb = t['x0'] * T, (t['x1'] + 1) * T
-        for k, a in enumerate((0.72, 0.80, 0.86, 0.92)):
-            rows = slice(y + k * 2, y + k * 2 + 2)
-            m = np.zeros((PH, PW), bool)
-            m[rows, xa:xb] = True
-            for sx, sw in L.STAIRS:
-                m[rows, sx * T:(sx + sw) * T] = False
-            rgb[m] = rgb[m] * np.asarray((a, a * 1.02, min(1.0, a * 1.08)), np.float32)
-
-
-painted(_wall_ao)
-
-# ---------------- road (asphalt, white edge lines, yellow centre dashes)
-ASPH = (83, 79, 82)
+wall_t = down(WALL_PX, 0.22) & ~WAY
+rail_t = down(RAIL_PX, 0.10) & ~WAY
+WD.block |= wall_t | rail_t
+WD.reserved |= binary_dilation(WAY, iterations=1) | wall_t | rail_t
 road = L.road
-for y in range(H):
-    for x in range(W):
-        if road[y, x]:
-            DR.rectangle([x * T, y * T, x * T + T - 1, y * T + T - 1], fill=ASPH + (255,))
 
-
-def _asphalt(rgb):
-    rm = P.up(road)
-    n = P.hash2(PH, PW, 300)
-    tone = P.noise(PH, PW, 26, 301, 2)
-    a = np.asarray(ASPH, np.float32)
-    tex = np.empty((PH, PW, 3), np.float32)
-    tex[:] = a
-    tex[n < 0.10] = a * 0.90
-    tex[n > 0.93] = a * 1.14
-    tex[(tone > 0.66) & (n < 0.55)] = a * 1.06          # worn, lighter patches
-    tex[(tone < 0.30) & (n > 0.45)] = a * 0.94          # old repairs
-    rgb[rm] = tex[rm]
-
-
-painted(_asphalt)
-# outline where road meets grass
-for y in range(H):
-    for x in range(W):
-        if not road[y, x]:
-            continue
-        X, Y = x * T, y * T
-        if y > 0 and not road[y - 1, x]:
-            DR.line([X, Y, X + T - 1, Y], fill=(52, 50, 54, 255)); DR.line([X, Y + 2, X + T - 1, Y + 2], fill=(196, 196, 190, 255))
-        if y < H - 1 and not road[y + 1, x]:
-            DR.line([X, Y + T - 1, X + T - 1, Y + T - 1], fill=(52, 50, 54, 255)); DR.line([X, Y + T - 3, X + T - 1, Y + T - 3], fill=(196, 196, 190, 255))
-        if x > 0 and not road[y, x - 1]:
-            DR.line([X, Y, X, Y + T - 1], fill=(52, 50, 54, 255))
-        if x < W - 1 and not road[y, x + 1]:
-            DR.line([X + T - 1, Y, X + T - 1, Y + T - 1], fill=(52, 50, 54, 255))
-cy = (L.ROAD_Y + OY + 1) * T + T // 2
-for x in range(0, 103 * T, 12):
-    DR.rectangle([x, cy - 1, x + 6, cy], fill=(226, 184, 60, 255))
-# parking bays at the viewpoint
-for i in range(4):
-    x = 104 * T + 6 + i * 20
-    DR.line([x, (L.ROAD_Y + OY - 4) * T + 3, x, (L.ROAD_Y + OY - 2) * T], fill=(210, 210, 204, 255))
-# bus stop box on the road (yellow kerb marking)
-bx0, by0 = 6 * T, (L.ROAD_Y + OY) * T + 3
-DR.rectangle([bx0, by0, bx0 + 5 * T, by0 + 11], outline=(226, 184, 60, 255))
-WD.reserved |= binary_dilation(road, iterations=1)
-
-# ---------------- 土地公廟 前埕: stone setts with a worn edge
+# ---------------- 廟埕：石板
 cob = img(single('Terrains_and_Fences_Others_1'))
-ys, xs = np.nonzero(L.plaza)
-for y, x in zip(ys, xs):
-    can.alpha_composite(cob, (int(x) * T, int(y) * T))
-DR = ImageDraw.Draw(can)
-x0, y0, x1, y1 = xs.min() * T, ys.min() * T, (xs.max() + 1) * T - 1, (ys.max() + 1) * T - 1
-DR.rectangle([x0, y0, x1, y1], outline=(92, 88, 86, 255))
-DR.rectangle([x0 + 1, y0 + 1, x1 - 1, y1 - 1], outline=(170, 166, 160, 255))
+from scipy.ndimage import label as _label
+_lab, _n = _label(L.plaza)
+for k in range(1, _n + 1):
+    ys, xs = np.nonzero(_lab == k)
+    for y, x in zip(ys, xs):
+        can.alpha_composite(cob, (int(x) * T, int(y) * T))
+    DR = ImageDraw.Draw(can)
+    x0, y0, x1, y1 = xs.min() * T, ys.min() * T, (xs.max() + 1) * T - 1, (ys.max() + 1) * T - 1
+    DR.rectangle([x0, y0, x1, y1], outline=(92, 88, 86, 255))
+    DR.rectangle([x0 + 1, y0 + 1, x1 - 1, y1 - 1], outline=(170, 166, 160, 255))
 
-# ---------------- pier into the lake + bridge over the stream
+# ---------------- 直潭的棧橋、塗潭南口的竹筏碼頭、過溪的橋
 plank = img(single('Camping_Pier_11'))
 pw = plank.size[0] // T
-for y in range(L.PIER_Y0 + OY, L.PIER_Y1 + OY + 1):
-    for x in range(L.PIER_X0, L.PIER_X1 + 1, max(1, pw)):
-        stamp(plank, x * T, y * T)
-    WD.walk_extra[y, L.PIER_X0:L.PIER_X1 + 1] = True
-DR.line([L.PIER_X0 * T, (L.PIER_Y1 + OY + 1) * T, (L.PIER_X1 + 1) * T - 1, (L.PIER_Y1 + OY + 1) * T], fill=(70, 48, 40, 255))
-# platform at the end
-for y in range(L.PIER_Y1 + OY - 2, L.PIER_Y1 + OY + 1):
-    for x in range(L.PIER_X0 - 2, L.PIER_X1 + 3, max(1, pw)):
-        stamp(plank, x * T, y * T)
-    WD.walk_extra[y, L.PIER_X0 - 2:L.PIER_X1 + 3] = True
 
-# bridge wherever the trail crosses the stream
-cross = binary_dilation(L.paths, iterations=1) & L.stream
-ys, xs = np.nonzero(cross)
-for y, x in zip(ys, xs):
-    stamp(plank, x * T, y * T)
-WD.walk_extra |= cross
-for y, x in zip(ys, xs):
-    if not cross[y, x - 1]:
-        DR.line([x * T, y * T, x * T, y * T + T - 1], fill=(70, 48, 40, 255))
-    if not cross[y, x + 1]:
-        DR.line([x * T + T - 1, y * T, x * T + T - 1, y * T + T - 1], fill=(70, 48, 40, 255))
-    if not cross[y - 1, x]:
-        DR.line([x * T, y * T, x * T + T - 1, y * T], fill=(70, 48, 40, 255))
-    if not cross[y + 1, x]:
-        DR.line([x * T, y * T + T - 1, x * T + T - 1, y * T + T - 1], fill=(70, 48, 40, 255))
-# 河邊小碼頭：茶山頂往北走下來，木板伸進河裡
-_wrows = [y for y in range(H) if water[y, 43] and -12 <= L.YYd[y, 43] < 0]
-for y in sorted(_wrows)[-4:]:
-    for x in (43, 44):
-        stamp(plank, x * T, y * T)
-    WD.walk_extra[y, 43:45] = True
-if _wrows:
-    _yl = sorted(_wrows)[-4]
-    DR.line([43 * T, _yl * T, 45 * T - 1, _yl * T], fill=(70, 48, 40, 255))
 
-WD.block |= water & ~WD.walk_extra
+def deck(x0, y0, x1, y1):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1, max(1, pw)):
+            stamp(plank if x + pw - 1 <= x1 else plank.crop((0, 0, (x1 - x + 1) * T, T)), x * T, y * T)
+    WD.walk_extra[y0:y1 + 1, x0:x1 + 1] = True
+    d = ImageDraw.Draw(can)
+    d.line([x0 * T, (y1 + 1) * T, (x1 + 1) * T - 1, (y1 + 1) * T], fill=(70, 48, 40, 255))
+    d.line([x0 * T, (y1 + 1) * T + 1, (x1 + 1) * T - 1, (y1 + 1) * T + 1], fill=(40, 84, 80, 255))
+
+
+deck(L.PIER_X0, L.PIER_Y0, L.PIER_X1, L.PIER_Y1)
+deck(L.PIER_X0 - 2, L.PIER_Y1 - 2, L.PIER_X1 + 2, L.PIER_Y1)
+deck(L.RAFT_X0, L.RAFT_Y, L.RAFT_X1, L.RAFT_Y + 1)
+
+# 橋腳溪從柑腳坑的路底下穿過去：橋面就是馬路，兩邊加欄杆
+BRIDGE = GI['river'] & (L.lane | L.road)
+WD.walk_extra |= BRIDGE
+DR = ImageDraw.Draw(can)
+_by, _bx = np.nonzero(BRIDGE)
+if len(_by):
+    lab, n = _label(binary_dilation(BRIDGE, iterations=1))
+    for k in range(1, n + 1):
+        ys, xs = np.nonzero((lab == k) & BRIDGE)
+        X0, X1, Y0, Y1 = xs.min() * T - 4, (xs.max() + 1) * T + 4, ys.min() * T, (ys.max() + 1) * T
+        for yy in (Y0 - 3, Y1 + 1):
+            DR.rectangle([X0, yy, X1, yy + 4], fill=(176, 170, 158, 255), outline=(84, 80, 78, 255))
+            for xx in range(X0 + 4, X1 - 2, 10):
+                DR.rectangle([xx, yy - 3, xx + 2, yy + 4], fill=(198, 192, 180, 255), outline=(84, 80, 78, 255))
+
+water_t = water & ~WD.walk_extra & ~(BRIDGE)
+WD.block |= water_t
 WD.reserved |= water
 
 BANANA = ['Fruit_Tree_Banana_Ripe_Big', 'Fruit_Tree_Banana_Unripe_Big']
@@ -393,176 +264,262 @@ def story(key):
 
 OLD = TL.os.environ.get('WORLDGEN_OLD', TL.os.path.join(TL.HERE, 'oldprops', ''))   # landmarks carried over from the prototype map
 
-# ---- bus stop & start: the 水底寮 bus sign, the old water tower
-WD.put('Vehicles_Bus_Stop_1', 8, L.ROAD_Y - 1, foot=(4, 1), fade=True, tag='bus_stop', light=dict(at=(0, -14), r=44, color='cool'))
-WD.put('old_bus_stop', 4, L.ROAD_Y - 1, foot=(1, 1), wtex=OLD + 'town_bus_stop.png', tag='bus_sign', hires=True,
-       info=story('bus_sign'), script=STORY, vars=dict(stamp_id='bus_sign'))
-WD.put('old_tower_hut', 7, L.ROAD_Y - 4, foot=(5, 2), kind='house', fade=True, wtex=OLD + 'town_tower_hut.png', tag='tower_hut')
-anchor('spawn', 10, L.ROAD_Y + 3)
-anchor('coco', 13, L.ROAD_Y + 5)
-
-# ---- 「失落村莊美景」 retaining wall along the road, flowers planted on top
-WD.put('old_lost_village_wall', 23, L.ROAD_Y - 1, foot=(21, 3), wtex=OLD + 'lost_village_wall.png', tag='lost_village_wall', hires=True)
-for i, x in enumerate(range(13, 34, 2)):
-    WD.put('City_Props_Flower_Bush_%d' % (1 + i % 6), x + 0.5, L.ROAD_Y - 4, foot=(0, 0), block=False, reserve=0, shadow=False)
-# old wooden houses on the slope behind the wall
 WIN = dict(at=(0, -16), r=40, color='warm', kind='window')
-WD.put('old_house_a', 15.5, 44, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_a.png', light=WIN)
-WD.put('old_house_b', 20.5, 44, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_b.png')
-WD.put('old_house_d', 28, 44, foot=(5, 2), kind='house', fade=True, wtex=OLD + 'town_house_d.png', light=WIN)
-WD.put('old_house_c', 34, 44, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_c.png', light=WIN)
-WD.put('old_signpost', 41, L.ROAD_Y - 1, foot=(1, 1), wtex=OLD + 'town_signpost.png', hires=True)
-WD.put('City_Props_Stacked_Barrels_1', 38, 44, foot=(2, 1))
-WD.put('Crate_Brown_Oranges', 24, 44, foot=(1, 1))
+LAMP = dict(at=(-6, -40), r=76, color='warm', kind='lamp')
+LANT = dict(at=(0, -10), r=40, color='red', kind='lantern')
 
-# ---- 土地公廟 plaza
-WD.put(TL.CUSTOM + 'LandGodShrine.png', 30.5, 58, foot=(4, 2), fade=True, info=info('tea_shrine'),
+
+def sign(name, text, tx, ty, style='wood', key=None, **kw):
+    """地名牌：字畫在世界解析度，點得到說明（story_props.json）"""
+    path = SG.board(name, text, style)
+    w = max(1, round(img(path).size[0] / 2 / T))
+    extra = dict(info=story(key)) if key else {}
+    WD.put(path, tx, ty, foot=(w, 1), wtex=path, hires=True, tag='sign_' + name, **extra, **kw)
+
+
+# ============================================================ 直潭（遊戲從這裡開始）
+WD.put(TL.CUSTOM + 'LandGodShrine.png', 156.5, 84, foot=(4, 2), fade=True, info=info('tea_shrine'),
        tag='shrine', im=pix(img(TL.CUSTOM + 'LandGodShrine.png'), 48, (68, 93)),
        light=dict(at=(0, -26), r=64, color='red', kind='shrine'),
        script=STORY, vars=dict(stamp_id='tudigong_plaza'))
-WD.put('Tree_Oak_Green_Huge', 25, 61, foot=(2, 1), kind='tree', fade=True, tag='banyan', sway=0.7)
-WD.put('City_Props_Bench_1', 32, 63, foot=(2, 1))
-anchor('grandpa', 31, 62)
-WD.put('Camping_Lantern_1', 28, 58, foot=(1, 1), light=dict(at=(0, -10), r=40, color='red', kind='lantern'))
-WD.put('Camping_Lantern_1', 33, 58, foot=(1, 1), light=dict(at=(0, -10), r=40, color='red', kind='lantern'))
-# the old market corner beside the plaza
-WD.put('old_stall_red', 42, 56, foot=(2, 1), wtex=OLD + 'town_stall_red.png')
-WD.put('old_stall_blue', 45.5, 56, foot=(2, 1), wtex=OLD + 'town_stall_blue.png')
-WD.put('old_well', 43.5, 59, foot=(2, 1), wtex=OLD + 'town_well.png')
-WD.put('Crate_Dark_Brown_Oranges', 41, 58, foot=(1, 1))
-WD.put('Crate_Brown_Empty', 46.5, 59, foot=(1, 1))
-
-# ---- road furniture
-POLE = dict(at=(0, -52), r=0)
-for x in (11, 38, 78, 98):
-    WD.put('City_Props_Electric_Pole_1', x, L.ROAD_Y - 1, foot=(1, 1), fade=True)
-LAMP = dict(at=(-6, -40), r=76, color='warm', kind='lamp')
-for x in (22, 48, 68, 88):
-    WD.put('City_Props_Street_Lamp_1', x, L.ROAD_Y + 3, foot=(1, 1), fade=True, light=LAMP)
-
-# ---- 永安國小 (the prototype's school building and its banyan) north of the road
-WD.put('old_school', 63.5, 46, foot=(23, 3), kind='house', fade=True, wtex=OLD + 'town_school_banyan.png', tag='school')
-WD.put('School_Basketball_Net_1', 75, 48, foot=(2, 1), fade=True)
-WD.put('School_Flag_1', 58.5, 47, foot=(1, 1), fade=True)
-WD.put(TL.CUSTOM + 'SchoolBell.png', 55.5, 48, foot=(1, 1), fade=True, tag='school_bell',
+for x in (154, 159):
+    WD.put('Camping_Lantern_1', x, 84, foot=(1, 1), light=LANT)
+WD.put('Tree_Oak_Green_Huge', 149.5, 86, foot=(2, 1), kind='tree', fade=True, tag='banyan', sway=0.7)
+WD.put('City_Props_Bench_1', 160, 87, foot=(2, 1))
+anchor('grandpa', 157, 87)
+anchor('spawn', 154, 92)          # 不要離「失落的村莊」觀景點太近，不然一開始鏡頭就飛走了
+anchor('coco', 158, 92)
+sign('zhitan', '直潭', 147, 92, 'blue', 'sign_zhitan')
+# 馬路上邊的「失落村莊美景」彩繪牆，牆後面是一排老房子
+WD.put('old_lost_village_wall', 173.5, 88, foot=(21, 3), wtex=OLD + 'lost_village_wall.png', tag='lost_village_wall', hires=True)
+for i, x in enumerate(range(164, 184, 2)):
+    WD.put('City_Props_Flower_Bush_%d' % (1 + i % 6), x + 0.5, 85, foot=(0, 0), block=False, reserve=0, shadow=False)
+WD.put('old_house_a', 166.5, 84, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_a.png', light=WIN)
+WD.put('old_house_b', 171, 84, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_b.png')
+WD.put('old_house_d', 177, 84, foot=(5, 2), kind='house', fade=True, wtex=OLD + 'town_house_d.png', light=WIN)
+WD.put('old_house_c', 182.5, 84, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_c.png', light=WIN)
+WD.put('old_signpost', 168.5, 95, foot=(1, 1), wtex=OLD + 'town_signpost.png', hires=True)
+anchor('food_cart', 151, 93)
+WD.put('old_dock_sign', 169, 100, foot=(4, 1), wtex=OLD + 'town_dock_sign.png', tag='reservoir_sign')
+# 永安國小舊校舍
+WD.put('old_school', 187.5, 101, foot=(23, 3), kind='house', fade=True, wtex=OLD + 'town_school_banyan.png', tag='school')
+WD.put('School_Basketball_Net_1', 200, 104, foot=(2, 1), fade=True)
+WD.put('School_Flag_1', 182.5, 102, foot=(1, 1), fade=True)
+WD.put(TL.CUSTOM + 'SchoolBell.png', 179.5, 103, foot=(1, 1), fade=True, tag='school_bell',
        im=pix(img(TL.CUSTOM + 'SchoolBell.png'), 40, (22, 36)),
        info=story('school_bell'), script='res://scripts/story/SchoolBell.gd', vars=dict(stamp_id='school_bell'))
-anchor('school_sign', 60, L.ROAD_Y - 2)
-anchor('student_id', 70, 48)
-
-# ---- 千山茶莊 (prototype tea shop) further east, by the lake road
-WD.put('old_tea_shop', 86, L.ROAD_Y - 1, foot=(11, 3), kind='house', fade=True, wtex=OLD + 'town_tea_shop.png',
-       info=info('town_tea_shop'), tag='tea_shop', light=dict(at=(0, -24), r=72, color='warm', kind='window'))
-
-# ---- 老茶廠 up the lane behind the tea shop（叔叔說：永安設了第一間製茶的工廠）
-WD.put('24_Additional_Houses_Post_Apocalyptic_House_2', 86, 38, foot=(13, 5), kind='house', fade=True, tag='tea_factory',
-       info=story('tea_factory'), script=STORY, vars=dict(stamp_id='tea_factory'))
-WD.put('City_Props_Stacked_Barrels_1', 79.5, 39, foot=(2, 1))
-WD.put('Crate_Dark_Brown_Empty', 81.5, 40, foot=(1, 1))
-WD.put('Garden_Big_Wood_Cart_Empty', 90.5, 41, foot=(2, 1))
-WD.put('Tree_Trunk_Oak_Big', 94.5, 37, foot=(1, 1))
-
-# ---- houses south of the road: a mountain village, tin roofs and brick
-WD.put('24_Additional_Houses_Post_Apocalyptic_House_1', 53.5, L.ROAD_Y + 12, foot=(13, 5), kind='house', fade=True, light=WIN)
-WD.put('Farmer_House_2', 66, L.ROAD_Y + 12, foot=(10, 4), kind='house', fade=True, tag='community_hall',
+anchor('school_sign', 185, 106)
+anchor('student_id', 194, 104)
+# 東邊的人家、活動中心、菜園、橘子園
+WD.put('24_Additional_Houses_Post_Apocalyptic_House_1', 198, 93, foot=(13, 5), kind='house', fade=True, light=WIN)
+WD.put('City_Props_Hanging_Clothes_1', 207, 91, foot=(4, 1))
+WD.put('Farmer_House_2', 207, 105, foot=(10, 4), kind='house', fade=True, tag='community_hall',
        light=dict(at=(18, -20), r=52, color='warm', kind='window'))
-WD.put('Camping_Wood_Board_2', 71.5, L.ROAD_Y + 13, foot=(2, 1), tag='hall_board')
-WD.put('24_Additional_Houses_Post_Apocalyptic_House_2', 84.5, L.ROAD_Y + 12, foot=(13, 5), kind='house', fade=True, flip=True, light=WIN)
-WD.put('Farmer_House_1', 19, L.ROAD_Y + 14, foot=(8, 4), kind='house', fade=True, light=dict(at=(-14, -18), r=44, color='warm', kind='window'))
-WD.put('City_Props_Hanging_Clothes_1', 24, L.ROAD_Y + 13, foot=(4, 1))
-WD.put('Chicken_Coop', 13, L.ROAD_Y + 13, foot=(4, 2), kind='house', fade=True)
-WD.put('City_Props_Hanging_Clothes_5', 78, L.ROAD_Y + 14, foot=(4, 1))
-WD.put('Garden_Bush_Potted_3', 60.5, L.ROAD_Y + 13, foot=(1, 1))
-WD.put('Garden_Bush_Potted_5', 71, L.ROAD_Y + 11, foot=(1, 1))
-anchor('food_cart', 47, 58)
-anchor('chairperson', 66, L.ROAD_Y + 14)
+WD.put('Camping_Wood_Board_2', 213.5, 107, foot=(2, 1), tag='hall_board')
+anchor('chairperson', 208, 107)
+WD.put('old_stall_red', 202, 98, foot=(2, 1), wtex=OLD + 'town_stall_red.png')
+WD.put('old_well', 205, 95, foot=(2, 1), wtex=OLD + 'town_well.png')
+WD.put('Chicken_Coop', 212, 93, foot=(4, 2), kind='house', fade=True)
+WD.put('Garden_Bush_Potted_3', 201.5, 106, foot=(1, 1))
+WD.put('Garden_Bush_Potted_5', 212, 106, foot=(1, 1))
 
-# ---- tea hill: the prototype's 茶農老厝 with its drying racks sits into the slope
-WD.put('old_farmstead', 19, 37, foot=(12, 5), kind='house', fade=True, wtex=OLD + 'tea_farmstead.png',
-       info=info('tea_farmstead'), tag='farmstead', script=STORY, vars=dict(stamp_id='farmstead'),
-       light=dict(at=(10, -30), r=56, color='warm', kind='window'))
-anchor('tea_info', 46, 33)
-anchor('patrol', 46, 25)
-anchor('tea_grandma', 40, 33)
-anchor('trap1', 15, 20)
-anchor('trap2', 72, 12)
-anchor('lookout', 64, 6)
-WD.put('old_lookout_deck', 63, 8, foot=(5, 2), wtex=OLD + 'tea_lookout_deck.png', info=info('tea_lookout_deck'), tag='telescope')
-WD.put(TL.CUSTOM + 'Telescope.png', 67, 6, foot=(1, 1), fade=True, tag='spyglass',
-       im=pix(img(TL.CUSTOM + 'Telescope.png'), 32, (26, 30)),
-       info=story('spyglass'), script='res://scripts/story/Spyglass.gd',
-       vars=dict(stamp_id='turtle_island', focus_x=float(L.TURTLE_FOCUS[0] * 32), focus_y=float(L.TURTLE_FOCUS[1] * 32)))
-WD.put('Camping_Benched_Table_1', 57, 9, foot=(2, 1))
-WD.put('old_tea_signpost', 46.5, 38, foot=(1, 1), wtex=OLD + 'tea_signpost_mid.png', hires=True)
-# 三塊年代石碑（1979 動工、1987 蓄水、1998 廢村）— 要照時間順序摸
-for i, yr in enumerate((1979, 1987, 1998)):
-    WD.put(TL.CUSTOM + 'StoneStele.png', 52 + i * 3, 5, foot=(1, 1), tag='stele_%d' % yr,
-           im=PA.year_stele(yr), info=story('stele_%d' % yr), script='res://scripts/story/YearStele.gd',
-           vars=dict(year=yr))
-# 茶山上的石頭土地公
-WD.put('stone_tudigong', 33, 1, foot=(1, 1), tag='tudigong_hill', im=PA.stone_tudigong(1),
-       info=story('tudigong_hill'), script=STORY, vars=dict(stamp_id='tudigong_hill'),
-       light=dict(at=(0, -8), r=30, color='red', kind='tudigong'))
-WD.put('Tree_Oak_Green_Big', 31.5, 1, foot=(1, 1), kind='tree', fade=True, sway=0.6)
-# 步道植物：茶樹
-WD.put('tea_plant', 48.5, 39, foot=(1, 1), tag='plant_tea', im=PA.tea_plant(),
-       info=story('plant_tea'), script=STORY, vars=dict(stamp_id='plant_tea'))
+CROPS = ['Crop_Cabbage_Ripe', 'Crop_Cauliflower_Ripe', 'Crop_Chili_Pepper_Ripe', 'Crop_Grain_Ripe', 'Crop_Cabbage_Stage_1']
+fields = [(186, 111, 193, 114, 0), (208, 96, 214, 99, 2), (62, 107, 71, 109, 1)]
+for (x0, y0, x1, y1, ci) in fields:
+    m = L.rect(x0, y0, x1, y1)
+    G.autotile(can, m, G.B_SOIL)
+    for y in range(y0 + 1, y1 + 1, 2):
+        for x in range(x0 + 1, x1):
+            stamp(img(single(CROPS[(ci + (x // 5)) % len(CROPS)])), x * T, y * T - 4)
+    WD.block[y0:y1 + 1, x0:x1 + 1] = True
+    WD.reserved[y0 - 1:y1 + 2, x0 - 1:x1 + 2] = True
+DR = ImageDraw.Draw(can)
+WD.put('Scarecrow', 190, 113, foot=(1, 1))
+WD.put('Garden_Big_Wood_Cart_Full_1', 184, 112, foot=(2, 1))
+# 橘子園（叔叔說：先是米，後來有人種起橘子，再後來茶葉才進來）
+for gy in (114, 118, 122):
+    for gx in (199.5, 203.5, 207.5):
+        if gx < 214 - (gy - 114) * 0.2:
+            WD.put(ORANGE[int(R.integers(0, len(ORANGE)))], gx + R.random(), gy, foot=(1, 1), kind='tree', fade=True, reserve=0, sway=0.5)
+WD.reserved[111:124, 198:211] = True
+WD.put('Camping_Sign_2', 197.5, 113, foot=(1, 1), tag='orange_sign',
+       info=story('orange_grove'), script=STORY, vars=dict(stamp_id='orange_grove'))
+WD.put('Crate_Brown_Oranges', 198.5, 111, foot=(1, 1))
+WD.put('Crate_Dark_Brown_Oranges', 199.6, 111, foot=(1, 1), dx=2)
+for gx in (212.5, 215):
+    WD.put(BANANA[int(R.integers(0, 2))], gx, 120, foot=(1, 1), kind='tree', fade=True, reserve=0, sway=0.8)
 
-# ---- 河岸 (river bank north of the tea hill)
-WD.put('City_Props_Bench_1', 40, -3, foot=(2, 1))
-WD.put('Camping_Sign_2', 46, -2, foot=(1, 1))
-WD.put('Vehicles_Boat_1_Down_1', 47.5, -8, foot=(0, 0), block=False, reserve=0, shadow=False)
-WD.put('Camping_Fish_Bucket_1', 41.5, -6, foot=(1, 1))
-
-# ---- 古道 & azaleas, ruins, bulletin, 翡翠水庫 sign
-anchor('azalea1', 84, 22)
-anchor('azalea2', 92, 26)
-anchor('azalea3', 104, 36)
-anchor('azalea4', 106, 44)
-WD.put('old_ruin', 97, 46, foot=(6, 3), kind='house', fade=True, wtex=OLD + 'lake_obj_05.png', info=info('lake_obj_05'), tag='ruin')
-WD.put('old_bulletin', 102, L.ROAD_Y - 3, foot=(2, 1), wtex=OLD + 'lake_obj_12.png', info=info('lake_obj_12'), tag='bulletin', hires=True)
-WD.put('old_dock_sign', 107.5, L.ROAD_Y - 5, foot=(4, 1), wtex=OLD + 'town_dock_sign.png', tag='reservoir_sign')
-WD.put('Camping_Sign_3', 79, 22, foot=(1, 1), tag='trail_sign',
-       info=story('trail_sign'), script=STORY, vars=dict(stamp_id='trail_sign'))
-# 古道旁掛著鍋子的老樹（魔神仔的傳說）
-WD.put('Camping_Tree_Dead_3', 89.5, 29, foot=(1, 1), kind='tree', fade=True, tag='pot_tree', im=PA.pot_tree(),
-       info=story('pot_tree'), script='res://scripts/story/PotTree.gd', vars=dict(stamp_id='pot_tree'))
-# 湖邊的石頭土地公
-WD.put('stone_tudigong', 102.5, 41, foot=(1, 1), tag='tudigong_lake', im=PA.stone_tudigong(2),
-       info=story('tudigong_lake'), script=STORY, vars=dict(stamp_id='tudigong_lake'),
-       light=dict(at=(0, -8), r=30, color='red', kind='tudigong'))
-# 步道植物：姑婆芋、筆筒樹
-WD.put('plant_taro', 88, 21, foot=(1, 1), tag='plant_taro', im=PA.giant_taro(),
-       info=story('plant_taro'), script=STORY, vars=dict(stamp_id='plant_taro'))
-WD.put('plant_fern', 99.5, 37, foot=(1, 1), kind='tree', fade=True, tag='plant_fern', im=PA.tree_fern(),
-       info=story('plant_fern'), script=STORY, vars=dict(stamp_id='plant_fern'), sway=0.8)
-
-# ---- 失落的村莊 overlook: stone marker by the steps that lead into the lake
+# ---- 直潭的河岸：失落的村莊、棧橋、水位計
 STELE_PATH = TL.os.path.join(TL.HERE, 'oldprops', 'lost_village_stele.png')
 TL.os.makedirs(TL.os.path.dirname(STELE_PATH), exist_ok=True)
 SK.stele_image().save(STELE_PATH)
-WD.put('lost_village_stele', 38.5, 94, foot=(2, 1), wtex=STELE_PATH, tag='lost_village_stele', hires=True, info={
+WD.put('lost_village_stele', 160.5, 96, foot=(2, 1), wtex=STELE_PATH, tag='lost_village_stele', hires=True, info={
     'title': '失落的村莊',
     'desc': '翡翠水庫蓄水以前，這一帶有好幾個聚落。水庫蓋好後，碧山村沉到了水底，村民把土地公請到了岸上。\n'
             '枯水期水位下降的時候，湖面下會露出老屋的屋頂和石階——那就是「失落的村莊」。\n'
             '（棧橋盡頭的水位計，可以模擬不同水位看看。）'})
-WD.put('City_Props_Bench_1', 46.5, 94, foot=(2, 1))
-anchor('sunken_view', 42, 93)
-WD.anchors['sunken_focus'] = (SUNK_FOCUS[0], SUNK_FOCUS[1] + OY)
-WD.anchors['turtle_focus'] = (L.TURTLE_FOCUS[0], L.TURTLE_FOCUS[1] + OY)
+WD.put('City_Props_Bench_1', 168, 98, foot=(2, 1))
+anchor('sunken_view', 164, 97)
+WD.anchors['sunken_focus'] = SUNK_FOCUS
+WD.anchors['turtle_focus'] = L.TURTLE_FOCUS
+for i, (tx, ty) in enumerate([(159, 95), (178, 112), (182.5, 115.5), (189, 120.5), (196, 126.5)]):
+    anchor('turtle%d' % (i + 1), int(round(tx)), int(round(ty)))
+anchor('gauge', L.PIER_X1 + 1, L.PIER_Y1 - 1)
+anchor('captain', L.PIER_X0 - 1, L.PIER_Y1 - 1)
+anchor('surface_return', L.PIER_X0, L.PIER_Y1 - 2)      # 從水底回來站的地方
+WD.put(TL.CUSTOM + 'FerryBoat.png', L.PIER_X1 + 5.5, L.PIER_Y1, foot=(0, 0), block=False, reserve=0, shadow=False, tag='ferry', im=PA.ferry())
+WD.put('Camping_Fish_Crate_3', L.PIER_X0 - 1.7, L.PIER_Y1 - 2, foot=(1, 1), block=False, reserve=0)
+WD.put('City_Props_Street_Lamp_3', 172, 110, foot=(1, 1), fade=True, light=dict(at=(0, -40), r=70, color='warm', kind='lamp'))
+WD.put('City_Props_Bench_1', 192, 124, foot=(2, 1))
 
-# ---- south shore
-for i, (tx, ty) in enumerate([(33, 89), (41, 91), (49, 90), (58, 90), (66, 91)]):
-    anchor('turtle%d' % (i + 1), tx, ty)
-anchor('gauge', 53, L.PIER_Y1 - 1)
-anchor('captain', 50, L.PIER_Y1 - 1)
-anchor('stele', 60, 86)
-# 清明節的接駁船，靠在棧橋平台邊
-WD.put(TL.CUSTOM + 'FerryBoat.png', 57.5, L.PIER_Y1, foot=(0, 0), block=False, reserve=0, shadow=False, tag='ferry',
-       im=PA.ferry())
-WD.put('Camping_Fish_Crate_3', 49.3, L.PIER_Y1 - 2, foot=(1, 1), block=False, reserve=0)
+# ============================================================ 上直潭：老茶廠（叔叔說：永安設了第一間製茶的工廠）
+WD.put('24_Additional_Houses_Post_Apocalyptic_House_2', 175, 74, foot=(13, 5), kind='house', fade=True, tag='tea_factory',
+       info=story('tea_factory'), script=STORY, vars=dict(stamp_id='tea_factory'))
+WD.put('City_Props_Stacked_Barrels_1', 183, 75, foot=(2, 1))
+WD.put('Crate_Dark_Brown_Empty', 167, 75, foot=(1, 1))
+# ============================================================ 柑腳坑：護安宮
+WD.put(TL.CUSTOM + 'LandGodShrine.png', 144.5, 65, foot=(5, 3), fade=True, info=story('temple_huan'), tag='temple_huan', kind='house',
+       im=pix(img(TL.CUSTOM + 'LandGodShrine.png'), 56, (92, 126)), light=dict(at=(0, -34), r=70, color='red', kind='shrine'))
+sign('ganjiao', '柑腳坑', 154.5, 69, 'blue')
+# ============================================================ 水底寮（北宜公路 30K）：公車站、淡蘭古道
+WD.put('Vehicles_Bus_Stop_1', 212.5, 15, foot=(4, 1), fade=True, tag='bus_stop', light=dict(at=(0, -14), r=44, color='cool'))
+WD.put('old_bus_stop', 210, 19, foot=(1, 1), wtex=OLD + 'town_bus_stop.png', tag='bus_sign', hires=True,
+       info=story('bus_sign'), script=STORY, vars=dict(stamp_id='bus_sign'))
+sign('shuidiliao', '水底寮', 214, 20, 'green')
+WD.put('Camping_Sign_3', 209.5, 12, foot=(1, 1), tag='trail_sign',
+       info=story('trail_sign'), script=STORY, vars=dict(stamp_id='trail_sign'))
+WD.put('Camping_Tree_Dead_3', 213.5, 6, foot=(1, 1), kind='tree', fade=True, tag='pot_tree', im=PA.pot_tree(),
+       info=story('pot_tree'), script='res://scripts/story/PotTree.gd', vars=dict(stamp_id='pot_tree'))
+# ============================================================ 27K：勝安宮牌樓、永安社區大石頭
+PF = SG.paifang('paifang', '勝安宮')
+WD.put('paifang', 93.3, 36, foot=(0, 0), wtex=PF, hires=True, tag='paifang', block=False, shadow=False)
+for x in (90, 91, 95, 96):
+    WD.block[36, x] = x in (90, 91, 95, 96)
+WD.reserved[30:38, 87:101] = True
+WD.put('yongan_stone', 99.2, 35, foot=(4, 1), wtex=SG.boulder('yongan_stone', '永安社區'), hires=True, tag='yongan_stone', info=story('sign_entrance'))
+WD.put('km27', 88.4, 32, foot=(1, 1), wtex=SG.km_post('km27', '27K'), hires=True, tag='km27')
+# ============================================================ 塗潭道路：土虱頭觀景臺
+WD.put(TL.CUSTOM + 'Telescope.png', 79, 66, foot=(1, 1), fade=True, tag='spyglass',
+       im=pix(img(TL.CUSTOM + 'Telescope.png'), 32, (26, 30)),
+       info=story('spyglass'), script='res://scripts/story/Spyglass.gd',
+       vars=dict(stamp_id='turtle_island', focus_x=float(L.TURTLE_FOCUS[0] * 32), focus_y=float(L.TURTLE_FOCUS[1] * 32)))
+WD.put('City_Props_Bench_1', 77, 69, foot=(2, 1))
+sign('tushitou', '土虱頭觀景臺', 77, 64, 'wood')
+# ============================================================ 千島湖觀景臺：木棧台、三塊年代石碑（要照時間順序摸）
+WD.put('old_lookout_deck', 56, 99, foot=(5, 2), wtex=OLD + 'tea_lookout_deck.png', info=info('tea_lookout_deck'), tag='telescope')
+anchor('lookout', 60, 101)
+for i, yr in enumerate((1979, 1987, 1998)):
+    WD.put(TL.CUSTOM + 'StoneStele.png', 59.6 + i * 1.9, 96 if i == 1 else 97, foot=(1, 1), tag='stele_%d' % yr,
+           im=PA.year_stele(yr), info=story('stele_%d' % yr), script='res://scripts/story/YearStele.gd',
+           vars=dict(year=yr))
+sign('qiandao', '千島湖觀景臺', 68, 90, 'wood', 'sign_qiandao')
+# ============================================================ 岔路口：茶行、小吃
+WD.put('old_tea_shop', 66, 113, foot=(11, 3), kind='house', fade=True, wtex=OLD + 'town_tea_shop.png',
+       info=info('town_tea_shop'), tag='tea_shop', light=dict(at=(0, -24), r=72, color='warm', kind='window'))
+WD.put('Farmer_House_1', 81.5, 112, foot=(8, 4), kind='house', fade=True, light=dict(at=(-14, -18), r=44, color='warm', kind='window'))
+WD.put('old_stall_blue', 79, 116, foot=(2, 1), wtex=OLD + 'town_stall_blue.png')
+sign('tutan', '塗潭', 78.8, 119, 'blue')
+# ============================================================ 八卦茶園
+WD.put('old_farmstead', 50.5, 120, foot=(12, 5), kind='house', fade=True, wtex=OLD + 'tea_farmstead.png',
+       info=info('tea_farmstead'), tag='farmstead', script=STORY, vars=dict(stamp_id='farmstead'),
+       light=dict(at=(10, -30), r=56, color='warm', kind='window'))
+sign('bagua', '八卦茶園', 60, 121, 'wood', 'sign_bagua')
+anchor('tea_grandma', 47, 121)
+anchor('tea_info', 54, 121)
+anchor('patrol', 43, 127)
+anchor('trap1', 43, 136)
+anchor('trap2', 25, 124)
+WD.put('stone_tudigong', 46, 104, foot=(1, 1), tag='tudigong_hill', im=PA.stone_tudigong(1),
+       info=story('tudigong_hill'), script=STORY, vars=dict(stamp_id='tudigong_hill'),
+       light=dict(at=(0, -8), r=30, color='red', kind='tudigong'))
+WD.put('Tree_Oak_Green_Big', 48.5, 103, foot=(1, 1), kind='tree', fade=True, sway=0.6)
+WD.put('tea_plant', 57.5, 121, foot=(1, 1), tag='plant_tea', im=PA.tea_plant(),
+       info=story('plant_tea'), script=STORY, vars=dict(stamp_id='plant_tea'))
+sign('eyu', '鱷魚島', 21.5, 132, 'wood', 'sign_eyu')
+WD.put('City_Props_Bench_1', 24.5, 134, foot=(2, 1))
+# ============================================================ 塗潭：福德宮、紅磚廢墟
+WD.put(TL.CUSTOM + 'LandGodShrine.png', 103, 110, foot=(3, 2), fade=True, info=story('temple_tutan'), tag='temple_tutan',
+       im=pix(img(TL.CUSTOM + 'LandGodShrine.png').transpose(Image.FLIP_LEFT_RIGHT), 48, (56, 77)), light=dict(at=(0, -20), r=52, color='red', kind='shrine'))
+WD.put('old_ruin', 96.5, 113, foot=(6, 3), kind='house', fade=True, wtex=OLD + 'lake_obj_05.png', info=info('lake_obj_05'), tag='ruin')
+# ============================================================ 勝安宮
+WD.put(TL.CUSTOM + 'LandGodShrine.png', 115, 86, foot=(5, 3), fade=True, info=story('temple_shengan'), tag='temple_shengan', kind='house',
+       im=pix(img(TL.CUSTOM + 'LandGodShrine.png'), 56, (92, 126)), light=dict(at=(0, -34), r=70, color='red', kind='shrine'))
+# ============================================================ 永安景觀步道
+sign('trail_n', '永安景觀步道', 104, 129, 'wood', 'sign_trail_n')
+WD.put('old_bulletin', 96.5, 128, foot=(2, 1), wtex=OLD + 'lake_obj_12.png', info=info('lake_obj_12'), tag='bulletin', hires=True)
+anchor('azalea1', 101, 133)
+anchor('azalea2', 102, 140)
+anchor('azalea3', 109, 149)
+anchor('azalea4', 122, 156)
+WD.put('plant_taro', 98.4, 137, foot=(1, 1), tag='plant_taro', im=PA.giant_taro(),
+       info=story('plant_taro'), script=STORY, vars=dict(stamp_id='plant_taro'))
+WD.put('plant_fern', 104.5, 145, foot=(1, 1), kind='tree', fade=True, tag='plant_fern', im=PA.tree_fern(),
+       info=story('plant_fern'), script=STORY, vars=dict(stamp_id='plant_fern'), sway=0.8)
+WD.put('stone_tudigong', 115, 152, foot=(1, 1), tag='tudigong_lake', im=PA.stone_tudigong(2),
+       info=story('tudigong_lake'), script=STORY, vars=dict(stamp_id='tudigong_lake'),
+       light=dict(at=(0, -8), r=30, color='red', kind='tudigong'))
+sign('trail_s', '步道南口', 129.5, 158, 'wood', 'sign_trail_s')
+WD.put('City_Props_Bench_1', 126, 158, foot=(2, 1))
+WD.put('Vehicles_Boat_1_Down_1', L.RAFT_X1 + 2.5, L.RAFT_Y + 2, foot=(0, 0), block=False, reserve=0, shadow=False)
 
-# ===================================================================== southern meadow: farms, orchard, pond, park
+# ============================================================ 路邊的東西：反光鏡（急彎外側）、電線桿、路燈
+def roadside(points, width, dist, off, side):
+    """沿著路走 dist 格，往左（1）／右（-1）離開路邊 off 格的那一點"""
+    x, y, nx, ny, s = TR.resample(TR.px(points), 4.0)
+    i = min(len(s) - 1, int(np.searchsorted(s, dist * T)))
+    o = (width / 2 + off) * T * side
+    return (x[i] + nx[i] * o) / T - 0.5, (y[i] + ny[i] * o) / T - 0.5
+
+
+def hairpins(points, width):
+    """轉得最急的地方（曲率大），回傳外側的位置"""
+    x, y, nx, ny, s = TR.resample(TR.px(points), 4.0)
+    ang = np.unwrap(np.arctan2(ny, nx))
+    k = np.zeros_like(ang)
+    w = 10
+    k[w:-w] = ang[2 * w:] - ang[:-2 * w]
+    out, last = [], -999
+    for i in np.argsort(-np.abs(k)):
+        if abs(k[i]) < 1.25:
+            break
+        if all(abs(s[i] - s[j]) > 12 * T for j in out):
+            out.append(i)
+    res = []
+    for i in out:
+        side = -1 if k[i] > 0 else 1                 # 彎道外側
+        o = (width / 2 + 0.95) * T * side
+        res.append(((x[i] + nx[i] * o) / T - 0.5, (y[i] + ny[i] * o) / T - 0.5))
+    return res
+
+
+def ok_spot(tx, ty):
+    x, y = int(round(tx)), int(round(ty))
+    return 2 <= x < W - 2 and 3 <= y < H - 2 and not (WAY | L.paths | L.plaza | L.clearings)[y, x] and not water[y, x] and not wall_t[y, x]
+
+
+MIRROR = SG.mirror()
+nm = 0
+for pts, wd in L.LANES[:3]:
+    for (tx, ty) in hairpins(pts, wd):
+        if ok_spot(tx, ty):
+            WD.put('mirror', round(tx * 2) / 2, int(round(ty)), foot=(1, 1), im=MIRROR, tag=None, reserve=0)
+            nm += 1
+for pts, wd in ((L.TUTAN_LN, 2.5), (L.LOST_LN, 2.5), (L.BAGUA_LN, 2.4), (L.TUTAN_RD, 2.5), (L.ZHITAN_LN, 2.5)):
+    total = TR.resample(TR.px(pts), 4.0)[4][-1] / T
+    for k, dist in enumerate(np.arange(7, total - 4, 15)):
+        for side in ((1, -1) if k % 2 else (-1, 1)):
+            tx, ty = roadside(pts, wd, dist, 0.9, side)
+            if ok_spot(tx, ty) and not WD.reserved[int(round(ty)), int(round(tx))] or (ok_spot(tx, ty) and not WD.block[int(round(ty)), int(round(tx))]):
+                if k % 2:
+                    WD.put('City_Props_Street_Lamp_1', int(round(tx)), int(round(ty)), foot=(1, 1), fade=True, light=LAMP, reserve=0)
+                else:
+                    WD.put('City_Props_Electric_Pole_1', int(round(tx)), int(round(ty)), foot=(1, 1), fade=True, reserve=0)
+                break
+# 停在路邊的車
+for n, tx, ty in (('Vehicles_Car_Left_1', 79.4, 70), ('Vehicles_Car_Right_3', 79.6, 102)):
+    WD.put(n, tx, ty, foot=(4, 1), block=True) if ok_spot(tx, ty) or n.endswith('Left_1') else None
+
+# lake life: lily pads in the shallows, driftwood, rocks
 def water_less(name):
     """Lily pads etc. are drawn on a water tile; drop the water so they sit on any water."""
     a = np.asarray(img(single(name))).copy()
@@ -573,79 +530,26 @@ def water_less(name):
 
 
 LILY = [water_less('Terrains_and_Fences_Props_Water_%d' % i) for i in (2, 3, 4, 5, 7, 8, 10)]
-
-# vegetable fields with fences
-CROPS = ['Crop_Cabbage_Ripe', 'Crop_Cauliflower_Ripe', 'Crop_Chili_Pepper_Ripe', 'Crop_Grain_Ripe', 'Crop_Cabbage_Stage_1']
-fields = [(14, 66, 24, 72, 0), (26, 66, 32, 72, 1), (14, 75, 22, 80, 3), (24, 75, 32, 80, 2)]
-for (x0, y0, x1, y1, ci) in fields:
-    m = L.rect(x0, y0, x1, y1)
-    G.autotile(can, m, G.B_SOIL)
-    for y in range(y0 + 1, y1, 2):
-        for x in range(x0 + 1, x1):
-            stamp(img(single(CROPS[(ci + (x // 5)) % len(CROPS)])), x * T, (y + OY) * T - 4)
-    WD.block[y0 + OY:y1 + OY + 1, x0:x1 + 1] = True
-    WD.reserved[y0 + OY - 1:y1 + OY + 2, x0 - 1:x1 + 2] = True
-DR = ImageDraw.Draw(can)
-WD.put('Garden_Big_Wood_Cart_Full_1', 33.5, 74, foot=(2, 1))
-WD.put('Hay_Dry_Pile', 12, 73, foot=(2, 1))
-WD.put('Doghouse', 25, 64, foot=(2, 1))
-WD.put('Scarecrow', 23, 73, foot=(1, 1))
-WD.put('Well_Usable_Bucket_Full', 34.5, 70, foot=(2, 1))
-
-# 橘子園（叔叔說：先是米，後來有人種起橘子，再後來茶葉才進來）
-for gy in range(69, 80, 4):
-    for gx in range(58, 72, 4):
-        if R.random() < 0.9:
-            WD.put(ORANGE[int(R.integers(0, len(ORANGE)))], gx + R.random(), gy, foot=(1, 1), kind='tree', fade=True, reserve=0, sway=0.5)
-WD.reserved[66 + OY:81 + OY, 56:73] = True
-WD.put('Camping_Sign_2', 56, 68, foot=(1, 1), tag='orange_sign',
-       info=story('orange_grove'), script=STORY, vars=dict(stamp_id='orange_grove'))
-WD.put('Crate_Brown_Oranges', 57.5, 69, foot=(1, 1))
-WD.put('Crate_Dark_Brown_Oranges', 58.6, 69, foot=(1, 1), dx=2)
-for gx in (76.5, 79.5):
-    WD.put(BANANA[int(R.integers(0, 2))], gx, 68, foot=(1, 1), kind='tree', fade=True, reserve=0, sway=0.8)
-
-# fish pond (water painted by ground.py)
-pond = L.pond
-ys, xs = np.nonzero(pond & ~binary_dilation(~pond, iterations=1))
-for i in R.choice(len(ys), size=min(14, len(ys)), replace=False):
-    stamp(LILY[int(R.integers(0, len(LILY)))], xs[i] * T, ys[i] * T)
-WD.block |= pond
-WD.reserved |= binary_dilation(pond, iterations=2)
-WD.put('Camping_Fishing_Spot_3', 92.5, 68, foot=(2, 1), block=True)
-
-# more homes on the lane to the beach
-WD.put('Farmer_House_1', 50, 74, foot=(8, 4), kind='house', fade=True, light=dict(at=(-14, -18), r=44, color='warm', kind='window'))
-WD.put('City_Props_Container_House_1', 80, 80, foot=(5, 3), kind='house', fade=True)
-for (bx, by) in [(36, 80), (46, 84)]:
-    WD.put('City_Props_Bench_1', bx, by, foot=(2, 1))
-for (fx, fy) in [(34, 82), (48, 82), (40, 78)]:
-    WD.put('City_Props_Flower_Bush_%d' % int(R.integers(1, 7)), fx, fy, foot=(2, 1))
-WD.put('City_Props_Street_Lamp_3', 45, 86, foot=(1, 1), fade=True, light=dict(at=(0, -40), r=70, color='warm', kind='lamp'))
-WD.put('City_Props_Street_Lamp_3', 50, L.PIER_Y0 - 1, foot=(1, 1), fade=True, light=dict(at=(0, -40), r=70, color='warm', kind='lamp'))
-
-# roadside: guardrail along the lake end of the road, view sign
-for x in range(96, 104, 2):
-    WD.put('City_Props_Traffic_Barrier_1', x + 0.5, L.ROAD_Y + 3, foot=(2, 1))
-WD.put('Camping_Binoculars_1', 110, L.ROAD_Y - 2, foot=(1, 1))
-WD.put('City_Props_Bench_1', 105, L.ROAD_Y - 4, foot=(2, 1))
-
-# lake life: lily pads in the shallows, driftwood, rocks
 shallow = L.lake & ~L.deep & ~binary_dilation(~L.lake, iterations=1)
 ys, xs = np.nonzero(shallow & (L.N1 > 0.55))
-for i in R.choice(len(ys), size=min(70, len(ys)), replace=False):
+for i in R.choice(len(ys), size=min(60, len(ys)), replace=False):
     stamp(LILY[int(R.integers(0, len(LILY)))], xs[i] * T, ys[i] * T)
 ys, xs = np.nonzero(L.lake & L.deep)
 for i in R.choice(len(ys), size=12, replace=False):
     stamp(water_less('Camping_Floating_Wood_%d' % int(R.integers(1, 4))), xs[i] * T, ys[i] * T)
-for (rx, ry) in [(126, 40), (124, 64), (136, 92), (88, 104), (112, 98), (120, 12), (144, 34), (150, 62), (128, 110)]:
-    WD.put('21_Beach_Big_Sea_Rock_Vers_%d' % int(R.integers(1, 3)), rx, ry, foot=(2, 1), block=True, reserve=0, shadow=False)
 
 WD.anchors['sunken_rect'] = SUNK_BOX   # art px
 
+# 地名 → 走得到的一格（名字和說明在 scripts/maps/Places.gd）。小地圖、左上角地名、直接過去都用這份
+PLACE_AT = dict(zhitan=(156, 91), school=(186, 106), lost_village=(164, 97), pier=(174, 113), orange=(196, 113), tea_factory=(175, 76),
+                ganjiao=(145, 67), shuidiliao=(211, 17), old_trail=(211, 9), entrance=(97, 34), tushitou=(76, 67), qiandao=(60, 101),
+                fork=(75, 110), bagua=(52, 122), crocodile=(23, 134), tutan=(103, 112), shengan=(115, 88), trail_north=(100, 129), trail_south=(130, 160),
+                rd_highway_w=(120, 18), rd_highway_e=(180, 4), rd_tutan=(65, 50), rd_zhitan=(172, 53), rd_lake=(132, 84))
+
+WD.reserved |= binary_dilation(WD.walk_extra, iterations=3)
 # keep story anchors clear of trees
-for name, av in WD.anchors.items():
-    if len(av) != 2:
+for name, av in list(WD.anchors.items()) + list(PLACE_AT.items()):
+    if len(av) != 2 or name in ('sunken_focus', 'turtle_focus'):
         continue
     ax, ay = av
     WD.reserved[max(0, int(ay) - 3):int(ay) + 3, max(0, int(ax) - 3):int(ax) + 4] = True
@@ -683,57 +587,69 @@ def poisson(mask, r, k=20):
     return pts
 
 
-keep_clear = L.paths | L.road | L.plaza | L.school_yard
+keep_clear = L.way | L.beach
+SHADE_T = L.SHADE
+PLAYABLE = binary_dilation(L.way | L.open_land, iterations=1) & ~water_t       # 走得到的地方（粗略）
+near_way = binary_dilation(PLAYABLE, iterations=6)
 
 
 def canopy_ok(name, tx, ty, allow=0.15):
     w, h = img(single(name)).size
-    x0, x1 = int(tx - w / 32), int(tx + w / 32)
-    y0 = int(ty - h / 16) + 1
+    x0, x1 = int(tx - w / 32 + 0.5), int(tx + w / 32)
+    y0 = int(ty - h / 16) + 2
     reg = keep_clear[max(0, y0):ty + 1, max(0, x0):x1 + 1]
     return reg.mean() <= allow if reg.size else True
 
 
-free_for_trees = ~WD.reserved & ~water & ~WD.block & ~L.paths & ~L.road & ~L.plaza & ~L.school_yard & ~L.soil & ~GI['sand']
-free_for_trees &= ~binary_dilation(water, iterations=2)
+ROUND = CAMP_GREEN + OAKS                                        # 相思樹、樟樹那種圓圓的闊葉樹
+SMALL = ['Tree_Oak_Green_Small', 'Tree_Oak_Blue_Green_Small', 'Tree_Birch_Green_Small', 'Tree_Pine_Green_Small']
+solid = WD.block & ~water
+free_for_trees = ~WD.reserved & ~water & ~WD.block & ~L.way & ~GI['sand']
+free_for_trees &= ~binary_dilation(water, iterations=1)
 dense = free_for_trees & L.forest
-for (fx, fy) in poisson(dense, 2.1):
+for (fx, fy) in poisson(dense, 1.85):
     tx, ty = int(fx), int(fy)
-    if L.YYd[ty, tx] < 44 or tx < 12:
-        name = PINES[int(R.integers(0, len(PINES)))] if R.random() < 0.7 else CAMP_GREEN[int(R.integers(0, len(CAMP_GREEN)))]
+    high = np.clip((L.Z[ty, tx] - 380) / 120.0, 0, 1)            # 越高越多針葉樹（北宜公路那一帶的柳杉）
+    if R.random() < 0.06 + 0.62 * high:
+        pool = PINES
     else:
-        pool = CAMP_GREEN + OAKS
-        name = pool[int(R.integers(0, len(pool)))]
-        if R.random() < 0.08:
-            name = CAMP_WARM[int(R.integers(0, len(CAMP_WARM)))]
-    if not canopy_ok(name, tx, ty):
-        continue
-    WD.put(name, tx, ty, foot=(1, 1), kind='tree', fade=True, reserve=0, dx=int(R.integers(-4, 5)), grid=True,
+        pool = ROUND
+    name = pool[int(R.integers(0, len(pool)))]
+    if R.random() < 0.010:
+        name = CAMP_WARM[int(R.integers(0, len(CAMP_WARM)))]
+    if near_way[ty, tx] and not canopy_ok(name, tx, ty):
+        name = SMALL[int(R.integers(0, len(SMALL)))]
+        if not canopy_ok(name, tx, ty, 0.0):
+            continue
+    WD.put(name, tx, ty, foot=(1, 1), kind='tree', fade=True, reserve=0, dx=int(R.integers(-4, 5)), dy=int(R.integers(-3, 4)), grid=True,
            sway=float(0.55 + 0.4 * R.random()))
 
 # sparse trees & groves on open land
-sparse = free_for_trees & ~L.forest & (L.N2 > 0.58)
-for (fx, fy) in poisson(sparse, 3.2):
+sparse = free_for_trees & ~L.forest & (L.N2 > 0.56)
+for (fx, fy) in poisson(sparse, 3.0):
     tx, ty = int(fx), int(fy)
     if WD.reserved[ty, tx]:
         continue
-    pool = CAMP_GREEN + OAKS + (BANANA if 40 + OY < ty < 80 + OY else [])
+    pool = ROUND + (BANANA if 80 < ty < 130 and tx > 90 else [])
     nm = pool[int(R.integers(0, len(pool)))]
     if not canopy_ok(nm, tx, ty, 0.0):
-        continue
+        nm = SMALL[int(R.integers(0, len(SMALL)))]
+        if not canopy_ok(nm, tx, ty, 0.0):
+            continue
     WD.put(nm, tx, ty, foot=(1, 1), kind='tree', fade=True, reserve=0, grid=True, sway=float(0.55 + 0.4 * R.random()))
 
-# bushes along the forest edge and around the meadows (block one tile, sway a little)
+# bushes along the forest edge, on the slope below the roads and around the meadows
 edge = binary_dilation(L.forest, iterations=2) & ~L.forest
-bush_ok = free_for_trees & ~L.forest & ~WD.reserved & (edge | (L.N1 > 0.66))
-for (fx, fy) in poisson(bush_ok, 3.6):
+slope = L.forest & binary_dilation(L.way, iterations=5)
+bush_ok = free_for_trees & ~WD.reserved & (edge | slope | (~L.forest & (L.N1 > 0.62)))
+for (fx, fy) in poisson(bush_ok, 2.3):
     tx, ty = int(fx), int(fy)
     if keep_clear[ty, tx] or WD.block[ty, tx]:
         continue
     WD.put(BUSHES[int(R.integers(0, len(BUSHES)))], tx, ty, foot=(1, 1), kind='bush', reserve=0, grid=True,
            dx=int(R.integers(-3, 4)), sway=0.35)
 
-WD.block |= L.forest & ~L.paths & ~WD.walk_extra
+WD.block |= L.forest & ~L.paths & ~L.way & ~WD.walk_extra
 
 # ===================================================================== ground scatter (baked, never blocks)
 SMALL_FLOWERS = [TL.find(r'^Garden_Small_%s_Flower$' % c)[0] for c in ('Pink', 'Red', 'White', 'Yellow', 'Light_Blue')]
@@ -757,7 +673,7 @@ def brown(n):
     return op.any() and a[..., 0][op].mean() > a[..., 1][op].mean() + 6
 
 
-scatter_ok = ~WD.block & ~water & ~L.road & ~L.plaza & ~tea_field & ~WD.walk_extra
+scatter_ok = (~WD.block | L.forest) & ~water & ~WAY & ~L.plaza & ~tea_field & ~WD.walk_extra & ~wall_t & ~rail_t
 grass_free = scatter_ok & ~GI['sand'] & ~GI['dirt'] & ~L.school_yard
 meadow = P.noise(H, W, 9, 401, 2)          # where the grass grows long
 flowery = P.noise(H, W, 7, 402, 2)
@@ -797,15 +713,15 @@ for (fx, fy) in poisson(grass_free & (flowery > 0.60) & ~L.forest, 7.0):
             if im.size[1] <= T + 2:
                 stamp(im, int((fx + ox) * T), int((fy + oy) * T))
 # bare earth near tracks, pebbles along their edges
-near_path = binary_dilation(GI['dirt'] | L.paths, iterations=1) & grass_free
+near_path = binary_dilation(GI['dirt'] | L.paths, iterations=1) & grass_free & ~L.forest
 DIRT_SPOTS = [n for n in ['Terrains_and_Fences_Props_Dirt_%d' % i for i in range(1, 31)] if brown(n)]
 if DIRT_SPOTS:
     scatter(near_path, 0.07, DIRT_SPOTS)
 scatter(GI['dirt'] & scatter_ok, 0.035, PEBBLES)
 # forest floor: mushrooms, fallen twigs
 ffloor = binary_dilation(L.forest, iterations=1) & grass_free
-scatter(ffloor, 0.045, MUSH)
-scatter(ffloor, 0.05, STICKS)
+scatter(ffloor & near_way, 0.045, MUSH)
+scatter(ffloor & near_way, 0.05, STICKS)
 # the bank: stones, a few tufts where grass creeps down, driftwood twigs
 sand_free = GI['sand'] & scatter_ok & ~WD.reserved
 scatter(sand_free, 0.05, ROCKS)
@@ -820,30 +736,66 @@ walk[:, 0] = walk[:, -1] = False
 WD.walk = walk
 
 
+# 走得到的範圍（從出生點走一遍），樹要不要做成會動的圖就看玩家會不會走到它後面
+from collections import deque
+_sx, _sy = WD.anchors['spawn']
+REACH = np.zeros_like(walk)
+_q = deque([(int(_sx), int(_sy))])
+REACH[int(_sy), int(_sx)] = True
+while _q:
+    _x, _y = _q.popleft()
+    for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        _nx, _ny = _x + _dx, _y + _dy
+        if 0 <= _nx < W and 0 <= _ny < H and walk[_ny, _nx] and not REACH[_ny, _nx]:
+            REACH[_ny, _nx] = True
+            _q.append((_nx, _ny))
+
+
 def decide_bake():
-    near = binary_dilation(walk, iterations=3)
+    """樹林深處的樹直接烤進地圖；會擋到玩家的、路北邊看得到樹身的，才留成獨立的圖（會搖、會變透明）。"""
+    trees = [p for p in WD.props if p.kind in ('tree', 'bush') and not p.info and not p.script]
+    for p in WD.props:
+        p.bake = False
+    grid = {}
+    for p in trees:
+        x0, y0, x1, y1 = p.rect
+        tx0, tx1 = max(0, (x0 + 5) // T), min(W - 1, (x1 - 6) // T)
+        ty0, tb = max(0, (y0 + 6) // T), min(H - 1, (p.ay - 1) // T)
+        behind = REACH[ty0:tb, tx0:tx1 + 1].any()
+        front = REACH[tb:min(H, tb + 4), tx0:tx1 + 1].any()
+        p.bake = not (behind or front)
+    CELL = 96
     for p in WD.props:
         x0, y0, x1, y1 = p.rect
-        tx0, ty0, tx1, ty1 = max(0, x0 // T), max(0, y0 // T), min(W - 1, x1 // T), min(H - 1, y1 // T)
-        p.bake = p.kind in ('tree', 'bush') and not p.info and not p.script and not near[ty0:ty1 + 1, tx0:tx1 + 1].any()
-    sprites = [p for p in WD.props if not p.bake]
-    changed = True
-    while changed:
-        changed = False
-        for b in WD.props:
-            if not b.bake:
-                continue
-            bx0, by0, bx1, by1 = b.rect
-            for s in sprites:
-                sx0, sy0, sx1, sy1 = s.rect
-                if bx0 < sx1 and sx0 < bx1 and by0 < sy1 and sy0 < by1 and b.ay > s.ay:
-                    b.bake = False
-                    sprites.append(b)
-                    changed = True
-                    break
+        for gx in range(x0 // CELL, x1 // CELL + 1):
+            for gy in range(y0 // CELL, y1 // CELL + 1):
+                grid.setdefault((gx, gy), []).append(p)
+    # 站在獨立圖「前面」的樹也要跟著獨立，不然前後會顛倒；往外推三層就好，再遠看不出來
+    front = [p for p in WD.props if not p.bake]
+    for _ in range(3):
+        nxt = []
+        for s in front:
+            sx0, sy0, sx1, sy1 = s.rect
+            seen = set()
+            for gx in range(sx0 // CELL, sx1 // CELL + 1):
+                for gy in range(sy0 // CELL, sy1 // CELL + 1):
+                    for b in grid.get((gx, gy), ()):
+                        if not b.bake or id(b) in seen:
+                            continue
+                        seen.add(id(b))
+                        bx0, by0, bx1, by1 = b.rect
+                        if bx0 + 6 < sx1 and sx0 + 6 < bx1 and by0 + 8 < sy1 and sy0 < by1 and b.ay > s.ay:
+                            b.bake = False
+                            nxt.append(b)
+        front = nxt
+        if not front:
+            break
 
 
 decide_bake()
+for p in WD.props:                       # 每棵樹整棵用同一個明暗，才不會一半亮一半暗
+    if p.kind in ('tree', 'bush') and not p.wtex:
+        p.shade = float(np.round(SHADE_T[min(H - 1, max(0, (p.ay - 1) // T)), min(W - 1, max(0, p.ax // T))] * 14) / 14)
 
 
 # ===================================================================== shadows (sun high in the upper left)
@@ -855,7 +807,8 @@ def _shadows(rgb):
         a = np.asarray(p.im)[..., 3] > 100
         x0, y0, _, _ = p.rect
         if p.kind == 'tree':
-            P.cast_shadow(acc, a, x0, p.ay, slope=0.34, drop=0.07, max_h=64)
+            if not p.bake:
+                P.cast_shadow(acc, a, x0, p.ay, slope=0.34, drop=0.07, max_h=64)
             P.contact_blob(acc, p.ax, p.ay - 2, max(5, int(p.im.size[0] * 0.30)))
         elif p.kind == 'house':
             P.skirt_shadow(acc, a, x0, p.ay)
@@ -871,12 +824,26 @@ def _shadows(rgb):
     return m
 
 
+KEEP_LIT = WPX | HW_PX | binary_dilation(P.up(L.plaza))
+painted(lambda rgb: TR.apply_shade(rgb, KEEP_LIT))
 SHADOW = painted(_shadows)
+
+
+def tinted(p):
+    if p.shade == 1.0:
+        return p.im
+    a = np.asarray(p.im).astype(np.float32).copy()
+    a[..., :3] = np.clip(a[..., :3] * TR.shade_rgb(p.shade), 0, 255)
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
+
 
 baked = sorted([p for p in WD.props if p.bake], key=lambda p: p.ay)
 for p in baked:
     x0, y0, _, _ = p.rect
-    can.alpha_composite(p.im, (x0, y0))
+    im_ = tinted(p)
+    if x0 < 0 or y0 < 0:
+        im_ = im_.crop((max(0, -x0), max(0, -y0), im_.size[0], im_.size[1]))
+    can.alpha_composite(im_, (max(0, x0), max(0, y0)))
 can = SK.jade_recolor(can, water)
 WATER_ALL = water
 
@@ -885,6 +852,7 @@ if __name__ == '__main__':
     prev = can.copy()
     for p in sorted([p for p in WD.props if not p.bake], key=lambda p: p.ay):
         x0, y0, _, _ = p.rect
-        prev.alpha_composite(p.im, (x0, y0))
+        im_ = tinted(p) if p.kind in ('tree', 'bush') else p.im
+        prev.alpha_composite(im_.crop((max(0, -x0), max(0, -y0), im_.size[0], im_.size[1])), (max(0, x0), max(0, y0)))
     prev.save(TL.os.path.join(TL.HERE, 'out_preview.png'))
     print('props', len(WD.props), 'sprites', sum(not p.bake for p in WD.props), 'baked', len(baked), 'lights', len(WD.lights))

@@ -134,7 +134,7 @@ def paint_water(rgb, wpx, sunken_px, river_px, seed=77):
     stops = np.array([0.0, 3.5, 10.0, 24.0, 46.0, 80.0, 128.0], np.float32)
     x = np.interp(depth, stops, np.arange(len(stops), dtype=np.float32))
     # the sunken village sits in clear shallow water: never darker than band 3
-    cap = np.where(sunken_px > 0.25, 2.2 + (1 - sunken_px) * 2.5, 9.0)
+    cap = 2.2 + 5.2 * (1 - np.clip(sunken_px, 0, 1)) ** 1.15      # 慢慢變深，不要有一圈邊
     x = np.minimum(x, cap)
     x = np.where(river_px, np.minimum(x, 3.3), x)
     i = np.floor(x)
@@ -163,63 +163,90 @@ def paint_water(rgb, wpx, sunken_px, river_px, seed=77):
     return d_in
 
 
+def water_pixels():
+    """岸線直接用真實的多邊形畫，不經過格子，彎彎曲曲的小湖灣才不會變成鋸齒。"""
+    PW, PH = L.W * T, L.H * T
+    im = Image.new('L', (PW, PH), 0)
+    ImageDraw.Draw(im).polygon([((x + 0.5) * T, (y + 0.5) * T) for x, y in L.WATER_POLY], fill=255)
+    f = gaussian_filter(np.asarray(im, np.float32) / 255.0, 4.0)
+    n = P.noise(PH, PW, 26, 41, 2) - 0.5
+    lake = (f + n * 0.26) > 0.5
+    creek = P.lines_mask(PH, PW, [([((x + 0.5) * T, (y + 0.5) * T) for x, y in L.CREEK], 1.25 * T)], soft=2.0, wobble=0.16, seed=42)
+    return lake, creek
+
+
+def ellipses(items, seed, grow=0.0):
+    PW, PH = L.W * T, L.H * T
+    im = Image.new('L', (PW, PH), 0)
+    d = ImageDraw.Draw(im)
+    for (cx, cy, rx, ry) in items:
+        X, Y = (cx + 0.5) * T, (cy + 0.5) * T
+        d.ellipse([X - (rx + grow) * T, Y - (ry + grow) * T, X + (rx + grow) * T, Y + (ry + grow) * T], fill=255)
+    f = gaussian_filter(np.asarray(im, np.float32) / 255.0, 3.0)
+    return (f + (P.noise(PH, PW, 20, seed, 2) - 0.5) * 0.3) > 0.5
+
+
 def render():
     W, H = L.W, L.H
     PW, PH = W * T, H * T
-    pond = L.pond
-    water = L.lake | L.stream | pond
-    river_only = (L.river & ~(L.lake_e | L.lake_s)) | L.stream
+    lake_px, creek_px = water_pixels()
+    creek_px &= ~lake_px
+    wpx = lake_px | creek_px
+    water = P_down(wpx, 0.45)
+    river_only = P_down(creek_px, 0.35) | (L.stream & ~L.lake)
 
     forest_soft = np.clip(gaussian_filter(P.up(L.forest.astype(np.float32)), 12), 0, 1)
     rgb, gidx = paint_grass(PH, PW, forest_soft)
 
     # ---- LimeZu grass patches (clover-like blobs) for a second texture scale
     can = P.to_img(rgb)
-    for _ in range(int(W * H * 0.035)):
+    for _ in range(int(W * H * 0.030)):
         x, y = int(R.integers(0, W)), int(R.integers(0, H))
-        if water[y, x]:
+        if water[y, x] or L.forest[y, x]:
             continue
-        can.alpha_composite(GRASS_PATCH[int(R.integers(0, len(GRASS_PATCH)))], (x * T + int(R.integers(-6, 7)), y * T + int(R.integers(-6, 7))))
+        can.alpha_composite(GRASS_PATCH[int(R.integers(0, len(GRASS_PATCH)))], (min(PW - 48, max(0, x * T + int(R.integers(-6, 7)))), min(PH - 48, max(0, y * T + int(R.integers(-6, 7))))))
     rgb = P.to_rgb(can)
-
-    # ---- smooth shoreline
-    wpx = P.smooth_mask(water, sigma=5.0, wobble=0.13, wobble_scale=26, seed=41)
-    d_land = edt(~wpx).astype(np.float32)
+    d_land = edt(~lake_px).astype(np.float32)
+    d_creek = edt(~creek_px).astype(np.float32)
 
     # ---- dirt: footpaths (organic), school yard (rounded rectangle)
     lines = []
     for pts, wd in L.PATH_LINES:
-        pp = [((x + 0.5) * T, (y + L.OY + 0.5) * T) for x, y in pts]
-        lines.append((pp, wd * T))
+        lines.append(([((x + 0.5) * T, (y + 0.5) * T) for x, y in pts], wd * T))
     dirt_px = P.lines_mask(PH, PW, lines, soft=2.0, wobble=0.20, seed=52)
-    dirt_px |= P.smooth_mask(L.school_yard | L.clearings, sigma=4.0, wobble=0.10, seed=53)
+    dirt_px |= P.smooth_mask(L.school_yard, sigma=4.0, wobble=0.10, seed=53)
+    dirt_px |= ellipses(L.CLEARINGS, 57)
     dirt_px &= ~wpx
     dirt_px = P.ragged(dirt_px, 54, 0.5)
     paint_region(rgb, dirt_px, DIRT, 60, speck=0.08)
 
-    # ---- the reservoir's draw-down bank + the south beach
-    bank_w = 9.0 + 20.0 * P.noise(PH, PW, 60, 70, 2)
-    bank_w = np.where(P.up(river_only.astype(np.float32)) > 0.5, bank_w * 0.55, bank_w)
-    near = binary_dilation(water, iterations=3)
-    sand_px = (d_land > 0) & (d_land < bank_w) & P.up(near)
-    sand_px |= P.smooth_mask(L.beach & ~water, sigma=4.5, wobble=0.16, seed=71) & ~wpx
-    sand_px &= ~P.up(binary_dilation(L.road, iterations=1))
-    sand_px &= ~P.up(pond_ring(pond))
+    # ---- 水位退下去露出來的那一圈黃土岸（翡翠水庫最好認的樣子）
+    bank_w = 13.0 + 24.0 * P.noise(PH, PW, 60, 70, 2)
+    sand_px = (d_land > 0) & (d_land < bank_w)
+    sand_px |= P.smooth_mask(L.beach, sigma=4.5, wobble=0.16, seed=71) & ~wpx
+    sand_px |= (d_creek > 0) & (d_creek < 5.0) & (P.noise(PH, PW, 16, 73, 2) > 0.45)
+    sand_px &= ~wpx
+    import terrain as TR
+    a_, b_, c_ = TR.road_masks()
+    sand_px &= ~binary_dilation(a_ | b_ | c_, iterations=4)
+    sand_px &= ~P.up(binary_dilation(L.plaza | L.school_yard, iterations=1))
     sand_px = P.ragged(sand_px, 72, 0.6)
-    # sand takes over from dirt where they meet
     paint_region(rgb, sand_px, SAND[1:], 80, speck=0.05, tone_scale=34)
     cols = np.asarray(SAND, np.float32)
-    wet = sand_px & (d_land < 3.2)
+    d_any = np.minimum(d_land, d_creek)
+    wet = sand_px & (d_any < 3.2)
     rgb[wet] = cols[0]
-    damp = sand_px & (d_land >= 3.2) & (d_land < 6.5) & (P.bayer(PH, PW) < 0.5)
+    damp = sand_px & (d_any >= 3.2) & (d_any < 6.5) & (P.bayer(PH, PW) < 0.5)
     rgb[damp] = cols[1]
-    # tide lines left on the sand
-    tl = sand_px & (np.abs(d_land - (10 + 5 * P.noise(PH, PW, 30, 81, 1))) < 0.6) & (P.hash2(PH, PW, 82) < 0.5)
-    rgb[tl] = cols[1]
+    # 一道一道的水位線
+    wav = (P.noise(PH, PW, 30, 81, 1) - 0.5) * 5
+    for k, w0 in enumerate((10.0, 15.5, 21.5, 28.0)):
+        tl = sand_px & (np.abs(d_land - (w0 + wav)) < 0.65) & (P.hash2(PH, PW, 82 + k) < 0.72)
+        rgb[tl] = cols[1] if k % 2 == 0 else (164, 142, 104)
 
     # ---- water
-    sunk = np.clip(gaussian_filter(P.up(L.SUNKEN_ZONE.astype(np.float32)), 18), 0, 1)
-    d_in = paint_water(rgb, wpx, sunk, P.up(river_only), 77)
+    sunk = np.clip(gaussian_filter(P.up(L.SUNKEN_ZONE.astype(np.float32)), 30) * 1.15, 0, 1)
+    d_in = paint_water(rgb, wpx, sunk, P.up(river_only) & creek_px, 77)
 
     can = P.to_img(rgb)
     info = dict(water=water, wpx=wpx, d_in=d_in, d_land=d_land, sand_px=sand_px, dirt_px=dirt_px,

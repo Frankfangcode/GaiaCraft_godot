@@ -1,11 +1,13 @@
 extends Node
 ## Restrained navigation HUD and short, locally synthesized interface cues.
 const FieldTheme = preload("res://scripts/FieldTheme.gd")
+const Places = preload("res://scripts/maps/Places.gd")
 var _place: Label
 var _hint: Label
 var _layer: CanvasLayer
 var _sounds := {}
 var _last_place := ""
+var _near_id := ""
 
 func _ready() -> void:
 	_layer = CanvasLayer.new()
@@ -38,15 +40,21 @@ func _process(_delta: float) -> void:
 		return
 	_hint.visible = not TouchControls.enabled and not DialogueManager.is_active
 	var player: Node2D = scene.get_node("Player")
-	var place := "永安社區  /  山林漫遊"
-	if scene.name == "WatermapScene":
-		place = "碧山村  /  水下記憶"
-	elif player.global_position.y < 1216 and player.global_position.x < 2496:
-		place = "茶山步道  /  巡守山林"
-	elif player.global_position.x > 2560:
-		place = "翡翠湖畔  /  水岸觀察"
-	elif player.global_position.y > 2720:
-		place = "南岸沙灘  /  尋龜小徑"
+	var place := "碧山村  /  水下記憶"
+	if scene.name != "WatermapScene":
+		var here: Dictionary = Places.nearest(player.global_position)
+		var d: float = Places.at(here.id).distance_to(player.global_position)
+		# 兩個地名中間走來走去時不要一直閃：新的地方要明顯比較近才換
+		if here.id != _near_id and (_near_id.is_empty() or d + 48.0 < Places.at(_near_id).distance_to(player.global_position)):
+			_near_id = here.id
+		if d < 224.0 and here.has("label") and SaveGame.session_active and not QuestManager.flag("been_" + here.id):
+			QuestManager.set_flag("been_" + here.id)
+		for p in Places.LIST + Places.ROADS:
+			if p.id == _near_id:
+				here = p
+		place = "%s  /  %s" % [Language.text(here.name), Language.text(here.sub)]
+	else:
+		place = Language.text(place)
 	if place != _last_place:
 		_last_place = place
 		_place.text = place

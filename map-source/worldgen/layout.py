@@ -1,12 +1,14 @@
-"""World layout for 水底寮的約定 — tile grid (16 art px per tile, 32 world px in game)."""
+"""永安的地圖配置：河岸、道路、步道、茶園都照真實地理（geo.py），聚落裡的房子再用手排。
+
+一格 = 16 美術像素 = 遊戲裡 32 px = 玩家一步。y 從地圖最上面算起（OY = 0）。
+"""
 import numpy as np
+from PIL import Image, ImageDraw
+from scipy.ndimage import distance_transform_edt as edt, binary_dilation, gaussian_filter
+import geo
 
-W, H0, OY = 160, 120, 20   # OY rows added on top for the river (world y < 0)
-H = H0 + OY
+W, H, OY = geo.W, geo.H, 0
 rng = np.random.default_rng(20261125)
-
-# terrain codes
-GRASS, WATER, SAND, DIRT, PLAZA, ROAD, SOIL, PIER = 0, 1, 2, 3, 4, 5, 6, 7
 
 
 def value_noise(w, h, scale, seed):
@@ -27,36 +29,45 @@ def fbm(w, h, seed, scales=(24, 12, 6)):
     return n / sum(0.55 ** i for i in range(len(scales)))
 
 
-N1 = np.vstack([fbm(W, OY, 111), fbm(W, H0, 11)])
-N2 = np.vstack([fbm(W, OY, 123, (16, 8, 4)), fbm(W, H0, 23, (16, 8, 4))])
+N1 = fbm(W, H, 11)
+N2 = fbm(W, H, 23, (16, 8, 4))
 YY, XX = np.mgrid[0:H, 0:W]
-YYd = YY - OY   # design rows: 0 = old top edge, negative = river band
+YYd = YY
 
 
 def rect(x0, y0, x1, y1):
     m = np.zeros((H, W), bool)
-    m[max(0, y0 + OY):min(H, y1 + OY + 1), max(0, x0):min(W, x1 + 1)] = True
+    m[max(0, int(y0)):min(H, int(y1) + 1), max(0, int(x0)):min(W, int(x1) + 1)] = True
     return m
 
 
 def disk(cx, cy, rx, ry=None):
     ry = ry or rx
-    return ((XX - cx) / rx) ** 2 + ((YYd - cy) / ry) ** 2 <= 1.0
+    return ((XX - cx) / rx) ** 2 + ((YY - cy) / ry) ** 2 <= 1.0
+
+
+def polygon(points, k=4):
+    im = Image.new('L', (W * k, H * k))
+    ImageDraw.Draw(im).polygon([((x + 0.5) * k, (y + 0.5) * k) for x, y in points], fill=255)
+    return np.asarray(im, float).reshape(H, k, W, k).mean(axis=(1, 3)) > 127
 
 
 def polyline(points, width):
     """Mask of a thick polyline (width in tiles)."""
     m = np.zeros((H, W), bool)
+    r = width / 2.0
     for (x0, y0), (x1, y1) in zip(points, points[1:]):
         n = int(max(abs(x1 - x0), abs(y1 - y0)) * 2) + 1
         for t in np.linspace(0, 1, n):
             cx, cy = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
-            m |= ((XX - cx) ** 2 + (YYd - cy) ** 2) <= (width / 2.0) ** 2
+            xa, xb, ya, yb = int(max(0, cx - r - 1)), int(cx + r + 2), int(max(0, cy - r - 1)), int(cy + r + 2)
+            if xb <= 0 or yb <= 0 or xa >= W or ya >= H:
+                continue
+            m[ya:yb, xa:xb] |= ((XX[ya:yb, xa:xb] - cx) ** 2 + (YY[ya:yb, xa:xb] - cy) ** 2) <= r * r
     return m
 
 
 def smooth(mask, it=2):
-    """Majority filter to make autotile-friendly shapes (no 1-tile slivers)."""
     m = mask.copy()
     for _ in range(it):
         p = np.pad(m, 1, mode='edge').astype(int)
@@ -65,147 +76,155 @@ def smooth(mask, it=2):
     return m
 
 
-def thicken(mask):
-    """Keep only cells covered by a full 2x2 block (blob tiles need >= 2 wide)."""
-    m = mask.copy()
-    for _ in range(4):
-        full = m[:-1, :-1] & m[1:, :-1] & m[:-1, 1:] & m[1:, 1:]
-        cov = np.zeros_like(m)
-        cov[:-1, :-1] |= full
-        cov[1:, :-1] |= full
-        cov[:-1, 1:] |= full
-        cov[1:, 1:] |= full
-        if (cov == m).all():
-            break
-        m = cov
-    return m
+def curve(points, it=2):
+    """Chaikin 削角：髮夾彎變圓，但兩端不動"""
+    p = [tuple(map(float, q)) for q in points]
+    for _ in range(it):
+        q = [p[0]]
+        for (x0, y0), (x1, y1) in zip(p, p[1:]):
+            q += [(x0 * .75 + x1 * .25, y0 * .75 + y1 * .25), (x0 * .25 + x1 * .75, y0 * .25 + y1 * .75)]
+        q.append(p[-1])
+        p = q
+    return p
 
 
-# ------------------------------------------------------------------ lake
-lake_e = XX > 120 + 16 * (N1 - 0.5) + 6 * np.sin(YYd / 9.0)
-lake_s = YYd > 98 + 12 * (N2 - 0.5) + 3 * np.sin(XX / 7.0) - np.clip((XX - 70) * 0.08, 0, 6)
-lake_s &= XX > 30 + 6 * (N1 - 0.5)
-lake = lake_e | lake_s
-# 北邊的河（原型地圖茶山後面那條）：從西邊流進來，在東邊匯入水庫
-RIVER_C = -11.5 + 2.2 * np.sin(XX / 13.0) + 1.6 * np.sin(XX / 5.5 + 1.3)
-RIVER_HW = 4.6 + 1.2 * np.sin(XX / 21.0 + 0.7) + 1.2 * (N2 - 0.5)
-river = np.abs(YYd - RIVER_C) < RIVER_HW
-lake |= river
-# bay north-east of the main road end so the road ends on a viewpoint
-lake |= disk(117, 58, 8, 6)
-lake &= ~disk(147, 101, 6, 4)          # island
-# 神龜島（舊稱大土虱）：龜身、龜頭、短短的尾巴——從觀景台的望遠鏡看得到
-TURTLE_ISLAND = disk(133, 18, 6.2, 3.6) | disk(140.4, 17.2, 2.4, 1.9) | disk(126.6, 19.2, 1.6, 1.2)
-TURTLE_FOCUS = (134, 18)
-ISLETS = (disk(146, 46, 5.5, 3.2) | disk(151, 49, 3.2, 2.2) | disk(139, 66, 3.4, 5.2) | disk(152, 78, 4.6, 3.0)
-          | disk(131, 84, 3.0, 2.2) | disk(154, 26, 3.5, 4.5) | disk(143, 122, 6.0, 3.0) | disk(118, 124, 4.2, 2.6))
-lake &= ~(TURTLE_ISLAND | ISLETS)
-lake = thicken(smooth(lake, 2))
-deep = thicken(smooth(np.array(lake), 1))
-# deep water: >= 3 tiles from shore
-from scipy.ndimage import distance_transform_edt as edt
+P = geo.P
+
+# ------------------------------------------------------------------ 地形高度
+Z = geo.dem()
+
+# ------------------------------------------------------------------ 翡翠水庫：岸線多邊形（畫在 1/4 格的精度，再給 ground.py 畫成像素）
+WATER_POLY = geo.warp(curve(geo.WATER, 2), 1.0)      # OSM 的點很疏，先削角，河灣才圓
+lake = polygon(WATER_POLY)
+lake = smooth(lake, 1)
 dist_shore = edt(lake)
-deep = thicken(dist_shore > 3.5 + 2 * N2)
-# 湖底的碧山村：這一片水比較淺、比較清，看得到底下的老屋
-SUNKEN_ZONE = disk(51, 108, 27, 11)
-deep &= ~SUNKEN_ZONE
-# the river is too narrow for the deep-water band: keep it one calm colour
-deep &= ~(river & ~(lake_e | lake_s))
-deep = thicken(deep)
-
-# ------------------------------------------------------------------ tea hill terraces
-# Each tier: (x0, x1, y_top, y_ground_bottom). Face = 2 rows under y_ground_bottom.
-TIERS = [
-    dict(x0=22, x1=68, y0=3, y1=10),    # top: lookout
-    dict(x0=16, x1=74, y0=13, y1=19),
-    dict(x0=12, x1=78, y0=22, y1=28),
-]
-TEA_BASE = dict(x0=12, x1=78, y0=31, y1=37)   # ground level tea rows
-STAIRS = [(43, 2), (64, 2)]                   # x, width for each face
-FACES = [(t['y1'] + 1, t['y1'] + 2, t['x0'], t['x1']) for t in TIERS]
-
-# ------------------------------------------------------------------ roads & paths
-ROAD_Y = 50          # 3 rows: 50..52
-road = rect(0, ROAD_Y, 108, ROAD_Y + 2)
-road |= rect(104, ROAD_Y - 4, 110, ROAD_Y + 2)     # turnaround / viewpoint parking
-
-# visual centre-lines of the footpaths (tile units, design rows): (points, width in tiles).
-# The tile mask `paths` below is what gameplay uses (keep trees off, walkable hints);
-# ground.py paints these lines as organic dirt tracks.
-PATH_LINES = []
-
-
-def _line(points, width, amp=0.35, seed=0):
-    from paint import wiggle
-    PATH_LINES.append((wiggle(points, 3.0, amp, seed), width))
-
-
-paths = np.zeros((H, W), bool)
-paths |= rect(42, 31, 45, ROAD_Y - 1)               # lane north to the tea hill
-paths |= rect(43, 20, 44, 30)                       # tier walkways at stair column
-paths |= rect(43, 11, 44, 21)
-paths |= rect(64, 11, 65, 30)
-paths |= rect(43, -6, 44, 3)                        # down to the river landing
-paths |= rect(36, ROAD_Y + 3, 39, 66)               # lane south past the plaza
-paths |= polyline([(38, 66), (40, 74), (44, 82), (48, 88)], 3.2)   # down to the beach
-paths |= polyline([(78, 24), (86, 24), (92, 27), (97, 32), (102, 36), (106, 40), (108, 46), (107, ROAD_Y - 1)], 2.6)  # 古道（沿著溪走，不過溪）
-paths |= polyline([(10, ROAD_Y + 3), (10, 58), (12, 64)], 2.2)          # little path from the bus stop to the fields
-paths |= polyline([(74, ROAD_Y + 3), (76, 62), (72, 74), (66, 86)], 2.4) # east lane to the shore
-# small clearings beside the trail / terraces for the eco interactions
-for (cx, cy, rx, ry) in [(84, 22, 3, 2), (92, 27, 2.5, 2), (104, 36, 2.5, 2), (106, 44, 2.5, 2),
-                         (102.5, 41.5, 2.2, 1.7), (89.5, 29.5, 2.0, 1.6), (88, 21, 2.0, 1.4), (99.5, 37.5, 1.8, 1.4)]:
-    paths |= disk(cx, cy, rx, ry)
-paths |= rect(92, 39, 93, ROAD_Y - 1)               # lane from the road up to the old tea factory
-paths |= rect(84, 39, 93, 40)
-paths = thicken(smooth(paths, 1)) & ~lake
-_line([(92.5, ROAD_Y - 0.6), (92.5, 40.5), (85, 39.6)], 1.8, 0.30, 11)   # to the old tea factory
-_line([(43.5, ROAD_Y - 0.6), (43.5, 31)], 2.6, 0.30, 1)                  # lane north to the tea hill
-_line([(43.5, 31), (43.5, 20)], 1.7, 0.0, 2)                            # tier walkways at the stair column
-_line([(43.5, 21), (43.5, 11)], 1.7, 0.0, 3)
-_line([(64.5, 30), (64.5, 11)], 1.7, 0.0, 4)
-_line([(43.5, 3), (43.5, -6)], 1.9, 0.25, 5)                            # down to the river landing
-_line([(37.5, ROAD_Y + 2.6), (37.5, 66)], 2.5, 0.35, 6)                 # lane south past the plaza
-_line([(37.5, 66), (40, 74), (44, 82), (48, 88)], 2.4, 0.40, 7)         # down to the beach
-_line([(78, 24), (86, 24), (92, 27), (97, 32), (102, 36), (106, 40), (108, 46), (107, ROAD_Y - 0.6)], 2.1, 0.40, 8)   # 古道
-_line([(10, ROAD_Y + 2.6), (10, 58), (12, 64)], 1.8, 0.30, 9)           # from the bus stop to the fields
-_line([(74, ROAD_Y + 2.6), (76, 62), (72, 74), (66, 86)], 2.0, 0.45, 10) # east lane to the shore
-clearings = np.zeros((H, W), bool)
-for (cx, cy, rx, ry) in [(84, 22, 3, 2), (92, 27, 2.5, 2), (104, 36, 2.5, 2), (106, 44, 2.5, 2),
-                         (102.5, 41.5, 2.2, 1.7), # 湖邊的石頭土地公
-                         (89.5, 29.5, 2.0, 1.6),  # 古道旁掛鍋子的老樹
-                         (88, 21, 2.0, 1.4),      # 姑婆芋
-                         (99.5, 37.5, 1.8, 1.4)]: # 筆筒樹
-    clearings |= disk(cx, cy, rx, ry)
-clearings &= ~lake
-
-plaza = rect(26, 55, 34, 64)       # 土地公廟 前埕
-school_yard = rect(52, 40, 75, 48)
-beach = (YYd > 87 + 6 * (N1 - 0.5) + 2 * np.sin(XX / 5.0)) & (XX > 26 + 4 * N2) & (XX < 84 - 6 * N1)
-beach = thicken(smooth(beach & ~lake | (beach & (dist_shore < 1)), 1))
-
-# tilled soil plots in the village (vegetable gardens)
+dist_water = edt(~lake)
+river = np.zeros((H, W), bool)            # 沒有「另一條河」了，水庫本身就是北勢溪
+pond = np.zeros((H, W), bool)
 soil = np.zeros((H, W), bool)
 
-# stream from the mountains into the lake, crossing the 古道 under a bridge
-stream = polyline([(87, -8), (88, 0), (90, 8), (93, 16), (96, 24), (99, 30), (104, 33), (112, 34), (122, 34)], 2.4)
-stream = thicken(stream)
-BRIDGES = [(95, 25, 98, 30)]   # x0,y0,x1,y1 over the stream (walkable)
+# 失落的村莊：直潭前面這一灣水底下
+SUNKEN_ZONE = (disk(155, 108, 11, 11) | disk(163, 118, 13, 11) | disk(178, 125, 11, 8)) & lake
+deep = (dist_shore > 3.5 + 2 * N2) & ~SUNKEN_ZONE
+# 土虱頭（地圖上叫神龜島）：大彎裡面那個圓圓的山頭
+TURTLE_FOCUS = (141, 121)
 
-# pier south into the lake at the beach
-PIER_X0, PIER_X1, PIER_Y0, PIER_Y1 = 51, 52, 94, 106
+# ------------------------------------------------------------------ 路（都先照真實走向，再在聚落旁邊微調讓房子放得下）
+HIGHWAY = curve(geo.warp(geo.HIGHWAY, 99), 2)
+TUTAN_RD = curve(P('93.6,30.5 94,32.5 92.6,34.6 86,33.8 80,31.2 77.4,31.6 77,36.5 74.5,39 68.6,39.4 69.4,43.6 70,45 64.6,51 66.6,54.5 62.6,57.5 61.6,61 61,67.5 63.6,71.4 66.4,68 69,59.4 72,57.6 75.4,60.6 74.8,62.6 71.6,68 71,72 69.2,76 68.6,81 68,88 69,95 71.2,103 75,104.4 77,107 74.8,113 75.4,117.5'), 2)
+TUTAN_LN = curve(P('75.4,117.5 77.6,121 82.4,122.2 84.2,124.4 88,120.2 90.4,119 95,121.6 100,126.2 107,126.6 107.6,125 102.6,122 99,118 101.6,115.6 106,114.4 105.2,106 109.4,104 113.8,94.6 117,91 120,86.8 123,89.4 129,83.6 136,84.4 141,86.4 145,90 150,91 160,91'), 2)
+ZHITAN_LN = curve(P('160,91 174,91 182,90.6 188,88.6 189.4,84 187,79.4 182,77.6 175.6,78.6 169.6,78.4 163,74.4 160,71.6 159,66 162.4,63.6 168,60.8 176,59 185,58.4 192,58.6 194,56.2 191.6,53.4 184,53.2 175,53.6 170.6,51.4 172.4,48.6 179,47.8 186,48.6 191,47.2 195.4,44.8 201,45 205,41.4 208,42.4 211.6,39.6 213,37.4'), 2)
+GANJIAO_LN = curve(P('159,66 152.4,65 149,67.2 143,68.4'), 1)
+LOST_LN = curve(P('164,91 169,94 172.6,97 173.4,103 176.6,107.6 185,108.6 195,109 204,109.6 211,112.6 214,118 218,124 221,127'), 2)
+BAGUA_LN = curve(geo.warp(geo.ROADS['bagua_ln'], 99), 2)
+VIEW_LN = curve(P('68.6,92.6 66.4,91.6 65.6,95.4 64,97.6'), 2)
+TRAIL = curve(P('99.6,126.4 100,131 97.8,136 100,140.6 102.6,145 108,149.4 114,153.6 121,156.8 128.3,157.8 132,161'), 2)
+OLD_TRAIL = curve(P('208,10 210.6,11.6 211.6,9.4 211.4,6.4 212.2,2.4 210.8,0.4 210,-2'), 2)
+CREEK = curve(geo.warp(geo.CREEK, 99)[:13] + P('182.4,42 178,44.4 171,45.2 163,48.6 157.4,53 155.4,58 156.4,61.4 159,63 162,66.6 166,66 171,63.8 178,62.8 186,63 192,62 '
+                                              '197,64.6 199,69 204,72 208,74 209,81 213,84 222,90'), 1)
 
-# fish pond in the south meadow (grassy bank, lily pads)
-pond = thicken(smooth(disk(86, 70, 6, 4) | disk(90, 72, 4, 3), 1))
+road = polyline(HIGHWAY, 3.3)
+LANES = [(TUTAN_RD, 2.5), (TUTAN_LN, 2.5), (ZHITAN_LN, 2.5), (GANJIAO_LN, 2.3), (LOST_LN, 2.5), (BAGUA_LN, 2.4), (VIEW_LN, 2.2)]
+lane = np.zeros((H, W), bool)
+for pts, wd in LANES:
+    lane |= polyline(pts, wd + 0.15)
+# 路旁的小空地：觀景臺、停車彎
+PULLOFFS = [(76.8, 67.2, 4.4, 3.6), (59.4, 99.6, 4.8, 3.8), (96, 33.6, 4.0, 2.8), (211.5, 16.6, 3.0, 3.2)]
+pulloff = np.any([disk(*c) for c in PULLOFFS], axis=0)
 
-# ------------------------------------------------------------------ zones that stay forest
+# ------------------------------------------------------------------ 土路與步道
+PATH_LINES = []
+paths = np.zeros((H, W), bool)
+
+
+def _line(points, width, amp=0.3, seed=0):
+    global paths
+    from paint import wiggle
+    PATH_LINES.append((wiggle(points, 3.0, amp, seed), width))
+    paths |= polyline(points, max(2.3, width + 0.3))
+
+
+_line(TRAIL, 1.9, 0.25, 8)
+_line(OLD_TRAIL, 1.8, 0.2, 9)
+_line([(163.6, 92), (164, 98)], 2.0, 0.2, 10)                         # 直潭：下到水邊的石階
+_line([(173.8, 104), (172.4, 108), (174.5, 111.5)], 2.0, 0.2, 11)      # 到棧橋
+_line([(181, 109), (182, 113), (188, 118), (194, 123), (201, 127)], 1.8, 0.35, 12)   # 直潭河岸小路
+_line([(195, 109), (196, 115), (194, 122)], 1.8, 0.3, 13)              # 橘子園
+_line([(104, 121.8), (105, 119.6)], 1.6, 0.1, 14)
+_line([(50.5, 123.6), (50.6, 121.4)], 2.2, 0.1, 15)                    # 茶農老厝門口
+_line([(41.5, 123.8), (40.8, 130), (43.4, 136), (40.3, 141.6)], 1.8, 0.3, 16)   # 往下穿過茶園
+_line([(42.7, 123), (43.2, 116), (44.8, 110), (46.6, 105.6)], 1.8, 0.25, 17)     # 往上到茶園頂
+_line([(28, 131), (27.4, 127), (24.6, 124.4)], 1.7, 0.2, 18)           # 西邊的小茶園
+_line([(75.2, 78), (72, 78.4), (70, 77.6)], 1.7, 0.1, 19)              # 土虱頭旁的小茶園
+CLEARINGS = [(99.4, 129.4, 2.6, 2.2), (100, 139.6, 2.6, 2.0), (108.4, 149.4, 2.8, 2.0), (121.4, 156, 2.8, 2.0), (131, 160, 3.4, 2.6),
+             (104.4, 146.6, 2.2, 1.7), (115, 153.6, 2.2, 1.8), (22, 134, 3.4, 2.2), (46.8, 105.2, 3.0, 2.2), (40.6, 141.2, 2.4, 1.8),
+             (24.4, 124, 2.2, 1.6), (211.4, 8, 2.2, 1.8), (175, 76, 9, 2.4), (145, 68, 5, 2.4)]
+clearings = np.zeros((H, W), bool)
+for c in CLEARINGS:
+    clearings |= disk(*c)
+clearings &= ~lake
+
+plaza = rect(152, 81, 161, 89)            # 直潭福德宮前埕
+PLAZA2 = rect(101, 109, 105, 112)          # 塗潭福德宮
+PLAZA3 = rect(141, 65, 148, 68)           # 柑腳坑護安宮
+PLAZA4 = rect(112, 86, 118, 89)           # 塗潭勝安宮
+plaza |= PLAZA2 | PLAZA3 | PLAZA4
+school_yard = rect(177, 102, 200, 107)
+beach = np.zeros((H, W), bool)
+beach |= (disk(163, 97.4, 6, 3.0) | disk(175, 111.4, 5, 2.6) | disk(190, 121, 8, 5)) & (dist_water < 5)
+beach &= ~lake
+
+# 橋腳溪
+stream = polyline(CREEK, 1.5) & ~lake
+BRIDGES = []
+
+# 棧橋（水位計、清明節的接駁船）
+PIER_X0, PIER_X1, PIER_Y0, PIER_Y1 = 174, 175, 111, 122
+# 塗潭南口的竹筏碼頭
+RAFT_X0, RAFT_X1, RAFT_Y = 131, 137, 161
+
+# ------------------------------------------------------------------ 茶園
+TEA_POLYS = [geo.warp(q, 1.0) for q in geo.TEA]
+# 茶農老厝的前埕挖開；茶園裡的小路也留出來
+FARMYARD = rect(42, 115, 58, 122)
+tea = np.zeros((H, W), bool)
+for q in TEA_POLYS:
+    tea |= polygon(q)
+tea = smooth(binary_dilation(tea, iterations=1), 2)
+tea |= disk(37, 116, 6.5, 8) | disk(39.6, 133.5, 7, 9) | disk(51, 127.4, 8, 3.4)      # 八卦茶園：把零碎的幾塊連成一整片
+tea &= ~(lane | binary_dilation(paths, iterations=1) & paths | FARMYARD | lake | clearings)
+tea &= ~binary_dilation(lane, iterations=1) & (dist_water > 2.5)
+
+# ------------------------------------------------------------------ 開闊地（聚落）。其他全部是樹林
 open_land = np.zeros((H, W), bool)
-open_land |= rect(0, 36, 112, 80)          # village band
-open_land |= rect(10, 0, 80, 39)           # tea hill area
-open_land |= rect(14, -7, 76, -1)          # 河岸草地 between the river and the top terrace
-open_land |= rect(24, 80, 90, 98)          # south shore meadow
-open_land |= rect(79, 28, 95, 42)          # 老茶廠的前埕
-open_land |= paths | road
+open_land |= polygon(P('143,87 151,80 162,80 164,84 187,84 191,82 200,87 212,90 216,96 215,106 221,116 221,130 204,132 196,128 184,117 176,113 168,104 158,97 145,94'))
+open_land |= polygon(P('96,113 108,103 110,106 108,116 111,122 108,128 98,128 94,124'))    # 塗潭
+open_land |= polygon(P('60,106 74,105 81,108 81,122 74,121 60,117'))                       # 永安茶棧這個岔路口
+open_land |= FARMYARD | rect(167, 69, 184, 78) | rect(140, 61, 151, 69)
+open_land |= binary_dilation(tea, iterations=1)
+open_land |= pulloff | clearings | plaza | school_yard | beach
+way = road | lane | paths | pulloff | plaza | school_yard | clearings
+way &= ~lake
+open_land |= binary_dilation(way, iterations=1)
 open_land &= ~lake
-
-# forest density field
+paths &= ~lake
+lane &= ~lake
 forest = ~open_land & ~lake & ~stream
+
+# ------------------------------------------------------------------ 山的光影：太陽在左上，照真實高度算
+def hillshade(scale=1.0):
+    z = gaussian_filter(Z, 0.8)
+    gy, gx = np.gradient(z)
+    # 地圖在 y 方向有放大縮小，先換回每格 16.9 公尺左右的坡度
+    nx, ny = -gx / 16.9 * 1.25 * scale, -gy / 16.9 * 1.25 * scale
+    nz = 1.0 / np.sqrt(nx ** 2 + ny ** 2 + 1)
+    lx, ly, lz = -0.52, -0.60, 0.61
+    s = (nx * nz) * lx + (ny * nz) * ly + nz * lz
+    return s / lz                      # 平地 = 1
+
+
+SHADE = hillshade(1.35)
+flat = gaussian_filter((open_land | lake).astype(float), 2.0)      # 聚落和水面淡一點
+SHADE = 1 + (SHADE - 1) * (1 - 0.72 * np.clip(flat, 0, 1))
+SHADE = np.where(SHADE < 1, 1 - 0.50 * np.clip((1 - SHADE) / 1.15, 0, 1) ** 0.9, 1 + 0.17 * np.clip((SHADE - 1) / 0.5, 0, 1))   # 不要黑成一片
+SHADE = gaussian_filter(SHADE, 0.7)

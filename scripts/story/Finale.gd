@@ -56,7 +56,7 @@ func _wait(seconds: float) -> void:
 # ---------------------------------------------------------------- 湖上的燈
 func lantern_spots(count: int) -> Array:
 	Atmosphere.meta()
-	var c: Array = Atmosphere.focus.get("sunken", [1664, 3488])
+	var c: Array = Atmosphere.focus.get("sunken", [5216, 3616])
 	var center := Vector2(c[0], c[1])
 	var out: Array = []
 	var i := 0
@@ -114,6 +114,7 @@ func credits() -> Array:
 		["title", "水底寮的約定"], ["sub", "完結版"], ["gap", ""],
 		["head", "故事與田野"], ["line", "永安長輩的口述記憶"], ["line", "社區的巡守、茶與文史紀錄"], ["gap", ""],
 		["head", "美術素材"], ["line", "LimeZu「Modern Exteriors」「Modern Farm」"], ["line", "Cute Fantasy 角色素材"], ["line", "地景、光影與小生物由程式繪製"], ["gap", ""],
+		["head", "地圖"], ["line", "道路、水庫岸線、步道與地名：© OpenStreetMap contributors（ODbL）"], ["line", "山的高度：Terrain Tiles（SRTM 等公開高程資料）"], ["line", "聚落的房子為遊戲放大重畫，位置是示意"], ["gap", ""],
 		["head", "字型"], ["line", "Noto Sans TC（SIL Open Font License）"], ["gap", ""],
 		["head", "引擎"], ["line", "Godot Engine"], ["gap", ""],
 		["head", "AI"], ["line", "阿公的對話、圖鑑卡與信，由 AI 依田野資料生成"], ["line", "連不上的時候，遊戲會改用事先寫好的版本"], ["gap", ""],
@@ -171,7 +172,7 @@ func play() -> void:
 	_layer.add_child(skip)
 
 	# 鏡頭移到湖面
-	var c: Array = Atmosphere.focus.get("sunken", [1664, 3488])
+	var c: Array = Atmosphere.focus.get("sunken", [5216, 3616])
 	var zoom0 := camera.zoom
 	var half := vp * 0.5 / (zoom0 * 0.7)
 	var target := Vector2(c[0], c[1] - 40.0)

@@ -35,4 +35,10 @@ for i in range(1, 5):
     setpos('Azalea_%d' % i, A['azalea%d' % i])
 setpos('WaterTint', A['sunken_rect'][:2], {'scale': 'Vector2(2, 2)'})
 open(p, 'w', encoding='utf-8').write(s)
+# 從水底回到岸上：棧橋平台
+w = 'scenes/main/WatermapScene.tscn'
+t = open(w, encoding='utf-8').read()
+t2 = re.sub(r'spawn_location = Vector2\([^)]*\)', 'spawn_location = Vector2(%d, %d)' % tuple(A['surface_return']), t)
+if t2 != t:
+    open(w, 'w', encoding='utf-8').write(t2)
 print('ok')

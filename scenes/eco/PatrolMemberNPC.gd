@@ -3,7 +3,7 @@ extends "res://scenes/eco/EcoInteractable.gd"
 
 func interact() -> void:
 	if QuestManager.stage < 4:
-		await DialogueManager.say("巡守隊員：你是阿公找來幫忙的？\n我們是社區的食蛇龜巡守隊，這條茶山步道每個月都要走一遍，看有沒有人偷放籠子。")
+		await DialogueManager.say("巡守隊員：你是阿公找來幫忙的？\n我們是社區的食蛇龜巡守隊，茶園這幾條小路每個月都要走一遍，看有沒有人偷放籠子。")
 	elif QuestManager.count("traps_removed") < 2:
 		await DialogueManager.say("巡守隊員：今天早上我看到步道上有兩個可疑的籠子——一個在草地上，一個在上面靠近茶園的路邊。\n你去幫我拆掉，我這邊守著路口。")
 	else:
