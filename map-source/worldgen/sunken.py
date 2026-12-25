@@ -54,7 +54,7 @@ def draw(can, water, wpx=None):
     D = ImageDraw.Draw(uw)
 
     # --- the old street, running from the stone steps on the beach down into the lake
-    pts = [(163, 99), (163, 105), (160.5, 111), (161, 116), (168, 119), (174, 123.5), (180, 130), (188, 134)]
+    pts = [(188, 121), (187.6, 126), (184.5, 131.5), (178, 134), (171, 130.5), (168.5, 122), (161, 117.5), (159.5, 112), (161.5, 106)]
     px = [(int(x * T + 8), int((y + OY) * T + 8)) for x, y in pts]
     D.line(px, fill=(70, 66, 68, 255), width=40, joint='curve')     # kerb
     D.line(px, fill=ASPH + (255,), width=34, joint='curve')
@@ -67,8 +67,8 @@ def draw(can, water, wpx=None):
             D.line([a_, b_], fill=(206, 170, 70, 255), width=2)
 
     # --- 石階: stone steps going from the sand into the water
-    sx0, sx1 = 162 * T + 2, 165 * T - 2
-    sy0, sy1 = (97 + OY) * T + 4, (104 + OY) * T
+    sx0, sx1 = 187 * T + 2, 190 * T - 2
+    sy0, sy1 = (119 + OY) * T, (126 + OY) * T
     steps = Image.new('RGBA', (W, H))
     SD = ImageDraw.Draw(steps)
     SD.rectangle([sx0 - 3, sy0, sx1 + 2, sy1], fill=(96, 84, 76, 255))
@@ -91,15 +91,15 @@ def draw(can, water, wpx=None):
         put('24_Additional_Houses_Japanese_House', 153, 112),          # 老學校
         put('Farmer_House_1', 166.5, 117),
         put('24_Additional_Houses_Post_Apocalyptic_House_1', 162, 126, flip=True),
-        put('Farmer_House_2', 181, 129),
+        put('Farmer_House_2', 178, 131),
         put(None, 171, 128, im=img(TL.CUSTOM + 'StoneStele.png').resize((44, 54), Image.NEAREST)),
         put('Tree_Trunk_Oak_Big', 152, 117),
-        put('Camping_Tree_Dead_2', 174, 131),
+        put('Camping_Tree_Dead_2', 169, 133),
         put('Well_Stone', 157.5, 116),
     ]
 
     # --- electric poles: drawn whole underwater, then the part above the surface on top
-    poles = [(165.6, 104), (162.6, 112), (169, 121.5), (176, 125), (186.5, 131)]
+    poles = [(185.6, 124), (184.8, 131), (172.4, 129.5), (166.4, 120), (162.6, 110)]
     pole = img(single('City_Props_Electric_Pole_1'))
     tops = []
     for (tx, ty) in poles:
@@ -160,7 +160,7 @@ def draw(can, water, wpx=None):
     y0 = min(b[1] for b in boxes) - 24
     x1 = max(b[2] for b in boxes) + 24
     y1 = max(b[3] for b in boxes) + 24
-    return (x0, max(y0, 0), x1, min(y1, H)), (163, 113)
+    return (x0, max(y0, 0), x1, min(y1, H)), (171, 118)
 
 
 def jade_recolor(can, water):

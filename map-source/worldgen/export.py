@@ -213,7 +213,7 @@ json.dump({'lights': lights, 'surface': [''.join(r) for r in surf], 'cell': 32, 
            'places': {k: [x * 32, y * 32] for k, (x, y) in C.PLACE_AT.items()},
            'start': {'spawn': anch['spawn'], 'coco_marker': [anch['coco'][0] - 32, anch['coco'][1]]},
            'vistas': [[[ax * 32, ay * 32], [bx * 32, by * 32]] for (ax, ay), (bx, by) in
-                      (((166, 92), (178, 104)), ((50, 118), (38, 128)), ((116, 92), (132, 100)), ((158, 86), (172, 88)), ((176, 60), (166, 74)), ((94, 38), (88, 46)))]},
+                      (((180, 99), (194, 104)), ((50, 118), (38, 128)), ((116, 92), (132, 100)), ((158, 86), (172, 88)), ((176, 60), (166, 74)), ((94, 38), (88, 46)))]},
           open(OUT + '/data/maps/world_meta.json', 'w'), ensure_ascii=False)
 
 # water tint for the sunken village: the clean shallow-water colour, shaped like the village zone,

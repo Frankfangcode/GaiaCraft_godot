@@ -179,6 +179,7 @@ func run() -> void:
 	check(here.shuidiliao.y < here.zhitan.y and here.shuidiliao.x > here.zhitan.x, "Shuidiliao is up on the highway, north-east of Zhitan")
 	check(here.bagua.x < here.tutan.x and here.tutan.x < here.zhitan.x, "west to east: tea garden, Tutan, Zhitan")
 	check(here.entrance.y < here.tushitou.y and here.tushitou.y < here.qiandao.y and here.qiandao.y < here.bagua.y, "Tutan Road runs downhill past both lookouts")
+	check(here.school.y < here.lost_village.y and absf(here.school.x - here.lost_village.x) < 320.0, "the school sits right above the lost village")
 	check(not places.visited("bagua"), "unvisited place")
 	qm.set_flag("been_bagua")
 	await root.get_node("SceneChanger").travel(player, here.bagua)

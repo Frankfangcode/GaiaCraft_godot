@@ -290,41 +290,40 @@ anchor('grandpa', 157, 87)
 anchor('spawn', 154, 92)          # 不要離「失落的村莊」觀景點太近，不然一開始鏡頭就飛走了
 anchor('coco', 158, 92)
 sign('zhitan', '直潭', 147, 92, 'blue', 'sign_zhitan')
-# 馬路上邊的「失落村莊美景」彩繪牆，牆後面是一排老房子
-WD.put('old_lost_village_wall', 173.5, 88, foot=(21, 3), wtex=OLD + 'lost_village_wall.png', tag='lost_village_wall', hires=True)
-for i, x in enumerate(range(164, 184, 2)):
-    WD.put('City_Props_Flower_Bush_%d' % (1 + i % 6), x + 0.5, 85, foot=(0, 0), block=False, reserve=0, shadow=False)
-WD.put('old_house_a', 166.5, 84, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_a.png', light=WIN)
-WD.put('old_house_b', 171, 84, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_b.png')
-WD.put('old_house_d', 177, 84, foot=(5, 2), kind='house', fade=True, wtex=OLD + 'town_house_d.png', light=WIN)
-WD.put('old_house_c', 182.5, 84, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_c.png', light=WIN)
-WD.put('old_signpost', 168.5, 95, foot=(1, 1), wtex=OLD + 'town_signpost.png', hires=True)
+WD.put('old_signpost', 170, 94, foot=(1, 1), wtex=OLD + 'town_signpost.png', hires=True)
 anchor('food_cart', 151, 93)
-WD.put('old_dock_sign', 169, 100, foot=(4, 1), wtex=OLD + 'town_dock_sign.png', tag='reservoir_sign')
-# 永安國小舊校舍
-WD.put('old_school', 187.5, 101, foot=(23, 3), kind='house', fade=True, wtex=OLD + 'town_school_banyan.png', tag='school')
-WD.put('School_Basketball_Net_1', 200, 104, foot=(2, 1), fade=True)
-WD.put('School_Flag_1', 182.5, 102, foot=(1, 1), fade=True)
-WD.put(TL.CUSTOM + 'SchoolBell.png', 179.5, 103, foot=(1, 1), fade=True, tag='school_bell',
+WD.put('old_dock_sign', 163.5, 97, foot=(4, 1), wtex=OLD + 'town_dock_sign.png', tag='reservoir_sign')
+# 直潭由上往下（對照地圖）：馬路 → 永安國小 → 千山茶莊、失落的村莊 → 湖邊
+WD.put('old_school', 187.5, 94, foot=(23, 3), kind='house', fade=True, wtex=OLD + 'town_school_banyan.png', tag='school')
+WD.put('School_Basketball_Net_1', 200, 97, foot=(2, 1), fade=True)
+WD.put('School_Flag_1', 182.5, 95, foot=(1, 1), fade=True)
+WD.put(TL.CUSTOM + 'SchoolBell.png', 179.5, 96, foot=(1, 1), fade=True, tag='school_bell',
        im=pix(img(TL.CUSTOM + 'SchoolBell.png'), 40, (22, 36)),
        info=story('school_bell'), script='res://scripts/story/SchoolBell.gd', vars=dict(stamp_id='school_bell'))
-anchor('school_sign', 185, 106)
-anchor('student_id', 194, 104)
+anchor('school_sign', 186, 98)
+anchor('student_id', 195, 97)
+WD.put('old_tea_shop', 177, 105, foot=(11, 3), kind='house', fade=True, wtex=OLD + 'town_tea_shop.png',
+       info=info('town_tea_shop'), tag='tea_shop', light=dict(at=(0, -24), r=72, color='warm', kind='window'))
+# 「失落村莊美景」的牆，牆後面是一排老房子
+WD.put('old_lost_village_wall', 194.5, 106, foot=(21, 3), wtex=OLD + 'lost_village_wall.png', tag='lost_village_wall', hires=True)
+for i, x in enumerate(range(185, 205, 2)):
+    WD.put('City_Props_Flower_Bush_%d' % (1 + i % 6), x + 0.5, 103, foot=(0, 0), block=False, reserve=0, shadow=False)
+WD.put('old_house_a', 187, 102, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_a.png', light=WIN)
+WD.put('old_house_b', 191.5, 102, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_b.png')
+WD.put('old_house_d', 197.5, 102, foot=(5, 2), kind='house', fade=True, wtex=OLD + 'town_house_d.png', light=WIN)
+WD.put('old_house_c', 203, 102, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_c.png', light=WIN)
 # 東邊的人家、活動中心、菜園、橘子園
-WD.put('24_Additional_Houses_Post_Apocalyptic_House_1', 198, 93, foot=(13, 5), kind='house', fade=True, light=WIN)
-WD.put('City_Props_Hanging_Clothes_1', 207, 91, foot=(4, 1))
-WD.put('Farmer_House_2', 207, 105, foot=(10, 4), kind='house', fade=True, tag='community_hall',
+WD.put('24_Additional_Houses_Post_Apocalyptic_House_1', 207, 92, foot=(13, 5), kind='house', fade=True, light=WIN)
+WD.put('City_Props_Hanging_Clothes_1', 206, 95, foot=(4, 1))
+WD.put('Farmer_House_2', 212, 106, foot=(10, 4), kind='house', fade=True, tag='community_hall',
        light=dict(at=(18, -20), r=52, color='warm', kind='window'))
-WD.put('Camping_Wood_Board_2', 213.5, 107, foot=(2, 1), tag='hall_board')
-anchor('chairperson', 208, 107)
-WD.put('old_stall_red', 202, 98, foot=(2, 1), wtex=OLD + 'town_stall_red.png')
-WD.put('old_well', 205, 95, foot=(2, 1), wtex=OLD + 'town_well.png')
-WD.put('Chicken_Coop', 212, 93, foot=(4, 2), kind='house', fade=True)
-WD.put('Garden_Bush_Potted_3', 201.5, 106, foot=(1, 1))
-WD.put('Garden_Bush_Potted_5', 212, 106, foot=(1, 1))
+WD.put('Camping_Wood_Board_2', 206.5, 107, foot=(2, 1), tag='hall_board')
+anchor('chairperson', 212, 108)
+WD.put('Garden_Bush_Potted_5', 217.5, 107, foot=(1, 1))
+WD.put('old_well', 203, 95, foot=(2, 1), wtex=OLD + 'town_well.png')
 
 CROPS = ['Crop_Cabbage_Ripe', 'Crop_Cauliflower_Ripe', 'Crop_Chili_Pepper_Ripe', 'Crop_Grain_Ripe', 'Crop_Cabbage_Stage_1']
-fields = [(186, 111, 193, 114, 0), (208, 96, 214, 99, 2), (62, 107, 71, 109, 1)]
+fields = [(185, 111, 192, 114, 0), (62, 107, 71, 109, 1)]
 for (x0, y0, x1, y1, ci) in fields:
     m = L.rect(x0, y0, x1, y1)
     G.autotile(can, m, G.B_SOIL)
@@ -353,16 +352,17 @@ for gx in (212.5, 215):
 STELE_PATH = TL.os.path.join(TL.HERE, 'oldprops', 'lost_village_stele.png')
 TL.os.makedirs(TL.os.path.dirname(STELE_PATH), exist_ok=True)
 SK.stele_image().save(STELE_PATH)
-WD.put('lost_village_stele', 160.5, 96, foot=(2, 1), wtex=STELE_PATH, tag='lost_village_stele', hires=True, info={
+WD.put('lost_village_stele', 184.5, 117, foot=(2, 1), wtex=STELE_PATH, tag='lost_village_stele', hires=True, info={
     'title': '失落的村莊',
     'desc': '翡翠水庫蓄水以前，這一帶有好幾個聚落。水庫蓋好後，碧山村沉到了水底，村民把土地公請到了岸上。\n'
             '枯水期水位下降的時候，湖面下會露出老屋的屋頂和石階——那就是「失落的村莊」。\n'
             '（棧橋盡頭的水位計，可以模擬不同水位看看。）'})
-WD.put('City_Props_Bench_1', 168, 98, foot=(2, 1))
-anchor('sunken_view', 164, 97)
+WD.put('City_Props_Bench_1', 160, 96, foot=(2, 1))
+anchor('sunken_view', 188, 118)
+WD.reserved[116:123, 186:191] = True          # 石階上不要撒石頭
 WD.anchors['sunken_focus'] = SUNK_FOCUS
 WD.anchors['turtle_focus'] = L.TURTLE_FOCUS
-for i, (tx, ty) in enumerate([(159, 95), (178, 112), (182.5, 115.5), (189, 120.5), (196, 126.5)]):
+for i, (tx, ty) in enumerate([(156, 94), (169, 95), (179, 112), (193, 123), (198, 128)]):
     anchor('turtle%d' % (i + 1), int(round(tx)), int(round(ty)))
 anchor('gauge', L.PIER_X1 + 1, L.PIER_Y1 - 1)
 anchor('captain', L.PIER_X0 - 1, L.PIER_Y1 - 1)
@@ -370,7 +370,7 @@ anchor('surface_return', L.PIER_X0, L.PIER_Y1 - 2)      # 從水底回來站的�
 WD.put(TL.CUSTOM + 'FerryBoat.png', L.PIER_X1 + 5.5, L.PIER_Y1, foot=(0, 0), block=False, reserve=0, shadow=False, tag='ferry', im=PA.ferry())
 WD.put('Camping_Fish_Crate_3', L.PIER_X0 - 1.7, L.PIER_Y1 - 2, foot=(1, 1), block=False, reserve=0)
 WD.put('City_Props_Street_Lamp_3', 172, 110, foot=(1, 1), fade=True, light=dict(at=(0, -40), r=70, color='warm', kind='lamp'))
-WD.put('City_Props_Bench_1', 192, 124, foot=(2, 1))
+WD.put('City_Props_Bench_1', 191, 119, foot=(2, 1))
 
 # ============================================================ 上直潭：老茶廠（叔叔說：永安設了第一間製茶的工廠）
 WD.put('24_Additional_Houses_Post_Apocalyptic_House_2', 175, 74, foot=(13, 5), kind='house', fade=True, tag='tea_factory',
@@ -413,9 +413,8 @@ for i, yr in enumerate((1979, 1987, 1998)):
            im=PA.year_stele(yr), info=story('stele_%d' % yr), script='res://scripts/story/YearStele.gd',
            vars=dict(year=yr))
 sign('qiandao', '千島湖觀景臺', 68, 90, 'wood', 'sign_qiandao')
-# ============================================================ 岔路口：茶行、小吃
-WD.put('old_tea_shop', 66, 113, foot=(11, 3), kind='house', fade=True, wtex=OLD + 'town_tea_shop.png',
-       info=info('town_tea_shop'), tag='tea_shop', light=dict(at=(0, -24), r=72, color='warm', kind='window'))
+# ============================================================ 岔路口
+WD.put('Farmer_House_2', 66, 113, foot=(10, 4), kind='house', fade=True, light=dict(at=(18, -20), r=52, color='warm', kind='window'))
 WD.put('Farmer_House_1', 81.5, 112, foot=(8, 4), kind='house', fade=True, light=dict(at=(-14, -18), r=44, color='warm', kind='window'))
 WD.put('old_stall_blue', 79, 116, foot=(2, 1), wtex=OLD + 'town_stall_blue.png')
 sign('tutan', '塗潭', 78.8, 119, 'blue')
@@ -541,7 +540,7 @@ for i in R.choice(len(ys), size=12, replace=False):
 WD.anchors['sunken_rect'] = SUNK_BOX   # art px
 
 # 地名 → 走得到的一格（名字和說明在 scripts/maps/Places.gd）。小地圖、左上角地名、直接過去都用這份
-PLACE_AT = dict(zhitan=(156, 91), school=(186, 106), lost_village=(164, 97), pier=(174, 113), orange=(196, 113), tea_factory=(175, 76),
+PLACE_AT = dict(zhitan=(156, 91), school=(188, 98), lost_village=(194, 108), pier=(174, 113), orange=(196, 113), tea_factory=(175, 76),
                 ganjiao=(145, 67), shuidiliao=(211, 17), old_trail=(211, 9), entrance=(97, 34), tushitou=(76, 67), qiandao=(60, 101),
                 fork=(75, 110), bagua=(52, 122), crocodile=(23, 134), tutan=(103, 112), shengan=(115, 88), trail_north=(100, 129), trail_south=(130, 160),
                 rd_highway_w=(120, 18), rd_highway_e=(180, 4), rd_tutan=(65, 50), rd_zhitan=(172, 53), rd_lake=(132, 84))

@@ -45,7 +45,7 @@ scale = Vector2(2.5, 2.5)
 position = Vector2(5056, 2944)
 
 [node name="StudentID" parent="." unique_id=653469270 instance=ExtResource("3_pickup")]
-position = Vector2(6208, 3328)
+position = Vector2(6240, 3104)
 scale = Vector2(1.2, 1.2)
 item_name = "Student_ID"
 
@@ -57,7 +57,7 @@ plant_name = "茶梯田"
 plant_description = "這裡曾有台灣第一座製茶示範工廠，文山包種茶冠軍就出自這裡。民國64年全國競賽，石碇茶農大獲全勝。"
 
 [node name="Info_School" parent="." unique_id=483901000 instance=ExtResource("10_sign")]
-position = Vector2(5920, 3392)
+position = Vector2(5952, 3136)
 scale = Vector2(0.28264666, 0.3011016)
 sign_title = "永安國小"
 sign_description = "1997年停招，最後一屆只有7個學生。
@@ -84,24 +84,24 @@ script = ExtResource("25_tint_script")
 scale = Vector2(2, 2)
 
 [node name="Turtle_1" parent="." unique_id=1180328963 instance=ExtResource("20_turtle")]
-position = Vector2(5088, 3040)
+position = Vector2(4992, 3008)
 
 [node name="Turtle_2" parent="." unique_id=1967045368 instance=ExtResource("20_turtle")]
-position = Vector2(5696, 3584)
+position = Vector2(5408, 3040)
 species = "sinensis"
 spot_id = "t2"
 
 [node name="Turtle_3" parent="." unique_id=654485050 instance=ExtResource("20_turtle")]
-position = Vector2(5824, 3712)
+position = Vector2(5728, 3584)
 spot_id = "t3"
 
 [node name="Turtle_4" parent="." unique_id=385835440 instance=ExtResource("20_turtle")]
-position = Vector2(6048, 3840)
+position = Vector2(6176, 3936)
 species = "slider"
 spot_id = "t4"
 
 [node name="Turtle_5" parent="." unique_id=1311367806 instance=ExtResource("20_turtle")]
-position = Vector2(6272, 4032)
+position = Vector2(6336, 4096)
 spot_id = "t5"
 
 [node name="Azalea_1" parent="." unique_id=1657130473 instance=ExtResource("21_azalea")]
@@ -140,5 +140,5 @@ position = Vector2(5536, 3872)
 role = "captain"
 
 [node name="Chairperson" parent="." instance=ExtResource("fin_npc")]
-position = Vector2(6656, 3424)
+position = Vector2(6784, 3456)
 role = "chairperson"

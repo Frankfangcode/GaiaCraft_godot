@@ -107,7 +107,7 @@ PLACES = {
     'tushitou_view': (68.2, 80.6), 'qiandao_view': (56.7, 99.1), 'dizang': (71.0, 111.6), 'bagua': (47.8, 111.6),
     'trail_n': (92.2, 115.5), 'trail_s': (117.6, 146.9), 'raft_dock': (122.2, 152.2),
     'tutan_fude': (96.1, 105.0), 'shengan': (107.5, 91.8), 'tuge_house': (93.6, 108.0),
-    'zhitan_fude': (144.5, 93.9), 'school': (155.5, 98.5), 'lost_village': (153.5, 101.2), 'shangding': (156.0, 85.0), 'huan': (136.0, 77.0),
+    'zhitan_fude': (144.5, 93.9), 'school': (155.5, 98.5), 'lost_village': (155.3, 101.9), 'qianshan_tea': (154.2, 102.1), 'water_station': (151.0, 100.5), 'shangding': (156.0, 85.0), 'huan': (136.0, 77.0),
     'tushitou': (128.0, 119.0), 'peak13': (82.4, 45.4),
 }
 
