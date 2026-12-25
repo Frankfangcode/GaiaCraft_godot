@@ -1,0 +1,361 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/base.png" id="base"]
+[ext_resource type="Script" path="res://scripts/MapProp.gd" id="prop_script"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/lookout_deck.png" id="p_lookout_deck"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/tree_top.png" id="p_tree_top"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/rocks_top_a.png" id="p_rocks_top_a"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/rocks_top_b.png" id="p_rocks_top_b"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/rock_top_c.png" id="p_rock_top_c"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/farmstead.png" id="p_farmstead"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/shrine.png" id="p_shrine"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/palms_left.png" id="p_palms_left"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/signpost_mid.png" id="p_signpost_mid"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/bench_mid.png" id="p_bench_mid"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/trees_right_a.png" id="p_trees_right_a"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/trees_right_b.png" id="p_trees_right_b"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/rock_mid.png" id="p_rock_mid"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/palms_bottom.png" id="p_palms_bottom"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/trees_bottom.png" id="p_trees_bottom"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/rocks_bottom.png" id="p_rocks_bottom"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/signpost_bottom.png" id="p_signpost_bottom"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/bench_bottom.png" id="p_bench_bottom"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/bush_bottom.png" id="p_bush_bottom"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/tea/props/rock_bottom_r.png" id="p_rock_bottom_r"]
+
+[sub_resource type="RectangleShape2D" id="fp_lookout_deck"]
+size = Vector2(169, 62)
+
+[sub_resource type="RectangleShape2D" id="fp_tree_top"]
+size = Vector2(39, 17)
+
+[sub_resource type="RectangleShape2D" id="fp_rock_top_c"]
+size = Vector2(49, 22)
+
+[sub_resource type="RectangleShape2D" id="fp_farmstead"]
+size = Vector2(356, 300)
+
+[sub_resource type="RectangleShape2D" id="fp_shrine"]
+size = Vector2(62, 26)
+
+[sub_resource type="RectangleShape2D" id="fp_palms_left"]
+size = Vector2(34, 28)
+
+[sub_resource type="RectangleShape2D" id="fp_signpost_mid"]
+size = Vector2(31, 17)
+
+[sub_resource type="RectangleShape2D" id="fp_bench_mid"]
+size = Vector2(61, 20)
+
+[sub_resource type="RectangleShape2D" id="fp_trees_right_a"]
+size = Vector2(142, 13)
+
+[sub_resource type="RectangleShape2D" id="fp_trees_right_b"]
+size = Vector2(83, 16)
+
+[sub_resource type="RectangleShape2D" id="fp_palms_bottom"]
+size = Vector2(54, 24)
+
+[sub_resource type="RectangleShape2D" id="fp_trees_bottom"]
+size = Vector2(145, 18)
+
+[sub_resource type="RectangleShape2D" id="fp_rocks_bottom"]
+size = Vector2(78, 34)
+
+[sub_resource type="RectangleShape2D" id="fp_signpost_bottom"]
+size = Vector2(21, 18)
+
+[sub_resource type="RectangleShape2D" id="fp_bench_bottom"]
+size = Vector2(67, 20)
+
+[node name="TeaHillLayered" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Base" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("base")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="lookout_deck" type="StaticBody2D" parent="Props"]
+position = Vector2(710.3, 205)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lookout_deck"]
+texture_filter = 1
+texture = ExtResource("p_lookout_deck")
+centered = false
+offset = Vector2(-89, -112)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lookout_deck"]
+position = Vector2(0, -31)
+shape = SubResource("fp_lookout_deck")
+
+[node name="tree_top" type="StaticBody2D" parent="Props"]
+position = Vector2(530.4, 249.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tree_top"]
+texture_filter = 1
+texture = ExtResource("p_tree_top")
+centered = false
+offset = Vector2(-49, -124)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tree_top"]
+position = Vector2(0, -8.5)
+shape = SubResource("fp_tree_top")
+
+[node name="rocks_top_a" type="Sprite2D" parent="Props"]
+position = Vector2(478.3, 260.3)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_rocks_top_a")
+centered = false
+offset = Vector2(-18.5, -22)
+
+[node name="rocks_top_b" type="Sprite2D" parent="Props"]
+position = Vector2(515.9, 282.9)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_rocks_top_b")
+centered = false
+offset = Vector2(-16.5, -23)
+
+[node name="rock_top_c" type="StaticBody2D" parent="Props"]
+position = Vector2(617.6, 302.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/rock_top_c"]
+texture_filter = 1
+texture = ExtResource("p_rock_top_c")
+centered = false
+offset = Vector2(-24.5, -45)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/rock_top_c"]
+position = Vector2(0, -11)
+shape = SubResource("fp_rock_top_c")
+
+[node name="farmstead" type="StaticBody2D" parent="Props"]
+position = Vector2(906, 621.7)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/farmstead"]
+texture_filter = 1
+texture = ExtResource("p_farmstead")
+centered = false
+offset = Vector2(-202.5, -417)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/farmstead"]
+position = Vector2(0, -150)
+shape = SubResource("fp_farmstead")
+
+[node name="shrine" type="StaticBody2D" parent="Props"]
+position = Vector2(686.2, 510.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/shrine"]
+texture_filter = 1
+texture = ExtResource("p_shrine")
+centered = false
+offset = Vector2(-38.5, -87)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/shrine"]
+position = Vector2(0, -13)
+shape = SubResource("fp_shrine")
+
+[node name="palms_left" type="StaticBody2D" parent="Props"]
+position = Vector2(530.4, 538.7)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/palms_left"]
+texture_filter = 1
+texture = ExtResource("p_palms_left")
+centered = false
+offset = Vector2(-49, -235)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/palms_left"]
+position = Vector2(0, -14)
+shape = SubResource("fp_palms_left")
+
+[node name="signpost_mid" type="StaticBody2D" parent="Props"]
+position = Vector2(574, 595.9)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/signpost_mid"]
+texture_filter = 1
+texture = ExtResource("p_signpost_mid")
+centered = false
+offset = Vector2(-38.5, -67)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/signpost_mid"]
+position = Vector2(0, -8.5)
+shape = SubResource("fp_signpost_mid")
+
+[node name="bench_mid" type="StaticBody2D" parent="Props"]
+position = Vector2(618.2, 629.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/bench_mid"]
+texture_filter = 1
+texture = ExtResource("p_bench_mid")
+centered = false
+offset = Vector2(-30.5, -40)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/bench_mid"]
+position = Vector2(0, -10)
+shape = SubResource("fp_bench_mid")
+
+[node name="trees_right_a" type="StaticBody2D" parent="Props"]
+position = Vector2(953, 351.1)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/trees_right_a"]
+texture_filter = 1
+texture = ExtResource("p_trees_right_a")
+centered = false
+offset = Vector2(-79, -90)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/trees_right_a"]
+position = Vector2(0, -6.5)
+shape = SubResource("fp_trees_right_a")
+
+[node name="trees_right_b" type="StaticBody2D" parent="Props"]
+position = Vector2(1093.5, 452.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/trees_right_b"]
+texture_filter = 1
+texture = ExtResource("p_trees_right_b")
+centered = false
+offset = Vector2(-46, -113)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/trees_right_b"]
+position = Vector2(0, -8)
+shape = SubResource("fp_trees_right_b")
+
+[node name="rock_mid" type="Sprite2D" parent="Props"]
+position = Vector2(892.9, 676.1)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_rock_mid")
+centered = false
+offset = Vector2(-16.5, -26)
+
+[node name="palms_bottom" type="StaticBody2D" parent="Props"]
+position = Vector2(677.3, 876.9)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/palms_bottom"]
+texture_filter = 1
+texture = ExtResource("p_palms_bottom")
+centered = false
+offset = Vector2(-68, -201)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/palms_bottom"]
+position = Vector2(0, -12)
+shape = SubResource("fp_palms_bottom")
+
+[node name="trees_bottom" type="StaticBody2D" parent="Props"]
+position = Vector2(941.3, 827.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/trees_bottom"]
+texture_filter = 1
+texture = ExtResource("p_trees_bottom")
+centered = false
+offset = Vector2(-80.5, -127)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/trees_bottom"]
+position = Vector2(0, -9)
+shape = SubResource("fp_trees_bottom")
+
+[node name="rocks_bottom" type="StaticBody2D" parent="Props"]
+position = Vector2(615.3, 877)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/rocks_bottom"]
+texture_filter = 1
+texture = ExtResource("p_rocks_bottom")
+centered = false
+offset = Vector2(-39, -69)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/rocks_bottom"]
+position = Vector2(0, -17)
+shape = SubResource("fp_rocks_bottom")
+
+[node name="signpost_bottom" type="StaticBody2D" parent="Props"]
+position = Vector2(892.2, 864.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/signpost_bottom"]
+texture_filter = 1
+texture = ExtResource("p_signpost_bottom")
+centered = false
+offset = Vector2(-26, -73)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/signpost_bottom"]
+position = Vector2(0, -9)
+shape = SubResource("fp_signpost_bottom")
+
+[node name="bench_bottom" type="StaticBody2D" parent="Props"]
+position = Vector2(956.7, 890.6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/bench_bottom"]
+texture_filter = 1
+texture = ExtResource("p_bench_bottom")
+centered = false
+offset = Vector2(-33.5, -40)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/bench_bottom"]
+position = Vector2(0, -10)
+shape = SubResource("fp_bench_bottom")
+
+[node name="bush_bottom" type="Sprite2D" parent="Props"]
+position = Vector2(1044.1, 859.8)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_bush_bottom")
+centered = false
+offset = Vector2(-2, -5)
+
+[node name="rock_bottom_r" type="Sprite2D" parent="Props"]
+position = Vector2(1017.6, 903.4)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_rock_bottom_r")
+centered = false
+offset = Vector2(-11.5, -21)

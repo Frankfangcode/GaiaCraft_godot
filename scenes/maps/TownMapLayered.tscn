@@ -1,0 +1,1894 @@
+[gd_scene format=3 uid="uid://sksithpy6bvc"]
+
+[ext_resource type="Texture2D" uid="uid://be3w8q5pt4jt8" path="res://assets/maps/layered-v2/world/base.png" id="base"]
+[ext_resource type="Script" path="res://scripts/MapPropInfo.gd" id="info_script"]
+[ext_resource type="Script" path="res://scripts/MapProp.gd" id="prop_script"]
+[ext_resource type="Texture2D" uid="uid://dvod3u1qwilo0" path="res://assets/maps/layered-v2/world/props/extra_00_obj_07.png" id="p_extra_00_obj_07"]
+[ext_resource type="Texture2D" uid="uid://c8jjrccagkrpy" path="res://assets/maps/layered-v2/world/props/extra_01_obj_25.png" id="p_extra_01_obj_25"]
+[ext_resource type="Texture2D" uid="uid://clkr1ffejcvy" path="res://assets/maps/layered-v2/world/props/extra_02_obj_18.png" id="p_extra_02_obj_18"]
+[ext_resource type="Texture2D" uid="uid://chkiuqoooino5" path="res://assets/maps/layered-v2/world/props/extra_03_obj_11.png" id="p_extra_03_obj_11"]
+[ext_resource type="Texture2D" uid="uid://yrrjahidt6i0" path="res://assets/maps/layered-v2/world/props/extra_04_obj_04.png" id="p_extra_04_obj_04"]
+[ext_resource type="Texture2D" uid="uid://dkuuk7itviqbk" path="res://assets/maps/layered-v2/world/props/extra_05_obj_13.png" id="p_extra_05_obj_13"]
+[ext_resource type="Texture2D" uid="uid://ddjr4gqslidbh" path="res://assets/maps/layered-v2/world/props/extra_06_obj_14.png" id="p_extra_06_obj_14"]
+[ext_resource type="Texture2D" uid="uid://xkyoahtjp24u" path="res://assets/maps/layered-v2/world/props/lake_obj_01.png" id="p_lake_obj_01"]
+[ext_resource type="Texture2D" uid="uid://b5atgt67n0mfl" path="res://assets/maps/layered-v2/world/props/lake_obj_02.png" id="p_lake_obj_02"]
+[ext_resource type="Texture2D" uid="uid://b7honxrxepkbq" path="res://assets/maps/layered-v2/world/props/lake_obj_03.png" id="p_lake_obj_03"]
+[ext_resource type="Texture2D" uid="uid://b66muv7geunbl" path="res://assets/maps/layered-v2/world/props/lake_obj_04.png" id="p_lake_obj_04"]
+[ext_resource type="Texture2D" uid="uid://ty8bg3k36o50" path="res://assets/maps/layered-v2/world/props/lake_obj_05.png" id="p_lake_obj_05"]
+[ext_resource type="Texture2D" uid="uid://603syhli1fu8" path="res://assets/maps/layered-v2/world/props/lake_obj_06.png" id="p_lake_obj_06"]
+[ext_resource type="Texture2D" uid="uid://dduj2tcph1fa0" path="res://assets/maps/layered-v2/world/props/lake_obj_07.png" id="p_lake_obj_07"]
+[ext_resource type="Texture2D" uid="uid://crm75lbwvcs75" path="res://assets/maps/layered-v2/world/props/lake_obj_08.png" id="p_lake_obj_08"]
+[ext_resource type="Texture2D" uid="uid://carse07f2ug2i" path="res://assets/maps/layered-v2/world/props/lake_obj_09.png" id="p_lake_obj_09"]
+[ext_resource type="Texture2D" uid="uid://kse4ymw4a2b0" path="res://assets/maps/layered-v2/world/props/lake_obj_10.png" id="p_lake_obj_10"]
+[ext_resource type="Texture2D" uid="uid://x0w08mah14c" path="res://assets/maps/layered-v2/world/props/lake_obj_11.png" id="p_lake_obj_11"]
+[ext_resource type="Texture2D" uid="uid://dwhs53gadu726" path="res://assets/maps/layered-v2/world/props/lake_obj_12.png" id="p_lake_obj_12"]
+[ext_resource type="Texture2D" uid="uid://bcgo1fr0r38ot" path="res://assets/maps/layered-v2/world/props/lake_obj_13.png" id="p_lake_obj_13"]
+[ext_resource type="Texture2D" uid="uid://bq7lact45pe0m" path="res://assets/maps/layered-v2/world/props/lake_obj_14.png" id="p_lake_obj_14"]
+[ext_resource type="Texture2D" uid="uid://bmpc0c78m2a7c" path="res://assets/maps/layered-v2/world/props/lake_obj_15.png" id="p_lake_obj_15"]
+[ext_resource type="Texture2D" uid="uid://bxwabvgqcs4p4" path="res://assets/maps/layered-v2/world/props/lake_obj_16.png" id="p_lake_obj_16"]
+[ext_resource type="Texture2D" uid="uid://cengd305ja15p" path="res://assets/maps/layered-v2/world/props/lake_obj_17.png" id="p_lake_obj_17"]
+[ext_resource type="Texture2D" uid="uid://ddh2paelwh78c" path="res://assets/maps/layered-v2/world/props/lake_obj_18.png" id="p_lake_obj_18"]
+[ext_resource type="Texture2D" uid="uid://b8p14rwuambm7" path="res://assets/maps/layered-v2/world/props/lake_obj_19.png" id="p_lake_obj_19"]
+[ext_resource type="Texture2D" uid="uid://cbxouhktmycrd" path="res://assets/maps/layered-v2/world/props/lake_obj_20.png" id="p_lake_obj_20"]
+[ext_resource type="Texture2D" uid="uid://crtwy04bh1lfi" path="res://assets/maps/layered-v2/world/props/lake_obj_21.png" id="p_lake_obj_21"]
+[ext_resource type="Texture2D" uid="uid://d1yxd8v5n21xw" path="res://assets/maps/layered-v2/world/props/lake_obj_22.png" id="p_lake_obj_22"]
+[ext_resource type="Texture2D" uid="uid://csh4q28qc6ynq" path="res://assets/maps/layered-v2/world/props/lake_obj_23.png" id="p_lake_obj_23"]
+[ext_resource type="Texture2D" uid="uid://bwq8ei13sakne" path="res://assets/maps/layered-v2/world/props/lake_obj_24.png" id="p_lake_obj_24"]
+[ext_resource type="Texture2D" uid="uid://bksdhpwitlcmd" path="res://assets/maps/layered-v2/world/props/lake_obj_25.png" id="p_lake_obj_25"]
+[ext_resource type="Texture2D" uid="uid://d0cfpoolhn1wo" path="res://assets/maps/layered-v2/world/props/lake_obj_26.png" id="p_lake_obj_26"]
+[ext_resource type="Texture2D" uid="uid://dgdbldh3ir1hb" path="res://assets/maps/layered-v2/world/props/lake_obj_27.png" id="p_lake_obj_27"]
+[ext_resource type="Texture2D" uid="uid://b4h3s3lj4c5qi" path="res://assets/maps/layered-v2/world/props/lake_obj_28.png" id="p_lake_obj_28"]
+[ext_resource type="Texture2D" uid="uid://j0g2krg5gjhr" path="res://assets/maps/layered-v2/world/props/lake_obj_29.png" id="p_lake_obj_29"]
+[ext_resource type="Texture2D" uid="uid://bjoeb6s17gvby" path="res://assets/maps/layered-v2/world/props/lake_obj_30.png" id="p_lake_obj_30"]
+[ext_resource type="Texture2D" uid="uid://bw2fs13wsj624" path="res://assets/maps/layered-v2/world/props/lake_obj_31.png" id="p_lake_obj_31"]
+[ext_resource type="Texture2D" uid="uid://b2gp50dmdui1s" path="res://assets/maps/layered-v2/world/props/lake_obj_32.png" id="p_lake_obj_32"]
+[ext_resource type="Texture2D" uid="uid://c1q064ono4xk4" path="res://assets/maps/layered-v2/world/props/south_obj_01.png" id="p_south_obj_01"]
+[ext_resource type="Texture2D" uid="uid://ci5qqsl4ht7dn" path="res://assets/maps/layered-v2/world/props/south_obj_02.png" id="p_south_obj_02"]
+[ext_resource type="Texture2D" uid="uid://dmysgxwt85120" path="res://assets/maps/layered-v2/world/props/south_obj_03.png" id="p_south_obj_03"]
+[ext_resource type="Texture2D" uid="uid://jxiw85dd7ub" path="res://assets/maps/layered-v2/world/props/south_obj_04.png" id="p_south_obj_04"]
+[ext_resource type="Texture2D" uid="uid://bd7yayv1df0kk" path="res://assets/maps/layered-v2/world/props/south_obj_05.png" id="p_south_obj_05"]
+[ext_resource type="Texture2D" uid="uid://b86lntexa3plw" path="res://assets/maps/layered-v2/world/props/south_obj_06.png" id="p_south_obj_06"]
+[ext_resource type="Texture2D" uid="uid://dtx0c8qxfv1bj" path="res://assets/maps/layered-v2/world/props/south_obj_07.png" id="p_south_obj_07"]
+[ext_resource type="Texture2D" uid="uid://ddqypkrmsh6gm" path="res://assets/maps/layered-v2/world/props/south_obj_08.png" id="p_south_obj_08"]
+[ext_resource type="Texture2D" uid="uid://cx5pmpupihox6" path="res://assets/maps/layered-v2/world/props/south_obj_09.png" id="p_south_obj_09"]
+[ext_resource type="Texture2D" uid="uid://cxpqdxtdy38mf" path="res://assets/maps/layered-v2/world/props/south_obj_10.png" id="p_south_obj_10"]
+[ext_resource type="Texture2D" uid="uid://dt4wrdy3qjtb3" path="res://assets/maps/layered-v2/world/props/south_obj_11.png" id="p_south_obj_11"]
+[ext_resource type="Texture2D" uid="uid://byllcmbynuvfu" path="res://assets/maps/layered-v2/world/props/south_obj_12.png" id="p_south_obj_12"]
+[ext_resource type="Texture2D" uid="uid://bhoq0foom3aaw" path="res://assets/maps/layered-v2/world/props/south_obj_13.png" id="p_south_obj_13"]
+[ext_resource type="Texture2D" uid="uid://c8typqod6ny8e" path="res://assets/maps/layered-v2/world/props/south_obj_14.png" id="p_south_obj_14"]
+[ext_resource type="Texture2D" uid="uid://dgmerrgd0cdqg" path="res://assets/maps/layered-v2/world/props/south_obj_15.png" id="p_south_obj_15"]
+[ext_resource type="Texture2D" uid="uid://d2dcvlrgff8ao" path="res://assets/maps/layered-v2/world/props/south_obj_16.png" id="p_south_obj_16"]
+[ext_resource type="Texture2D" uid="uid://x8xvq1qquvhj" path="res://assets/maps/layered-v2/world/props/tea_bench_bottom.png" id="p_tea_bench_bottom"]
+[ext_resource type="Texture2D" uid="uid://hu1d6nyt6xst" path="res://assets/maps/layered-v2/world/props/tea_bench_mid.png" id="p_tea_bench_mid"]
+[ext_resource type="Texture2D" uid="uid://cott3qa71dy20" path="res://assets/maps/layered-v2/world/props/tea_bush_bottom.png" id="p_tea_bush_bottom"]
+[ext_resource type="Texture2D" uid="uid://c3w35r8c8gpy3" path="res://assets/maps/layered-v2/world/props/tea_farmstead.png" id="p_tea_farmstead"]
+[ext_resource type="Texture2D" uid="uid://r72d8m87je42" path="res://assets/maps/layered-v2/world/props/tea_lookout_deck.png" id="p_tea_lookout_deck"]
+[ext_resource type="Texture2D" uid="uid://c4jce1g7c3er2" path="res://assets/maps/layered-v2/world/props/tea_palms_bottom.png" id="p_tea_palms_bottom"]
+[ext_resource type="Texture2D" uid="uid://cxx82dt8l26ly" path="res://assets/maps/layered-v2/world/props/tea_palms_left.png" id="p_tea_palms_left"]
+[ext_resource type="Texture2D" uid="uid://5u773kkyds5p" path="res://assets/maps/layered-v2/world/props/tea_rocks_bottom.png" id="p_tea_rocks_bottom"]
+[ext_resource type="Texture2D" uid="uid://dhg8wk575i2y2" path="res://assets/maps/layered-v2/world/props/tea_rocks_top_a.png" id="p_tea_rocks_top_a"]
+[ext_resource type="Texture2D" uid="uid://c18xgrg6d73r2" path="res://assets/maps/layered-v2/world/props/tea_rocks_top_b.png" id="p_tea_rocks_top_b"]
+[ext_resource type="Texture2D" uid="uid://cxtjay3rr2xjd" path="res://assets/maps/layered-v2/world/props/tea_rock_bottom_r.png" id="p_tea_rock_bottom_r"]
+[ext_resource type="Texture2D" uid="uid://c5eet2huhhvlw" path="res://assets/maps/layered-v2/world/props/tea_rock_mid.png" id="p_tea_rock_mid"]
+[ext_resource type="Texture2D" uid="uid://bgjbj1evjr6bt" path="res://assets/maps/layered-v2/world/props/tea_rock_top_c.png" id="p_tea_rock_top_c"]
+[ext_resource type="Texture2D" uid="uid://d1uyxrihr56ts" path="res://assets/maps/layered-v2/world/props/tea_shrine.png" id="p_tea_shrine"]
+[ext_resource type="Texture2D" uid="uid://6gvhbotn1ill" path="res://assets/maps/layered-v2/world/props/tea_signpost_bottom.png" id="p_tea_signpost_bottom"]
+[ext_resource type="Texture2D" uid="uid://d2cwnq0dn0g5b" path="res://assets/maps/layered-v2/world/props/tea_signpost_mid.png" id="p_tea_signpost_mid"]
+[ext_resource type="Texture2D" uid="uid://ccyklmrbt4p4i" path="res://assets/maps/layered-v2/world/props/tea_trees_bottom.png" id="p_tea_trees_bottom"]
+[ext_resource type="Texture2D" uid="uid://bsjipxnbywsam" path="res://assets/maps/layered-v2/world/props/tea_trees_right_a.png" id="p_tea_trees_right_a"]
+[ext_resource type="Texture2D" uid="uid://c52q1htt267j6" path="res://assets/maps/layered-v2/world/props/tea_trees_right_b.png" id="p_tea_trees_right_b"]
+[ext_resource type="Texture2D" uid="uid://dd7lmdnypi0n7" path="res://assets/maps/layered-v2/world/props/tea_tree_top.png" id="p_tea_tree_top"]
+[ext_resource type="Texture2D" uid="uid://brs83hgmy864c" path="res://assets/maps/layered-v2/world/props/town_barrels.png" id="p_town_barrels"]
+[ext_resource type="Texture2D" uid="uid://d4e173dagpye2" path="res://assets/maps/layered-v2/world/props/town_benches.png" id="p_town_benches"]
+[ext_resource type="Texture2D" uid="uid://c6e5th3ndr3pl" path="res://assets/maps/layered-v2/world/props/town_bus_stop.png" id="p_town_bus_stop"]
+[ext_resource type="Texture2D" uid="uid://ba48pppif4i2y" path="res://assets/maps/layered-v2/world/props/town_dock_sign.png" id="p_town_dock_sign"]
+[ext_resource type="Texture2D" uid="uid://ctfm7jmew07li" path="res://assets/maps/layered-v2/world/props/town_house_a.png" id="p_town_house_a"]
+[ext_resource type="Texture2D" uid="uid://wk22gkwlvek8" path="res://assets/maps/layered-v2/world/props/town_house_b.png" id="p_town_house_b"]
+[ext_resource type="Texture2D" uid="uid://d27rrhti2fadk" path="res://assets/maps/layered-v2/world/props/town_house_blue.png" id="p_town_house_blue"]
+[ext_resource type="Texture2D" uid="uid://db6nultpbl7de" path="res://assets/maps/layered-v2/world/props/town_house_c.png" id="p_town_house_c"]
+[ext_resource type="Texture2D" uid="uid://b358hc3lj3042" path="res://assets/maps/layered-v2/world/props/town_house_d.png" id="p_town_house_d"]
+[ext_resource type="Texture2D" uid="uid://dv0lowosra1se" path="res://assets/maps/layered-v2/world/props/town_post_a.png" id="p_town_post_a"]
+[ext_resource type="Texture2D" uid="uid://b2cgssaesuyr0" path="res://assets/maps/layered-v2/world/props/town_post_b.png" id="p_town_post_b"]
+[ext_resource type="Texture2D" uid="uid://dfgev2ckc4r4m" path="res://assets/maps/layered-v2/world/props/town_road_sign.png" id="p_town_road_sign"]
+[ext_resource type="Texture2D" uid="uid://bomnsdhlh1vwi" path="res://assets/maps/layered-v2/world/props/town_school_banyan.png" id="p_town_school_banyan"]
+[ext_resource type="Texture2D" uid="uid://bcsq4aok04to8" path="res://assets/maps/layered-v2/world/props/town_signpost.png" id="p_town_signpost"]
+[ext_resource type="Texture2D" uid="uid://c8hjegej5bpag" path="res://assets/maps/layered-v2/world/props/town_stall_blue.png" id="p_town_stall_blue"]
+[ext_resource type="Texture2D" uid="uid://3hlorkjx3i16" path="res://assets/maps/layered-v2/world/props/town_stall_red.png" id="p_town_stall_red"]
+[ext_resource type="Texture2D" uid="uid://olv3a2txmbs0" path="res://assets/maps/layered-v2/world/props/town_stump.png" id="p_town_stump"]
+[ext_resource type="Texture2D" uid="uid://b7m8nmk3nxxo4" path="res://assets/maps/layered-v2/world/props/town_tea_shop.png" id="p_town_tea_shop"]
+[ext_resource type="Texture2D" uid="uid://bv1tqmldiq03l" path="res://assets/maps/layered-v2/world/props/town_tower_hut.png" id="p_town_tower_hut"]
+[ext_resource type="Texture2D" uid="uid://db0gpwdre4n2p" path="res://assets/maps/layered-v2/world/props/town_tree_01.png" id="p_town_tree_01"]
+[ext_resource type="Texture2D" uid="uid://wy6o1fmhptr6" path="res://assets/maps/layered-v2/world/props/town_tree_02.png" id="p_town_tree_02"]
+[ext_resource type="Texture2D" uid="uid://bm2dmla7b6jek" path="res://assets/maps/layered-v2/world/props/town_tree_03.png" id="p_town_tree_03"]
+[ext_resource type="Texture2D" uid="uid://ck8r8huxqct7q" path="res://assets/maps/layered-v2/world/props/town_tree_04.png" id="p_town_tree_04"]
+[ext_resource type="Texture2D" uid="uid://dbxkg3lp0vd0t" path="res://assets/maps/layered-v2/world/props/town_tree_05.png" id="p_town_tree_05"]
+[ext_resource type="Texture2D" uid="uid://hq1t77ohj31v" path="res://assets/maps/layered-v2/world/props/town_tree_06.png" id="p_town_tree_06"]
+[ext_resource type="Texture2D" uid="uid://b0ssdja0tm0ie" path="res://assets/maps/layered-v2/world/props/town_tree_07.png" id="p_town_tree_07"]
+[ext_resource type="Texture2D" uid="uid://dyqja6mpqostv" path="res://assets/maps/layered-v2/world/props/town_tree_08.png" id="p_town_tree_08"]
+[ext_resource type="Texture2D" uid="uid://c7liots53grgd" path="res://assets/maps/layered-v2/world/props/town_tree_09.png" id="p_town_tree_09"]
+[ext_resource type="Texture2D" uid="uid://dinx1g1gkq23y" path="res://assets/maps/layered-v2/world/props/town_tree_10.png" id="p_town_tree_10"]
+[ext_resource type="Texture2D" uid="uid://cjg3wxyo6b5th" path="res://assets/maps/layered-v2/world/props/town_tree_11.png" id="p_town_tree_11"]
+[ext_resource type="Texture2D" uid="uid://1donbbl8vm4u" path="res://assets/maps/layered-v2/world/props/town_tree_12.png" id="p_town_tree_12"]
+[ext_resource type="Texture2D" uid="uid://dveqavu68kqde" path="res://assets/maps/layered-v2/world/props/town_tree_13.png" id="p_town_tree_13"]
+[ext_resource type="Texture2D" uid="uid://dtvnlb4esd6y5" path="res://assets/maps/layered-v2/world/props/town_tree_14.png" id="p_town_tree_14"]
+[ext_resource type="Texture2D" uid="uid://unsvtb4c2ggt" path="res://assets/maps/layered-v2/world/props/town_tree_15.png" id="p_town_tree_15"]
+[ext_resource type="Texture2D" uid="uid://cietu5vo5kpep" path="res://assets/maps/layered-v2/world/props/town_tree_16.png" id="p_town_tree_16"]
+[ext_resource type="Texture2D" uid="uid://c714u2yutp2q5" path="res://assets/maps/layered-v2/world/props/town_tree_17.png" id="p_town_tree_17"]
+[ext_resource type="Texture2D" uid="uid://kel0ldm2a824" path="res://assets/maps/layered-v2/world/props/town_tree_18.png" id="p_town_tree_18"]
+[ext_resource type="Texture2D" uid="uid://42u1g74vgd0t" path="res://assets/maps/layered-v2/world/props/town_well.png" id="p_town_well"]
+
+[sub_resource type="RectangleShape2D" id="fp_tea_lookout_deck"]
+size = Vector2(169, 62)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_tree_top"]
+size = Vector2(39, 17)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_rock_top_c"]
+size = Vector2(49, 22)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_farmstead"]
+size = Vector2(115, 177)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_farmstead_2"]
+size = Vector2(243, 317)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_farmstead_3"]
+size = Vector2(47, 100)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_shrine"]
+size = Vector2(62, 26)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_palms_left"]
+size = Vector2(34, 28)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_signpost_mid"]
+size = Vector2(31, 17)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_bench_mid"]
+size = Vector2(61, 20)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_trees_right_a"]
+size = Vector2(142, 13)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_trees_right_b"]
+size = Vector2(73, 16)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_palms_bottom"]
+size = Vector2(54, 24)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_trees_bottom"]
+size = Vector2(119, 18)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_rocks_bottom"]
+size = Vector2(78, 34)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_signpost_bottom"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="fp_tea_bench_bottom"]
+size = Vector2(67, 20)
+
+[sub_resource type="RectangleShape2D" id="fp_town_school_banyan"]
+size = Vector2(656, 30)
+
+[sub_resource type="RectangleShape2D" id="fp_town_signpost"]
+size = Vector2(12, 13)
+
+[sub_resource type="RectangleShape2D" id="fp_town_road_sign"]
+size = Vector2(19, 8)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tower_hut"]
+size = Vector2(164, 36)
+
+[sub_resource type="RectangleShape2D" id="fp_town_bus_stop"]
+size = Vector2(13, 10)
+
+[sub_resource type="RectangleShape2D" id="fp_town_house_blue"]
+size = Vector2(46, 9)
+
+[sub_resource type="RectangleShape2D" id="fp_town_house_a"]
+size = Vector2(73, 18)
+
+[sub_resource type="RectangleShape2D" id="fp_town_house_b"]
+size = Vector2(74, 16)
+
+[sub_resource type="RectangleShape2D" id="fp_town_stall_red"]
+size = Vector2(25, 13)
+
+[sub_resource type="RectangleShape2D" id="fp_town_stall_blue"]
+size = Vector2(30, 13)
+
+[sub_resource type="RectangleShape2D" id="fp_town_well"]
+size = Vector2(26, 16)
+
+[sub_resource type="RectangleShape2D" id="fp_town_barrels"]
+size = Vector2(30, 17)
+
+[sub_resource type="RectangleShape2D" id="fp_town_house_c"]
+size = Vector2(74, 12)
+
+[sub_resource type="RectangleShape2D" id="fp_town_house_d"]
+size = Vector2(128, 23)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tea_shop"]
+size = Vector2(336, 22)
+
+[sub_resource type="RectangleShape2D" id="fp_town_dock_sign"]
+size = Vector2(122, 13)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_01"]
+size = Vector2(24, 8)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_02"]
+size = Vector2(32, 10)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_03"]
+size = Vector2(29, 12)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_04"]
+size = Vector2(33, 13)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_05"]
+size = Vector2(44, 11)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_06"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_07"]
+size = Vector2(45, 14)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_08"]
+size = Vector2(34, 15)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_09"]
+size = Vector2(34, 12)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_10"]
+size = Vector2(32, 12)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_11"]
+size = Vector2(33, 12)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_12"]
+size = Vector2(31, 10)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_13"]
+size = Vector2(29, 9)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_14"]
+size = Vector2(34, 12)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_15"]
+size = Vector2(34, 12)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_16"]
+size = Vector2(25, 9)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_17"]
+size = Vector2(18, 10)
+
+[sub_resource type="RectangleShape2D" id="fp_town_tree_18"]
+size = Vector2(11, 8)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_01"]
+size = Vector2(48, 19)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_02"]
+size = Vector2(23, 11)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_05"]
+size = Vector2(177, 57)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_06"]
+size = Vector2(17, 55)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_07"]
+size = Vector2(17, 28)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_08"]
+size = Vector2(76, 35)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_09"]
+size = Vector2(17, 28)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_10"]
+size = Vector2(25, 14)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_11"]
+size = Vector2(30, 14)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_12"]
+size = Vector2(39, 10)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_13"]
+size = Vector2(52, 19)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_14"]
+size = Vector2(39, 16)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_15"]
+size = Vector2(23, 9)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_18"]
+size = Vector2(40, 17)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_19"]
+size = Vector2(18, 29)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_24"]
+size = Vector2(31, 14)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_25"]
+size = Vector2(18, 25)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_26"]
+size = Vector2(40, 18)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_31"]
+size = Vector2(14, 16)
+
+[sub_resource type="RectangleShape2D" id="fp_lake_obj_32"]
+size = Vector2(42, 10)
+
+[sub_resource type="RectangleShape2D" id="fp_south_obj_01"]
+size = Vector2(87, 40)
+
+[sub_resource type="RectangleShape2D" id="fp_south_obj_02"]
+size = Vector2(160, 40)
+
+[sub_resource type="RectangleShape2D" id="fp_south_obj_03"]
+size = Vector2(44, 16)
+
+[sub_resource type="RectangleShape2D" id="fp_south_obj_04"]
+size = Vector2(25, 20)
+
+[sub_resource type="RectangleShape2D" id="fp_south_obj_08"]
+size = Vector2(22, 14)
+
+[sub_resource type="RectangleShape2D" id="fp_south_obj_10"]
+size = Vector2(116, 17)
+
+[sub_resource type="RectangleShape2D" id="fp_south_obj_13"]
+size = Vector2(36, 12)
+
+[sub_resource type="RectangleShape2D" id="fp_south_obj_14"]
+size = Vector2(22, 11)
+
+[sub_resource type="RectangleShape2D" id="fp_south_obj_15"]
+size = Vector2(21, 12)
+
+[sub_resource type="RectangleShape2D" id="fp_extra_00_obj_07"]
+size = Vector2(17, 21)
+
+[sub_resource type="RectangleShape2D" id="fp_extra_01_obj_25"]
+size = Vector2(18, 19)
+
+[sub_resource type="RectangleShape2D" id="fp_extra_05_obj_13"]
+size = Vector2(52, 22)
+
+[sub_resource type="RectangleShape2D" id="fp_extra_06_obj_14"]
+size = Vector2(39, 18)
+
+[node name="TownMapLayered" type="Node2D" unique_id=1905741709]
+y_sort_enabled = true
+
+[node name="Base" type="Sprite2D" parent="." unique_id=763194739]
+z_index = -10
+texture_filter = 1
+position = Vector2(0, -928)
+texture = ExtResource("base")
+centered = false
+
+[node name="Props" type="Node2D" parent="." unique_id=1556702039]
+y_sort_enabled = true
+
+[node name="tea_lookout_deck" type="StaticBody2D" parent="Props" unique_id=964366688]
+position = Vector2(822.3, -717)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "觀景木棧台"
+info_description = "用木頭搭的觀景平台，站上去可以看到整片翡翠水庫的湖面。
+枯水期水位下降的時候，從這裡往下看，有時候能看到沉在水裡的老屋屋頂和石階——那就是「失落的村莊」。
+（提示：南邊沙灘旁的水位計，可以模擬不同水位看看。）"
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_lookout_deck" unique_id=310096993]
+texture_filter = 1
+texture = ExtResource("p_tea_lookout_deck")
+centered = false
+offset = Vector2(-89, -112)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_lookout_deck" unique_id=558562234]
+position = Vector2(0, -31)
+shape = SubResource("fp_tea_lookout_deck")
+
+[node name="tea_tree_top" type="StaticBody2D" parent="Props" unique_id=492963694]
+position = Vector2(642.4, -672.5)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_tree_top" unique_id=1740959162]
+texture_filter = 1
+texture = ExtResource("p_tea_tree_top")
+centered = false
+offset = Vector2(-49, -124)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_tree_top" unique_id=1565136698]
+position = Vector2(0, -8.5)
+shape = SubResource("fp_tea_tree_top")
+disabled = true
+
+[node name="tea_rocks_top_a" type="Sprite2D" parent="Props" unique_id=2039252870]
+texture_filter = 1
+position = Vector2(590.3, -661.7)
+texture = ExtResource("p_tea_rocks_top_a")
+centered = false
+offset = Vector2(-18.5, -22)
+
+[node name="tea_rocks_top_b" type="Sprite2D" parent="Props" unique_id=1561155561]
+texture_filter = 1
+position = Vector2(627.9, -639.1)
+texture = ExtResource("p_tea_rocks_top_b")
+centered = false
+offset = Vector2(-16.5, -23)
+
+[node name="tea_rock_top_c" type="StaticBody2D" parent="Props" unique_id=302846363]
+position = Vector2(729.6, -619.5)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_rock_top_c" unique_id=477542619]
+texture_filter = 1
+texture = ExtResource("p_tea_rock_top_c")
+centered = false
+offset = Vector2(-24.5, -45)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_rock_top_c" unique_id=402849505]
+position = Vector2(0, -11)
+shape = SubResource("fp_tea_rock_top_c")
+
+[node name="tea_farmstead" type="StaticBody2D" parent="Props" unique_id=733754524]
+position = Vector2(1018, -300.3)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "茶農老厝"
+info_description = "紅磚砌的老厝，前埕架著一排排竹棚，上面曬的是剛採下來的茶菁。
+包種茶的做法：採茶 → 日光萎凋 → 室內靜置攪拌 → 殺青 → 揉捻 → 乾燥。
+曬茶就是第一步「萎凋」，讓茶葉的水分慢慢散掉，香氣才出得來。
+門上還貼著褪色的春聯，屋裡飄出淡淡的茶香。"
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_farmstead" unique_id=860998176]
+texture_filter = 1
+texture = ExtResource("p_tea_farmstead")
+centered = false
+offset = Vector2(-202.5, -417)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_farmstead" unique_id=1383286730]
+position = Vector2(-132.5, -128.5)
+shape = SubResource("fp_tea_farmstead")
+
+[node name="Footprint2" type="CollisionShape2D" parent="Props/tea_farmstead" unique_id=146483199]
+position = Vector2(81, -158.5)
+shape = SubResource("fp_tea_farmstead_2")
+
+[node name="Footprint3" type="CollisionShape2D" parent="Props/tea_farmstead" unique_id=641343004]
+position = Vector2(-64, -167)
+shape = SubResource("fp_tea_farmstead_3")
+
+[node name="Footprint4" type="CollisionShape2D" parent="Props/tea_farmstead" unique_id=1267214659]
+position = Vector2(81, -158.5)
+shape = SubResource("fp_tea_farmstead_2")
+
+[node name="Footprint5" type="CollisionShape2D" parent="Props/tea_farmstead" unique_id=1600491376]
+position = Vector2(-64, -167)
+shape = SubResource("fp_tea_farmstead_3")
+
+[node name="tea_shrine" type="StaticBody2D" parent="Props" unique_id=1548656967]
+position = Vector2(798.2, -411.8)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "土地公廟"
+info_description = "路邊小小的土地公廟，紅瓦屋頂，兩盞燈還亮著。
+以前碧山村的人上山採茶、下山賣茶，都會先來拜一下，求平安、求收成。
+水庫蓋好後村子沉到水底，村民把土地公請到岸上，這座小廟就一直留到現在。"
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_shrine" unique_id=1503942204]
+texture_filter = 1
+texture = ExtResource("p_tea_shrine")
+centered = false
+offset = Vector2(-38.5, -87)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_shrine" unique_id=1874842401]
+position = Vector2(0, -13)
+shape = SubResource("fp_tea_shrine")
+
+[node name="tea_palms_left" type="StaticBody2D" parent="Props" unique_id=31886821]
+position = Vector2(642.4, -383.3)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_palms_left" unique_id=2055500121]
+texture_filter = 1
+texture = ExtResource("p_tea_palms_left")
+centered = false
+offset = Vector2(-49, -235)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_palms_left" unique_id=1267843982]
+position = Vector2(0, -14)
+shape = SubResource("fp_tea_palms_left")
+disabled = true
+
+[node name="tea_signpost_mid" type="StaticBody2D" parent="Props" unique_id=1181915088]
+position = Vector2(686, -326.1)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_signpost_mid" unique_id=125475123]
+texture_filter = 1
+texture = ExtResource("p_tea_signpost_mid")
+centered = false
+offset = Vector2(-38.5, -67)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_signpost_mid" unique_id=1697766581]
+position = Vector2(0, -8.5)
+shape = SubResource("fp_tea_signpost_mid")
+
+[node name="tea_bench_mid" type="StaticBody2D" parent="Props" unique_id=1377758987]
+position = Vector2(730.2, -292.5)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_bench_mid" unique_id=413379393]
+texture_filter = 1
+texture = ExtResource("p_tea_bench_mid")
+centered = false
+offset = Vector2(-30.5, -40)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_bench_mid" unique_id=1929911874]
+position = Vector2(0, -10)
+shape = SubResource("fp_tea_bench_mid")
+
+[node name="tea_trees_right_a" type="StaticBody2D" parent="Props" unique_id=230094078]
+position = Vector2(1065, -570.9)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_trees_right_a" unique_id=1117748728]
+texture_filter = 1
+texture = ExtResource("p_tea_trees_right_a")
+centered = false
+offset = Vector2(-79, -90)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_trees_right_a" unique_id=479469035]
+position = Vector2(0, -6.5)
+shape = SubResource("fp_tea_trees_right_a")
+
+[node name="tea_trees_right_b" type="StaticBody2D" parent="Props" unique_id=2142032920]
+position = Vector2(1205.5, -469.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_trees_right_b" unique_id=105749188]
+texture_filter = 1
+texture = ExtResource("p_tea_trees_right_b")
+centered = false
+offset = Vector2(-46, -113)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_trees_right_b" unique_id=116444301]
+position = Vector2(8.5, -8)
+shape = SubResource("fp_tea_trees_right_b")
+
+[node name="tea_rock_mid" type="Sprite2D" parent="Props" unique_id=238385457]
+texture_filter = 1
+position = Vector2(1004.9, -245.9)
+texture = ExtResource("p_tea_rock_mid")
+centered = false
+offset = Vector2(-16.5, -26)
+
+[node name="tea_palms_bottom" type="StaticBody2D" parent="Props" unique_id=1503944174]
+position = Vector2(789.3, -45.1)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_palms_bottom" unique_id=200027023]
+texture_filter = 1
+texture = ExtResource("p_tea_palms_bottom")
+centered = false
+offset = Vector2(-68, -201)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_palms_bottom" unique_id=171792627]
+position = Vector2(0, -12)
+shape = SubResource("fp_tea_palms_bottom")
+disabled = true
+
+[node name="tea_trees_bottom" type="StaticBody2D" parent="Props" unique_id=1947218043]
+position = Vector2(1053.3, -94.5)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_trees_bottom" unique_id=1518055570]
+texture_filter = 1
+texture = ExtResource("p_tea_trees_bottom")
+centered = false
+offset = Vector2(-80.5, -127)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_trees_bottom" unique_id=1236012053]
+position = Vector2(9, -9)
+shape = SubResource("fp_tea_trees_bottom")
+
+[node name="tea_rocks_bottom" type="StaticBody2D" parent="Props" unique_id=1879021943]
+position = Vector2(727.3, -45)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_rocks_bottom" unique_id=1272035366]
+texture_filter = 1
+texture = ExtResource("p_tea_rocks_bottom")
+centered = false
+offset = Vector2(-39, -69)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_rocks_bottom" unique_id=153390662]
+position = Vector2(0, -17)
+shape = SubResource("fp_tea_rocks_bottom")
+
+[node name="tea_signpost_bottom" type="StaticBody2D" parent="Props" unique_id=934002208]
+position = Vector2(1004.2, -57.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_signpost_bottom" unique_id=2077749392]
+texture_filter = 1
+texture = ExtResource("p_tea_signpost_bottom")
+centered = false
+offset = Vector2(-26, -73)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_signpost_bottom" unique_id=360452299]
+position = Vector2(5, -9)
+shape = SubResource("fp_tea_signpost_bottom")
+
+[node name="tea_bench_bottom" type="StaticBody2D" parent="Props" unique_id=960436974]
+position = Vector2(1068.7, -31.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_bench_bottom" unique_id=1592438661]
+texture_filter = 1
+texture = ExtResource("p_tea_bench_bottom")
+centered = false
+offset = Vector2(-33.5, -40)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_bench_bottom" unique_id=1132138014]
+position = Vector2(0, -10)
+shape = SubResource("fp_tea_bench_bottom")
+
+[node name="tea_bush_bottom" type="Sprite2D" parent="Props" unique_id=1749534642]
+texture_filter = 1
+position = Vector2(1156.1, -62.2)
+texture = ExtResource("p_tea_bush_bottom")
+centered = false
+offset = Vector2(-2, -5)
+
+[node name="tea_rock_bottom_r" type="Sprite2D" parent="Props" unique_id=546123819]
+texture_filter = 1
+position = Vector2(1129.6, -18.6)
+texture = ExtResource("p_tea_rock_bottom_r")
+centered = false
+offset = Vector2(-11.5, -21)
+
+[node name="town_school_banyan" type="StaticBody2D" parent="Props" unique_id=566599501]
+position = Vector2(415.1, 268.2)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_school_banyan" unique_id=1232310384]
+texture_filter = 1
+texture = ExtResource("p_town_school_banyan")
+centered = false
+offset = Vector2(-369.5, -246)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_school_banyan" unique_id=877706905]
+position = Vector2(41.5, -15)
+shape = SubResource("fp_town_school_banyan")
+
+[node name="town_signpost" type="StaticBody2D" parent="Props" unique_id=1029305903]
+position = Vector2(871.5, 298.5)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_signpost" unique_id=623859339]
+texture_filter = 1
+texture = ExtResource("p_town_signpost")
+centered = false
+offset = Vector2(-30.5, -65)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_signpost" unique_id=388549249]
+position = Vector2(-2.5, -6.5)
+shape = SubResource("fp_town_signpost")
+
+[node name="town_road_sign" type="StaticBody2D" parent="Props" unique_id=949324046]
+position = Vector2(876.9, 396.6)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_road_sign" unique_id=1212239730]
+texture_filter = 1
+texture = ExtResource("p_town_road_sign")
+centered = false
+offset = Vector2(-15.5, -40)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_road_sign" unique_id=184777180]
+position = Vector2(6, -4)
+shape = SubResource("fp_town_road_sign")
+
+[node name="town_tower_hut" type="StaticBody2D" parent="Props" unique_id=2011964796]
+position = Vector2(427.8, 691.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tower_hut" unique_id=135904114]
+texture_filter = 1
+texture = ExtResource("p_town_tower_hut")
+centered = false
+offset = Vector2(-91, -241)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tower_hut" unique_id=2111885233]
+position = Vector2(0, -18)
+shape = SubResource("fp_town_tower_hut")
+
+[node name="town_bus_stop" type="StaticBody2D" parent="Props" unique_id=934715515]
+position = Vector2(315.9, 673.1)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_bus_stop" unique_id=1075743155]
+texture_filter = 1
+texture = ExtResource("p_town_bus_stop")
+centered = false
+offset = Vector2(-11, -65)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_bus_stop" unique_id=1003535040]
+position = Vector2(0.5, -5)
+shape = SubResource("fp_town_bus_stop")
+
+[node name="town_house_blue" type="StaticBody2D" parent="Props" unique_id=1016292460]
+position = Vector2(586.3, 529.6)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_house_blue" unique_id=826808822]
+texture_filter = 1
+texture = ExtResource("p_town_house_blue")
+centered = false
+offset = Vector2(-31, -77)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_house_blue" unique_id=142847624]
+position = Vector2(0, -4.5)
+shape = SubResource("fp_town_house_blue")
+
+[node name="town_house_a" type="StaticBody2D" parent="Props" unique_id=1110697438]
+position = Vector2(663.8, 582.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_house_a" unique_id=1286428121]
+texture_filter = 1
+texture = ExtResource("p_town_house_a")
+centered = false
+offset = Vector2(-48.5, -152)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_house_a" unique_id=1515099755]
+position = Vector2(0, -9)
+shape = SubResource("fp_town_house_a")
+
+[node name="town_house_b" type="StaticBody2D" parent="Props" unique_id=1439389692]
+position = Vector2(759.1, 547.2)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_house_b" unique_id=686781998]
+texture_filter = 1
+texture = ExtResource("p_town_house_b")
+centered = false
+offset = Vector2(-49, -136)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_house_b" unique_id=1723710334]
+position = Vector2(0, -8)
+shape = SubResource("fp_town_house_b")
+
+[node name="town_post_a" type="Sprite2D" parent="Props" unique_id=1857963939]
+texture_filter = 1
+position = Vector2(815.9, 568.1)
+texture = ExtResource("p_town_post_a")
+centered = false
+offset = Vector2(-8.5, -35)
+
+[node name="town_stall_red" type="StaticBody2D" parent="Props" unique_id=734810877]
+position = Vector2(861.8, 511.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_stall_red" unique_id=423639974]
+texture_filter = 1
+texture = ExtResource("p_town_stall_red")
+centered = false
+offset = Vector2(-28, -64)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_stall_red" unique_id=1254384166]
+position = Vector2(0, -6.5)
+shape = SubResource("fp_town_stall_red")
+
+[node name="town_stall_blue" type="StaticBody2D" parent="Props" unique_id=155214756]
+position = Vector2(954.9, 517.6)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_stall_blue" unique_id=1411513723]
+texture_filter = 1
+texture = ExtResource("p_town_stall_blue")
+centered = false
+offset = Vector2(-33.5, -65)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_stall_blue" unique_id=843906457]
+position = Vector2(0, -6.5)
+shape = SubResource("fp_town_stall_blue")
+
+[node name="town_well" type="StaticBody2D" parent="Props" unique_id=520969184]
+position = Vector2(900.5, 558)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_well" unique_id=714778399]
+texture_filter = 1
+texture = ExtResource("p_town_well")
+centered = false
+offset = Vector2(-26.5, -52)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_well" unique_id=1092743396]
+position = Vector2(0, -8)
+shape = SubResource("fp_town_well")
+
+[node name="town_benches" type="Sprite2D" parent="Props" unique_id=1585737337]
+texture_filter = 1
+position = Vector2(903.8, 590.5)
+texture = ExtResource("p_town_benches")
+centered = false
+offset = Vector2(-64, -22)
+
+[node name="town_barrels" type="StaticBody2D" parent="Props" unique_id=175974846]
+position = Vector2(1017.4, 526.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_barrels" unique_id=716554448]
+texture_filter = 1
+texture = ExtResource("p_town_barrels")
+centered = false
+offset = Vector2(-30.5, -57)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_barrels" unique_id=598266297]
+position = Vector2(0, -8.5)
+shape = SubResource("fp_town_barrels")
+
+[node name="town_post_b" type="Sprite2D" parent="Props" unique_id=38197525]
+texture_filter = 1
+position = Vector2(1003.7, 568.1)
+texture = ExtResource("p_town_post_b")
+centered = false
+offset = Vector2(-9, -35)
+
+[node name="town_house_c" type="StaticBody2D" parent="Props" unique_id=1665194111]
+position = Vector2(1064, 514)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_house_c" unique_id=750172545]
+texture_filter = 1
+texture = ExtResource("p_town_house_c")
+centered = false
+offset = Vector2(-49.5, -98)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_house_c" unique_id=1754151221]
+position = Vector2(0, -6)
+shape = SubResource("fp_town_house_c")
+
+[node name="town_stump" type="Sprite2D" parent="Props" unique_id=1950320846]
+texture_filter = 1
+position = Vector2(1097, 574.4)
+texture = ExtResource("p_town_stump")
+centered = false
+offset = Vector2(-16.5, -69)
+
+[node name="town_house_d" type="StaticBody2D" parent="Props" unique_id=699390420]
+position = Vector2(1185.1, 578.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_house_d" unique_id=1370945483]
+texture_filter = 1
+texture = ExtResource("p_town_house_d")
+centered = false
+offset = Vector2(-80, -194)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_house_d" unique_id=1318185870]
+position = Vector2(0, -11.5)
+shape = SubResource("fp_town_house_d")
+
+[node name="town_tea_shop" type="StaticBody2D" parent="Props" unique_id=1061429277]
+position = Vector2(1465.1, 694.8)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "千山茶莊"
+info_description = "永安社區的老茶行，招牌寫著「文山包種茶」。
+這一帶的山坡從很久以前就開始種茶，包種茶講究清香，泡起來帶一點花香，是文山地區最有名的茶。
+門口的黑板寫著「失落的村莊・翡翠三美景」——想看沉在水底的碧山村，就往南邊的湖岸走。
+老闆說：茶要用翡翠水庫的水泡，才是真正的在地味。"
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tea_shop" unique_id=1666912589]
+texture_filter = 1
+texture = ExtResource("p_town_tea_shop")
+centered = false
+offset = Vector2(-186.5, -184)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tea_shop" unique_id=1929856049]
+position = Vector2(0, -11)
+shape = SubResource("fp_town_tea_shop")
+
+[node name="town_dock_sign" type="StaticBody2D" parent="Props" unique_id=427093052]
+position = Vector2(1363.6, 786.6)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_dock_sign" unique_id=1269528235]
+texture_filter = 1
+texture = ExtResource("p_town_dock_sign")
+centered = false
+offset = Vector2(-61, -44)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_dock_sign" unique_id=720292531]
+position = Vector2(0, -6.5)
+shape = SubResource("fp_town_dock_sign")
+
+[node name="town_tree_01" type="StaticBody2D" parent="Props" unique_id=669193360]
+position = Vector2(347, 466.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_01" unique_id=1107493681]
+texture_filter = 1
+texture = ExtResource("p_town_tree_01")
+centered = false
+offset = Vector2(-27, -51)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_01" unique_id=828030585]
+position = Vector2(0, -4)
+shape = SubResource("fp_town_tree_01")
+disabled = true
+
+[node name="town_tree_02" type="StaticBody2D" parent="Props" unique_id=1327201407]
+position = Vector2(303.3, 506.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_02" unique_id=2095063676]
+texture_filter = 1
+texture = ExtResource("p_town_tree_02")
+centered = false
+offset = Vector2(-35, -71)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_02" unique_id=783878789]
+position = Vector2(0, -5)
+shape = SubResource("fp_town_tree_02")
+disabled = true
+
+[node name="town_tree_03" type="StaticBody2D" parent="Props" unique_id=199402340]
+position = Vector2(482.7, 557.2)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_03" unique_id=1295639824]
+texture_filter = 1
+texture = ExtResource("p_town_tree_03")
+centered = false
+offset = Vector2(-32.5, -83)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_03" unique_id=768565219]
+position = Vector2(0, -6)
+shape = SubResource("fp_town_tree_03")
+disabled = true
+
+[node name="town_tree_04" type="StaticBody2D" parent="Props" unique_id=2123289547]
+position = Vector2(513.1, 597.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_04" unique_id=1836263090]
+texture_filter = 1
+texture = ExtResource("p_town_tree_04")
+centered = false
+offset = Vector2(-36.5, -95)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_04" unique_id=1100677515]
+position = Vector2(0, -6.5)
+shape = SubResource("fp_town_tree_04")
+disabled = true
+
+[node name="town_tree_05" type="StaticBody2D" parent="Props" unique_id=1065976773]
+position = Vector2(550.9, 624.7)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_05" unique_id=958264499]
+texture_filter = 1
+texture = ExtResource("p_town_tree_05")
+centered = false
+offset = Vector2(-48.5, -79)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_05" unique_id=421403470]
+position = Vector2(0, -5.5)
+shape = SubResource("fp_town_tree_05")
+disabled = true
+
+[node name="town_tree_06" type="StaticBody2D" parent="Props" unique_id=1129082399]
+position = Vector2(421.8, 480.2)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_06" unique_id=190274639]
+texture_filter = 1
+texture = ExtResource("p_town_tree_06")
+centered = false
+offset = Vector2(-25, -57)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_06" unique_id=429856288]
+position = Vector2(0, -4)
+shape = SubResource("fp_town_tree_06")
+disabled = true
+
+[node name="town_tree_07" type="StaticBody2D" parent="Props" unique_id=1350323432]
+position = Vector2(304.6, 612.6)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_07" unique_id=965502170]
+texture_filter = 1
+texture = ExtResource("p_town_tree_07")
+centered = false
+offset = Vector2(-49.5, -103)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_07" unique_id=2102328951]
+position = Vector2(0, -7)
+shape = SubResource("fp_town_tree_07")
+disabled = true
+
+[node name="town_tree_08" type="StaticBody2D" parent="Props" unique_id=1083143252]
+position = Vector2(439.6, 612.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_08" unique_id=1585603068]
+texture_filter = 1
+texture = ExtResource("p_town_tree_08")
+centered = false
+offset = Vector2(-38, -107)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_08" unique_id=1549033168]
+position = Vector2(0, -7.5)
+shape = SubResource("fp_town_tree_08")
+disabled = true
+
+[node name="town_tree_09" type="StaticBody2D" parent="Props" unique_id=62134699]
+position = Vector2(587.9, 599.2)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_09" unique_id=1022000459]
+texture_filter = 1
+texture = ExtResource("p_town_tree_09")
+centered = false
+offset = Vector2(-38, -86)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_09" unique_id=1254585528]
+position = Vector2(0, -6)
+shape = SubResource("fp_town_tree_09")
+disabled = true
+
+[node name="town_tree_10" type="StaticBody2D" parent="Props" unique_id=2037811613]
+position = Vector2(373.6, 522.6)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_10" unique_id=1377191503]
+texture_filter = 1
+texture = ExtResource("p_town_tree_10")
+centered = false
+offset = Vector2(-35, -88)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_10" unique_id=1222936344]
+position = Vector2(0, -6)
+shape = SubResource("fp_town_tree_10")
+disabled = true
+
+[node name="town_tree_11" type="StaticBody2D" parent="Props" unique_id=124167316]
+position = Vector2(264.6, 562)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_11" unique_id=1249032781]
+texture_filter = 1
+texture = ExtResource("p_town_tree_11")
+centered = false
+offset = Vector2(-36.5, -86)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_11" unique_id=275207733]
+position = Vector2(0, -6)
+shape = SubResource("fp_town_tree_11")
+disabled = true
+
+[node name="town_tree_12" type="StaticBody2D" parent="Props" unique_id=1336894944]
+position = Vector2(516, 501.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_12" unique_id=678788342]
+texture_filter = 1
+texture = ExtResource("p_town_tree_12")
+centered = false
+offset = Vector2(-34, -68)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_12" unique_id=1847499201]
+position = Vector2(0, -5)
+shape = SubResource("fp_town_tree_12")
+disabled = true
+
+[node name="town_tree_13" type="StaticBody2D" parent="Props" unique_id=905833996]
+position = Vector2(548.1, 544.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_13" unique_id=1142766344]
+texture_filter = 1
+texture = ExtResource("p_town_tree_13")
+centered = false
+offset = Vector2(-32.5, -67)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_13" unique_id=2111030192]
+position = Vector2(0, -4.5)
+shape = SubResource("fp_town_tree_13")
+disabled = true
+
+[node name="town_tree_14" type="StaticBody2D" parent="Props" unique_id=1040409366]
+position = Vector2(412.7, 565.2)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_14" unique_id=1409761341]
+texture_filter = 1
+texture = ExtResource("p_town_tree_14")
+centered = false
+offset = Vector2(-37.5, -88)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_14" unique_id=1447713692]
+position = Vector2(0, -6)
+shape = SubResource("fp_town_tree_14")
+disabled = true
+
+[node name="town_tree_15" type="StaticBody2D" parent="Props" unique_id=1908186515]
+position = Vector2(338.2, 555.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_15" unique_id=178878204]
+texture_filter = 1
+texture = ExtResource("p_town_tree_15")
+centered = false
+offset = Vector2(-37.5, -89)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_15" unique_id=441135575]
+position = Vector2(0, -6)
+shape = SubResource("fp_town_tree_15")
+disabled = true
+
+[node name="town_tree_16" type="StaticBody2D" parent="Props" unique_id=17957135]
+position = Vector2(455.5, 503.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_16" unique_id=1680637382]
+texture_filter = 1
+texture = ExtResource("p_town_tree_16")
+centered = false
+offset = Vector2(-27.5, -65)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_16" unique_id=285062860]
+position = Vector2(0, -4.5)
+shape = SubResource("fp_town_tree_16")
+disabled = true
+
+[node name="town_tree_17" type="StaticBody2D" parent="Props" unique_id=2088092435]
+position = Vector2(220.5, 485.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_17" unique_id=830619695]
+texture_filter = 1
+texture = ExtResource("p_town_tree_17")
+centered = false
+offset = Vector2(-20, -70)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_17" unique_id=307458625]
+position = Vector2(0, -5)
+shape = SubResource("fp_town_tree_17")
+disabled = true
+
+[node name="town_tree_18" type="StaticBody2D" parent="Props" unique_id=1340560646]
+position = Vector2(225, 565.9)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tree_18" unique_id=423314050]
+texture_filter = 1
+texture = ExtResource("p_town_tree_18")
+centered = false
+offset = Vector2(-12.5, -25)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tree_18" unique_id=2019713914]
+position = Vector2(0, -4)
+shape = SubResource("fp_town_tree_18")
+disabled = true
+
+[node name="lake_obj_01" type="StaticBody2D" parent="Props" unique_id=1849866268]
+position = Vector2(2610.2, 305.9)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_01" unique_id=207660614]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_01")
+centered = false
+offset = Vector2(-68, -121)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_01" unique_id=792980494]
+position = Vector2(-28, -9.5)
+shape = SubResource("fp_lake_obj_01")
+
+[node name="lake_obj_02" type="StaticBody2D" parent="Props" unique_id=1968440732]
+position = Vector2(2179.7, 255.1)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_02" unique_id=609137648]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_02")
+centered = false
+offset = Vector2(-14.5, -24)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_02" unique_id=1976300127]
+position = Vector2(0, -5.5)
+shape = SubResource("fp_lake_obj_02")
+
+[node name="lake_obj_03" type="Sprite2D" parent="Props" unique_id=1028390421]
+texture_filter = 1
+position = Vector2(2014.2, 255.7)
+texture = ExtResource("p_lake_obj_03")
+centered = false
+offset = Vector2(-11, -18)
+
+[node name="lake_obj_04" type="Sprite2D" parent="Props" unique_id=1916551014]
+texture_filter = 1
+position = Vector2(2225.4, 251.7)
+texture = ExtResource("p_lake_obj_04")
+centered = false
+offset = Vector2(-8.5, -14)
+
+[node name="lake_obj_05" type="StaticBody2D" parent="Props" unique_id=1281281934]
+position = Vector2(2779.8, 598.5)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "紅磚廢墟"
+info_description = "一間只剩四面牆的紅磚屋，屋頂早就沒了，牆裡長滿了草。
+翡翠水庫蓄水以前，這一帶有好幾個聚落；水庫蓋好後，有的房子沉到水底，留在岸邊的就慢慢變成這樣的廢墟。
+阿公說，以前住這裡的人家搬走的時候，連門板都拆下來帶走了。"
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_05" unique_id=364861573]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_05")
+centered = false
+offset = Vector2(-147.5, -359)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_05" unique_id=9517299]
+position = Vector2(0, -28.5)
+shape = SubResource("fp_lake_obj_05")
+
+[node name="lake_obj_06" type="StaticBody2D" parent="Props" unique_id=989163561]
+position = Vector2(1836.7, 687.9)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_06" unique_id=1421775710]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_06")
+centered = false
+offset = Vector2(-70, -344)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_06" unique_id=868976510]
+position = Vector2(30.5, -27.5)
+shape = SubResource("fp_lake_obj_06")
+
+[node name="lake_obj_07" type="StaticBody2D" parent="Props" unique_id=1881408181]
+position = Vector2(2268, 535.1)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_07" unique_id=1080238355]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_07")
+centered = false
+offset = Vector2(-38.5, -178)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_07" unique_id=613371588]
+position = Vector2(-1, -14)
+shape = SubResource("fp_lake_obj_07")
+
+[node name="lake_obj_08" type="StaticBody2D" parent="Props" unique_id=720606666]
+position = Vector2(2007.6, 582)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_08" unique_id=1594235143]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_08")
+centered = false
+offset = Vector2(-121.5, -217)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_08" unique_id=152400821]
+position = Vector2(6.5, -17.5)
+shape = SubResource("fp_lake_obj_08")
+
+[node name="lake_obj_09" type="StaticBody2D" parent="Props" unique_id=341888401]
+position = Vector2(1705.9, 569.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_09" unique_id=1078303829]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_09")
+centered = false
+offset = Vector2(-39.5, -178)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_09" unique_id=738878785]
+position = Vector2(-1, -14)
+shape = SubResource("fp_lake_obj_09")
+
+[node name="lake_obj_10" type="StaticBody2D" parent="Props" unique_id=1268177477]
+position = Vector2(2914.3, 487.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_10" unique_id=149532646]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_10")
+centered = false
+offset = Vector2(-15.5, -31)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_10" unique_id=219823061]
+position = Vector2(0, -7)
+shape = SubResource("fp_lake_obj_10")
+
+[node name="lake_obj_11" type="StaticBody2D" parent="Props" unique_id=1632373436]
+position = Vector2(2310.9, 513.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_11" unique_id=1326839336]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_11")
+centered = false
+offset = Vector2(-19, -32)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_11" unique_id=926606685]
+position = Vector2(0, -7)
+shape = SubResource("fp_lake_obj_11")
+
+[node name="lake_obj_12" type="StaticBody2D" parent="Props" unique_id=407734520]
+position = Vector2(2568.1, 542)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "社區公告牌"
+info_description = "【永安社區公告】
+・翡翠水庫是大台北的水源保護區，湖邊禁止游泳、釣魚、丟垃圾。
+・生態巡守隊每週巡視湖岸，看到捕獸籠、電魚或亂倒垃圾，請通報巡守隊。
+・這一帶常見食蟹獴、台灣藍鵲、翡翠樹蛙，遇到請保持距離、不要餵食。"
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_12" unique_id=498226515]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_12")
+centered = false
+offset = Vector2(-32.5, -60)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_12" unique_id=460366946]
+position = Vector2(0, -5)
+shape = SubResource("fp_lake_obj_12")
+
+[node name="lake_obj_13" type="StaticBody2D" parent="Props" unique_id=1553960259]
+position = Vector2(2476.3, 544.2)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_13" unique_id=1768452069]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_13")
+centered = false
+offset = Vector2(-32.5, -43)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_13" unique_id=1372842272]
+position = Vector2(0, -9.5)
+shape = SubResource("fp_lake_obj_13")
+
+[node name="lake_obj_14" type="StaticBody2D" parent="Props" unique_id=430090090]
+position = Vector2(2398.6, 547.6)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_14" unique_id=1868531206]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_14")
+centered = false
+offset = Vector2(-24.5, -35)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_14" unique_id=503616322]
+position = Vector2(0, -8)
+shape = SubResource("fp_lake_obj_14")
+
+[node name="lake_obj_15" type="StaticBody2D" parent="Props" unique_id=655628542]
+position = Vector2(2199.8, 580)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_15" unique_id=162103187]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_15")
+centered = false
+offset = Vector2(-31.5, -56)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_15" unique_id=1903697404]
+position = Vector2(-20, -4.5)
+shape = SubResource("fp_lake_obj_15")
+
+[node name="lake_obj_16" type="Sprite2D" parent="Props" unique_id=602771998]
+texture_filter = 1
+position = Vector2(2299.8, 540.8)
+texture = ExtResource("p_lake_obj_16")
+centered = false
+offset = Vector2(-8.5, -12)
+
+[node name="lake_obj_17" type="Sprite2D" parent="Props" unique_id=1007379207]
+texture_filter = 1
+position = Vector2(2076.5, 582.2)
+texture = ExtResource("p_lake_obj_17")
+centered = false
+offset = Vector2(-11.5, -21)
+
+[node name="lake_obj_18" type="StaticBody2D" parent="Props" unique_id=978694847]
+position = Vector2(1776, 646.1)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_18" unique_id=1350155705]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_18")
+centered = false
+offset = Vector2(-25, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_18" unique_id=1794258196]
+position = Vector2(0, -8.5)
+shape = SubResource("fp_lake_obj_18")
+
+[node name="lake_obj_19" type="StaticBody2D" parent="Props" unique_id=71895403]
+position = Vector2(1691.1, 796.7)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_19" unique_id=1019726067]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_19")
+centered = false
+offset = Vector2(-35.5, -179)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_19" unique_id=1651434576]
+position = Vector2(-4.5, -14.5)
+shape = SubResource("fp_lake_obj_19")
+
+[node name="lake_obj_20" type="Sprite2D" parent="Props" unique_id=10355113]
+texture_filter = 1
+position = Vector2(2333.2, 653.7)
+texture = ExtResource("p_lake_obj_20")
+centered = false
+offset = Vector2(-12.5, -18)
+
+[node name="lake_obj_21" type="Sprite2D" parent="Props" unique_id=845076937]
+texture_filter = 1
+position = Vector2(2558.9, 657.9)
+texture = ExtResource("p_lake_obj_21")
+centered = false
+offset = Vector2(-9.5, -18)
+
+[node name="lake_obj_22" type="Sprite2D" parent="Props" unique_id=928172447]
+texture_filter = 1
+position = Vector2(2420.8, 658.7)
+texture = ExtResource("p_lake_obj_22")
+centered = false
+offset = Vector2(-10, -17)
+
+[node name="lake_obj_23" type="Sprite2D" parent="Props" unique_id=208244028]
+texture_filter = 1
+position = Vector2(1945.7, 732.5)
+texture = ExtResource("p_lake_obj_23")
+centered = false
+offset = Vector2(-11, -23)
+
+[node name="lake_obj_24" type="StaticBody2D" parent="Props" unique_id=1852257644]
+position = Vector2(1774.7, 753.5)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_24" unique_id=6264537]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_24")
+centered = false
+offset = Vector2(-19.5, -32)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_24" unique_id=1796936740]
+position = Vector2(0, -7)
+shape = SubResource("fp_lake_obj_24")
+
+[node name="lake_obj_25" type="StaticBody2D" parent="Props" unique_id=547998331]
+position = Vector2(1827.2, 906.3)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_25" unique_id=732612687]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_25")
+centered = false
+offset = Vector2(-39.5, -159)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_25" unique_id=213154697]
+position = Vector2(-1.5, -12.5)
+shape = SubResource("fp_lake_obj_25")
+
+[node name="lake_obj_26" type="StaticBody2D" parent="Props" unique_id=1900860965]
+position = Vector2(2022.2, 789.7)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_26" unique_id=1417182739]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_26")
+centered = false
+offset = Vector2(-25, -40)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_26" unique_id=327587008]
+position = Vector2(0, -9)
+shape = SubResource("fp_lake_obj_26")
+
+[node name="lake_obj_27" type="Sprite2D" parent="Props" unique_id=917715706]
+texture_filter = 1
+position = Vector2(2389.4, 810.6)
+texture = ExtResource("p_lake_obj_27")
+centered = false
+offset = Vector2(-11, -20)
+
+[node name="lake_obj_28" type="Sprite2D" parent="Props" unique_id=1969154927]
+texture_filter = 1
+position = Vector2(2437.7, 812.4)
+texture = ExtResource("p_lake_obj_28")
+centered = false
+offset = Vector2(-12.5, -20)
+
+[node name="lake_obj_29" type="Sprite2D" parent="Props" unique_id=1272129921]
+texture_filter = 1
+position = Vector2(2284.6, 827)
+texture = ExtResource("p_lake_obj_29")
+centered = false
+offset = Vector2(-6.5, -19)
+
+[node name="lake_obj_30" type="Sprite2D" parent="Props" unique_id=505358775]
+texture_filter = 1
+position = Vector2(2328.4, 840)
+texture = ExtResource("p_lake_obj_30")
+centered = false
+offset = Vector2(-12.5, -20)
+
+[node name="lake_obj_31" type="StaticBody2D" parent="Props" unique_id=360770342]
+position = Vector2(1686.6, 966.8)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_31" unique_id=495425148]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_31")
+centered = false
+offset = Vector2(-31, -100)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_31" unique_id=1246412319]
+position = Vector2(-9, -8)
+shape = SubResource("fp_lake_obj_31")
+
+[node name="lake_obj_32" type="StaticBody2D" parent="Props" unique_id=2046841313]
+position = Vector2(1747.5, 965.4)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_32" unique_id=553702434]
+texture_filter = 1
+texture = ExtResource("p_lake_obj_32")
+centered = false
+offset = Vector2(-26.5, -23)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_32" unique_id=1562204731]
+position = Vector2(0, -5)
+shape = SubResource("fp_lake_obj_32")
+
+[node name="south_obj_01" type="StaticBody2D" parent="Props" unique_id=1166820910]
+position = Vector2(1444.2, 1074.3)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/south_obj_01" unique_id=634958106]
+texture_filter = 1
+texture = ExtResource("p_south_obj_01")
+centered = false
+offset = Vector2(-72.5, -252)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/south_obj_01" unique_id=1684688674]
+position = Vector2(0, -20)
+shape = SubResource("fp_south_obj_01")
+
+[node name="south_obj_02" type="StaticBody2D" parent="Props" unique_id=125700041]
+position = Vector2(1243.4, 1098.3)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/south_obj_02" unique_id=1479629133]
+texture_filter = 1
+texture = ExtResource("p_south_obj_02")
+centered = false
+offset = Vector2(-133.5, -249)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/south_obj_02" unique_id=2035155211]
+position = Vector2(0, -20)
+shape = SubResource("fp_south_obj_02")
+
+[node name="south_obj_03" type="StaticBody2D" parent="Props" unique_id=522601418]
+position = Vector2(1043.2, 910.1)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/south_obj_03" unique_id=823191678]
+texture_filter = 1
+texture = ExtResource("p_south_obj_03")
+centered = false
+offset = Vector2(-27.5, -35)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/south_obj_03" unique_id=1460201053]
+position = Vector2(0, -8)
+shape = SubResource("fp_south_obj_03")
+
+[node name="south_obj_04" type="StaticBody2D" parent="Props" unique_id=625340256]
+position = Vector2(205.8, 935.3)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/south_obj_04" unique_id=152032571]
+texture_filter = 1
+texture = ExtResource("p_south_obj_04")
+centered = false
+offset = Vector2(-15.5, -44)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/south_obj_04" unique_id=715344101]
+position = Vector2(0, -10)
+shape = SubResource("fp_south_obj_04")
+
+[node name="south_obj_05" type="Sprite2D" parent="Props" unique_id=1625073343]
+texture_filter = 1
+position = Vector2(1147, 931.7)
+texture = ExtResource("p_south_obj_05")
+centered = false
+offset = Vector2(-12.5, -23)
+
+[node name="south_obj_06" type="Sprite2D" parent="Props" unique_id=492531743]
+texture_filter = 1
+position = Vector2(177.6, 924.1)
+texture = ExtResource("p_south_obj_06")
+centered = false
+offset = Vector2(-9.5, -13)
+
+[node name="south_obj_07" type="Sprite2D" parent="Props" unique_id=61754792]
+texture_filter = 1
+position = Vector2(185.5, 954.6)
+texture = ExtResource("p_south_obj_07")
+centered = false
+offset = Vector2(-9, -17)
+
+[node name="south_obj_08" type="StaticBody2D" parent="Props" unique_id=1356814583]
+position = Vector2(236.7, 975)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/south_obj_08" unique_id=417583454]
+texture_filter = 1
+texture = ExtResource("p_south_obj_08")
+centered = false
+offset = Vector2(-14, -32)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/south_obj_08" unique_id=1615645224]
+position = Vector2(0, -7)
+shape = SubResource("fp_south_obj_08")
+
+[node name="south_obj_09" type="Sprite2D" parent="Props" unique_id=1229456525]
+texture_filter = 1
+position = Vector2(1246.1, 980.4)
+texture = ExtResource("p_south_obj_09")
+centered = false
+offset = Vector2(-6.5, -11)
+
+[node name="south_obj_10" type="StaticBody2D" parent="Props" unique_id=352459963]
+position = Vector2(933.5, 1102.2)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/south_obj_10" unique_id=309276458]
+texture_filter = 1
+texture = ExtResource("p_south_obj_10")
+centered = false
+offset = Vector2(-134.5, -107)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/south_obj_10" unique_id=987235929]
+position = Vector2(-1.5, -8.5)
+shape = SubResource("fp_south_obj_10")
+
+[node name="south_obj_11" type="Sprite2D" parent="Props" unique_id=36904316]
+texture_filter = 1
+position = Vector2(752.7, 1042.4)
+texture = ExtResource("p_south_obj_11")
+centered = false
+offset = Vector2(-12.5, -25)
+
+[node name="south_obj_12" type="Sprite2D" parent="Props" unique_id=712455177]
+texture_filter = 1
+position = Vector2(562.3, 1044)
+texture = ExtResource("p_south_obj_12")
+centered = false
+offset = Vector2(-13, -23)
+
+[node name="south_obj_13" type="StaticBody2D" parent="Props" unique_id=1689543858]
+position = Vector2(684.5, 1068.6)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/south_obj_13" unique_id=662623163]
+texture_filter = 1
+texture = ExtResource("p_south_obj_13")
+centered = false
+offset = Vector2(-23, -26)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/south_obj_13" unique_id=910899404]
+position = Vector2(-5, -6)
+shape = SubResource("fp_south_obj_13")
+
+[node name="south_obj_14" type="StaticBody2D" parent="Props" unique_id=1397179288]
+position = Vector2(727.2, 1070.6)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/south_obj_14" unique_id=2136314730]
+texture_filter = 1
+texture = ExtResource("p_south_obj_14")
+centered = false
+offset = Vector2(-13.5, -25)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/south_obj_14" unique_id=588667272]
+position = Vector2(0, -5.5)
+shape = SubResource("fp_south_obj_14")
+
+[node name="south_obj_15" type="StaticBody2D" parent="Props" unique_id=2083572821]
+position = Vector2(588.1, 1072.2)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/south_obj_15" unique_id=675604622]
+texture_filter = 1
+texture = ExtResource("p_south_obj_15")
+centered = false
+offset = Vector2(-13, -26)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/south_obj_15" unique_id=842374038]
+position = Vector2(0, -6)
+shape = SubResource("fp_south_obj_15")
+
+[node name="south_obj_16" type="Sprite2D" parent="Props" unique_id=1653382088]
+texture_filter = 1
+position = Vector2(1387.7, 1101.2)
+texture = ExtResource("p_south_obj_16")
+centered = false
+offset = Vector2(-13, -22)
+
+[node name="extra_00_obj_07" type="StaticBody2D" parent="Props" unique_id=2025336247]
+position = Vector2(1668, 905)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/extra_00_obj_07" unique_id=1588690789]
+texture_filter = 1
+texture = ExtResource("p_extra_00_obj_07")
+centered = false
+offset = Vector2(-38.5, -178)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/extra_00_obj_07" unique_id=386740909]
+position = Vector2(-1, -10.5)
+shape = SubResource("fp_extra_00_obj_07")
+
+[node name="extra_01_obj_25" type="StaticBody2D" parent="Props" unique_id=387482926]
+position = Vector2(1672, 985)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/extra_01_obj_25" unique_id=955313752]
+texture_filter = 1
+texture = ExtResource("p_extra_01_obj_25")
+centered = false
+offset = Vector2(-39.5, -159)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/extra_01_obj_25" unique_id=2104528786]
+position = Vector2(-1.5, -9.5)
+shape = SubResource("fp_extra_01_obj_25")
+
+[node name="extra_02_obj_18" type="Sprite2D" parent="Props" unique_id=981041420]
+texture_filter = 1
+position = Vector2(1656, 812)
+texture = ExtResource("p_extra_02_obj_18")
+centered = false
+offset = Vector2(-25, -38)
+
+[node name="extra_03_obj_11" type="Sprite2D" parent="Props" unique_id=338912936]
+texture_filter = 1
+position = Vector2(1662, 850)
+texture = ExtResource("p_extra_03_obj_11")
+centered = false
+offset = Vector2(-19, -32)
+
+[node name="extra_04_obj_04" type="Sprite2D" parent="Props" unique_id=1807480666]
+texture_filter = 1
+position = Vector2(1650, 770)
+texture = ExtResource("p_extra_04_obj_04")
+centered = false
+offset = Vector2(-15.5, -44)
+
+[node name="extra_05_obj_13" type="StaticBody2D" parent="Props" unique_id=219297645]
+position = Vector2(1680, 1152)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/extra_05_obj_13" unique_id=1730774286]
+texture_filter = 1
+texture = ExtResource("p_extra_05_obj_13")
+centered = false
+offset = Vector2(-32.5, -43)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/extra_05_obj_13" unique_id=1318180476]
+position = Vector2(0, -11)
+shape = SubResource("fp_extra_05_obj_13")
+
+[node name="extra_06_obj_14" type="StaticBody2D" parent="Props" unique_id=285588761]
+position = Vector2(1705, 1112)
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/extra_06_obj_14" unique_id=497204369]
+texture_filter = 1
+texture = ExtResource("p_extra_06_obj_14")
+centered = false
+offset = Vector2(-24.5, -35)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/extra_06_obj_14" unique_id=1786694735]
+position = Vector2(0, -9)
+shape = SubResource("fp_extra_06_obj_14")

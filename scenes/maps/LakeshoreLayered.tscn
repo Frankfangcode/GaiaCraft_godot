@@ -1,0 +1,524 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/base.png" id="base"]
+[ext_resource type="Script" path="res://scripts/MapProp.gd" id="prop_script"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_01.png" id="p_obj_01"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_02.png" id="p_obj_02"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_03.png" id="p_obj_03"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_04.png" id="p_obj_04"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_05.png" id="p_obj_05"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_06.png" id="p_obj_06"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_07.png" id="p_obj_07"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_08.png" id="p_obj_08"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_09.png" id="p_obj_09"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_10.png" id="p_obj_10"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_11.png" id="p_obj_11"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_12.png" id="p_obj_12"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_13.png" id="p_obj_13"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_14.png" id="p_obj_14"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_15.png" id="p_obj_15"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_16.png" id="p_obj_16"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_17.png" id="p_obj_17"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_18.png" id="p_obj_18"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_19.png" id="p_obj_19"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_20.png" id="p_obj_20"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_21.png" id="p_obj_21"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_22.png" id="p_obj_22"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_23.png" id="p_obj_23"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_24.png" id="p_obj_24"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_25.png" id="p_obj_25"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_26.png" id="p_obj_26"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_27.png" id="p_obj_27"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_28.png" id="p_obj_28"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_29.png" id="p_obj_29"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_30.png" id="p_obj_30"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_31.png" id="p_obj_31"]
+[ext_resource type="Texture2D" path="res://assets/maps/layered-v2/lake/props/obj_32.png" id="p_obj_32"]
+
+[sub_resource type="RectangleShape2D" id="fp_obj_01"]
+size = Vector2(82, 19)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_02"]
+size = Vector2(23, 11)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_05"]
+size = Vector2(177, 57)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_06"]
+size = Vector2(84, 55)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_07"]
+size = Vector2(46, 28)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_08"]
+size = Vector2(146, 35)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_09"]
+size = Vector2(47, 28)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_10"]
+size = Vector2(25, 14)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_11"]
+size = Vector2(30, 14)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_12"]
+size = Vector2(39, 10)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_13"]
+size = Vector2(52, 19)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_14"]
+size = Vector2(39, 16)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_15"]
+size = Vector2(38, 9)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_18"]
+size = Vector2(40, 17)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_19"]
+size = Vector2(43, 29)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_24"]
+size = Vector2(31, 14)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_25"]
+size = Vector2(47, 25)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_26"]
+size = Vector2(40, 18)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_31"]
+size = Vector2(37, 16)
+
+[sub_resource type="RectangleShape2D" id="fp_obj_32"]
+size = Vector2(42, 10)
+
+[node name="LakeshoreLayered" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Base" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("base")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="obj_01" type="StaticBody2D" parent="Props"]
+position = Vector2(958.2, 257.9)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_01"]
+texture_filter = 1
+texture = ExtResource("p_obj_01")
+centered = false
+offset = Vector2(-68, -121)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_01"]
+position = Vector2(0, -9.5)
+shape = SubResource("fp_obj_01")
+
+[node name="obj_02" type="StaticBody2D" parent="Props"]
+position = Vector2(527.7, 207.1)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_02"]
+texture_filter = 1
+texture = ExtResource("p_obj_02")
+centered = false
+offset = Vector2(-14.5, -24)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_02"]
+position = Vector2(0, -5.5)
+shape = SubResource("fp_obj_02")
+
+[node name="obj_03" type="Sprite2D" parent="Props"]
+position = Vector2(362.2, 207.7)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_03")
+centered = false
+offset = Vector2(-11, -18)
+
+[node name="obj_04" type="Sprite2D" parent="Props"]
+position = Vector2(573.4, 203.7)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_04")
+centered = false
+offset = Vector2(-8.5, -14)
+
+[node name="obj_05" type="StaticBody2D" parent="Props"]
+position = Vector2(1127.8, 550.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_05"]
+texture_filter = 1
+texture = ExtResource("p_obj_05")
+centered = false
+offset = Vector2(-147.5, -359)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_05"]
+position = Vector2(0, -28.5)
+shape = SubResource("fp_obj_05")
+
+[node name="obj_06" type="StaticBody2D" parent="Props"]
+position = Vector2(184.7, 639.9)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_06"]
+texture_filter = 1
+texture = ExtResource("p_obj_06")
+centered = false
+offset = Vector2(-70, -344)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_06"]
+position = Vector2(0, -27.5)
+shape = SubResource("fp_obj_06")
+
+[node name="obj_07" type="StaticBody2D" parent="Props"]
+position = Vector2(616, 487.1)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_07"]
+texture_filter = 1
+texture = ExtResource("p_obj_07")
+centered = false
+offset = Vector2(-38.5, -178)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_07"]
+position = Vector2(0, -14)
+shape = SubResource("fp_obj_07")
+
+[node name="obj_08" type="StaticBody2D" parent="Props"]
+position = Vector2(355.6, 534)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_08"]
+texture_filter = 1
+texture = ExtResource("p_obj_08")
+centered = false
+offset = Vector2(-121.5, -217)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_08"]
+position = Vector2(0, -17.5)
+shape = SubResource("fp_obj_08")
+
+[node name="obj_09" type="StaticBody2D" parent="Props"]
+position = Vector2(53.9, 521.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_09"]
+texture_filter = 1
+texture = ExtResource("p_obj_09")
+centered = false
+offset = Vector2(-39.5, -178)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_09"]
+position = Vector2(0, -14)
+shape = SubResource("fp_obj_09")
+
+[node name="obj_10" type="StaticBody2D" parent="Props"]
+position = Vector2(1262.3, 439.8)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_10"]
+texture_filter = 1
+texture = ExtResource("p_obj_10")
+centered = false
+offset = Vector2(-15.5, -31)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_10"]
+position = Vector2(0, -7)
+shape = SubResource("fp_obj_10")
+
+[node name="obj_11" type="StaticBody2D" parent="Props"]
+position = Vector2(658.9, 465.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_11"]
+texture_filter = 1
+texture = ExtResource("p_obj_11")
+centered = false
+offset = Vector2(-19, -32)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_11"]
+position = Vector2(0, -7)
+shape = SubResource("fp_obj_11")
+
+[node name="obj_12" type="StaticBody2D" parent="Props"]
+position = Vector2(916.1, 494)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_12"]
+texture_filter = 1
+texture = ExtResource("p_obj_12")
+centered = false
+offset = Vector2(-32.5, -60)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_12"]
+position = Vector2(0, -5)
+shape = SubResource("fp_obj_12")
+
+[node name="obj_13" type="StaticBody2D" parent="Props"]
+position = Vector2(824.3, 496.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_13"]
+texture_filter = 1
+texture = ExtResource("p_obj_13")
+centered = false
+offset = Vector2(-32.5, -43)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_13"]
+position = Vector2(0, -9.5)
+shape = SubResource("fp_obj_13")
+
+[node name="obj_14" type="StaticBody2D" parent="Props"]
+position = Vector2(746.6, 499.6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_14"]
+texture_filter = 1
+texture = ExtResource("p_obj_14")
+centered = false
+offset = Vector2(-24.5, -35)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_14"]
+position = Vector2(0, -8)
+shape = SubResource("fp_obj_14")
+
+[node name="obj_15" type="StaticBody2D" parent="Props"]
+position = Vector2(547.8, 532)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_15"]
+texture_filter = 1
+texture = ExtResource("p_obj_15")
+centered = false
+offset = Vector2(-31.5, -56)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_15"]
+position = Vector2(0, -4.5)
+shape = SubResource("fp_obj_15")
+
+[node name="obj_16" type="Sprite2D" parent="Props"]
+position = Vector2(647.8, 492.8)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_16")
+centered = false
+offset = Vector2(-8.5, -12)
+
+[node name="obj_17" type="Sprite2D" parent="Props"]
+position = Vector2(424.5, 534.2)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_17")
+centered = false
+offset = Vector2(-11.5, -21)
+
+[node name="obj_18" type="StaticBody2D" parent="Props"]
+position = Vector2(124, 598.1)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_18"]
+texture_filter = 1
+texture = ExtResource("p_obj_18")
+centered = false
+offset = Vector2(-25, -38)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_18"]
+position = Vector2(0, -8.5)
+shape = SubResource("fp_obj_18")
+
+[node name="obj_19" type="StaticBody2D" parent="Props"]
+position = Vector2(39.1, 748.7)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_19"]
+texture_filter = 1
+texture = ExtResource("p_obj_19")
+centered = false
+offset = Vector2(-35.5, -179)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_19"]
+position = Vector2(0, -14.5)
+shape = SubResource("fp_obj_19")
+
+[node name="obj_20" type="Sprite2D" parent="Props"]
+position = Vector2(681.2, 605.7)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_20")
+centered = false
+offset = Vector2(-12.5, -18)
+
+[node name="obj_21" type="Sprite2D" parent="Props"]
+position = Vector2(906.9, 609.9)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_21")
+centered = false
+offset = Vector2(-9.5, -18)
+
+[node name="obj_22" type="Sprite2D" parent="Props"]
+position = Vector2(768.8, 610.7)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_22")
+centered = false
+offset = Vector2(-10, -17)
+
+[node name="obj_23" type="Sprite2D" parent="Props"]
+position = Vector2(293.7, 684.5)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_23")
+centered = false
+offset = Vector2(-11, -23)
+
+[node name="obj_24" type="StaticBody2D" parent="Props"]
+position = Vector2(122.7, 705.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_24"]
+texture_filter = 1
+texture = ExtResource("p_obj_24")
+centered = false
+offset = Vector2(-19.5, -32)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_24"]
+position = Vector2(0, -7)
+shape = SubResource("fp_obj_24")
+
+[node name="obj_25" type="StaticBody2D" parent="Props"]
+position = Vector2(175.2, 858.3)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_25"]
+texture_filter = 1
+texture = ExtResource("p_obj_25")
+centered = false
+offset = Vector2(-39.5, -159)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_25"]
+position = Vector2(0, -12.5)
+shape = SubResource("fp_obj_25")
+
+[node name="obj_26" type="StaticBody2D" parent="Props"]
+position = Vector2(370.2, 741.7)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_26"]
+texture_filter = 1
+texture = ExtResource("p_obj_26")
+centered = false
+offset = Vector2(-25, -40)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_26"]
+position = Vector2(0, -9)
+shape = SubResource("fp_obj_26")
+
+[node name="obj_27" type="Sprite2D" parent="Props"]
+position = Vector2(737.4, 762.6)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_27")
+centered = false
+offset = Vector2(-11, -20)
+
+[node name="obj_28" type="Sprite2D" parent="Props"]
+position = Vector2(785.7, 764.4)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_28")
+centered = false
+offset = Vector2(-12.5, -20)
+
+[node name="obj_29" type="Sprite2D" parent="Props"]
+position = Vector2(632.6, 779)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_29")
+centered = false
+offset = Vector2(-6.5, -19)
+
+[node name="obj_30" type="Sprite2D" parent="Props"]
+position = Vector2(676.4, 792)
+z_index = 0
+texture_filter = 1
+texture = ExtResource("p_obj_30")
+centered = false
+offset = Vector2(-12.5, -20)
+
+[node name="obj_31" type="StaticBody2D" parent="Props"]
+position = Vector2(34.6, 918.8)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_31"]
+texture_filter = 1
+texture = ExtResource("p_obj_31")
+centered = false
+offset = Vector2(-31, -100)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_31"]
+position = Vector2(0, -8)
+shape = SubResource("fp_obj_31")
+
+[node name="obj_32" type="StaticBody2D" parent="Props"]
+position = Vector2(95.5, 917.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("prop_script")
+
+[node name="Artwork" type="Sprite2D" parent="Props/obj_32"]
+texture_filter = 1
+texture = ExtResource("p_obj_32")
+centered = false
+offset = Vector2(-26.5, -23)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/obj_32"]
+position = Vector2(0, -5)
+shape = SubResource("fp_obj_32")

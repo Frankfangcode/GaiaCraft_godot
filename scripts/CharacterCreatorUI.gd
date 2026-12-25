@@ -4,6 +4,7 @@ extends Node
 ## 按 C 鍵開啟角色編輯器
 ## ============================================================
 
+const FieldTheme = preload("res://scripts/FieldTheme.gd")
 var _canvas: CanvasLayer
 var _center: CenterContainer
 var _panel: PanelContainer
@@ -25,6 +26,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _toggle() -> void:
+	if SceneChanger.is_transitioning:
+		return
 	_visible = not _visible
 	_center.visible = _visible
 	get_tree().paused = _visible
@@ -53,16 +56,7 @@ func _build_ui() -> void:
 	_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	_panel.custom_minimum_size = Vector2(320, 0)
 	# 背景樣式
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.12, 0.12, 0.18, 0.92)
-	style.corner_radius_top_left = 8
-	style.corner_radius_top_right = 8
-	style.corner_radius_bottom_left = 8
-	style.corner_radius_bottom_right = 8
-	style.content_margin_left = 12
-	style.content_margin_right = 12
-	style.content_margin_top = 12
-	style.content_margin_bottom = 12
+	var style := FieldTheme.panel()
 	_panel.add_theme_stylebox_override("panel", style)
 	_center.add_child(_panel)
 
@@ -75,7 +69,7 @@ func _build_ui() -> void:
 	title.text = "角色客製化"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 18)
-	title.add_theme_color_override("font_color", Color.GOLD)
+	title.add_theme_color_override("font_color", FieldTheme.INK)
 	vbox.add_child(title)
 
 	# 分隔線
@@ -107,9 +101,10 @@ func _build_ui() -> void:
 
 	# 工具提示
 	var tool_hint := Label.new()
+	tool_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tool_hint.text = "工具快速鍵：\n  1=斧頭  2=鏟子  3=澆水壺  4=釣竿  0=收起"
 	tool_hint.add_theme_font_size_override("font_size", 11)
-	tool_hint.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
+	tool_hint.add_theme_color_override("font_color", FieldTheme.MUTED)
 	vbox.add_child(tool_hint)
 
 	# 當前工具顯示
@@ -119,11 +114,12 @@ func _build_ui() -> void:
 
 	# 關閉提示
 	vbox.add_child(HSeparator.new())
-	var close := Label.new()
-	close.text = "按 C 關閉"
-	close.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var close := Button.new()
+	close.text = "完成 · C"
+	close.pressed.connect(_toggle)
+	close.add_theme_stylebox_override("normal", FieldTheme.panel(true, 6))
+	close.add_theme_color_override("font_color", FieldTheme.PAPER)
 	close.add_theme_font_size_override("font_size", 11)
-	close.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))
 	vbox.add_child(close)
 
 
@@ -136,15 +132,16 @@ func _add_row(parent: VBoxContainer, label_text: String, key: String,
 	# 類別名稱
 	var cat := Label.new()
 	cat.text = label_text
-	cat.custom_minimum_size.x = 50
+	cat.custom_minimum_size.x = 74
 	cat.add_theme_font_size_override("font_size", 13)
-	cat.add_theme_color_override("font_color", Color.WHITE)
+	cat.add_theme_color_override("font_color", FieldTheme.INK)
 	hbox.add_child(cat)
 
 	# ◀ 按鈕
 	var btn_l := Button.new()
 	btn_l.text = "<"
 	btn_l.custom_minimum_size = Vector2(28, 28)
+	btn_l.add_theme_stylebox_override("normal", FieldTheme.panel(true, 4))
 	hbox.add_child(btn_l)
 
 	# 目前值
@@ -152,7 +149,7 @@ func _add_row(parent: VBoxContainer, label_text: String, key: String,
 	val_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	val_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	val_label.add_theme_font_size_override("font_size", 12)
-	val_label.add_theme_color_override("font_color", Color(0.9, 0.9, 0.6))
+	val_label.add_theme_color_override("font_color", FieldTheme.TEAL)
 	val_label.clip_text = true
 	hbox.add_child(val_label)
 	_labels[key] = val_label
@@ -161,6 +158,7 @@ func _add_row(parent: VBoxContainer, label_text: String, key: String,
 	var btn_r := Button.new()
 	btn_r.text = ">"
 	btn_r.custom_minimum_size = Vector2(28, 28)
+	btn_r.add_theme_stylebox_override("normal", FieldTheme.panel(true, 4))
 	hbox.add_child(btn_r)
 
 	# 按鈕事件

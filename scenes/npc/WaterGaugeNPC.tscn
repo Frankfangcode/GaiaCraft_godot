@@ -1,19 +1,20 @@
 [gd_scene format=3 uid="uid://d151k4fnltgdr"]
 
 [ext_resource type="Script" uid="uid://bb7qt5uh871dw" path="res://scenes/npc/WaterGaugeNPC.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dlitkhfsis43k" path="res://assets/tilesets/WaterGauge.png" id="2_texture"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/polish/water-gauge.png" id="2_texture"]
+[ext_resource type="Script" path="res://scripts/fx/DropShadow.gd" id="9_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(16, 16)
+size = Vector2(32, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
-size = Vector2(20.98089, 36.82424)
+size = Vector2(144, 144)
 
 [node name="WaterGaugeNPC" type="StaticBody2D" unique_id=945764212]
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1056072551]
-scale = Vector2(0.07, 0.07)
+position = Vector2(0, -48)
 texture = ExtResource("2_texture")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2091022103]
@@ -23,6 +24,10 @@ shape = SubResource("RectangleShape2D_body")
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=1326635032]
-rotation = 3.1415925
-scale = Vector2(1.3457963, 0.71638113)
 shape = SubResource("RectangleShape2D_interact")
+
+[node name="Shadow" type="Node2D" parent="."]
+script = ExtResource("9_shadow")
+width_ratio = 0.2
+height_ratio = 0.26
+foot_offset = Vector2(0, -6)

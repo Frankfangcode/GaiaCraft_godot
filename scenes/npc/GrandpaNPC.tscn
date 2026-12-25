@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ykgs7nakronn"]
 
 [ext_resource type="Script" uid="uid://cpjo4d20qije" path="res://scenes/npc/GrandpaNPC.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dqhi6lwwok5i2" path="res://assets/characters/Grandpa.png" id="2_texture"]
+[ext_resource type="Texture2D" path="res://assets/characters/pixel/Grandpa.png" id="2_texture"]
+[ext_resource type="Script" path="res://scripts/fx/DropShadow.gd" id="9_shadow"]
+[ext_resource type="Script" path="res://scripts/NpcWander.gd" id="10_wander"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(16, 16)
@@ -13,8 +15,12 @@ size = Vector2(16, 27.25)
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=942815563]
-scale = Vector2(0.1, 0.1)
+texture_filter = 1
+position = Vector2(0, 1.8)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_texture")
+hframes = 2
+vframes = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1051378215]
 shape = SubResource("RectangleShape2D_body")
@@ -25,3 +31,11 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=120981606]
 position = Vector2(0, -0.625)
 shape = SubResource("RectangleShape2D_interact")
+
+[node name="Shadow" type="Node2D" parent="."]
+script = ExtResource("9_shadow")
+
+[node name="Wander" type="Node" parent="."]
+script = ExtResource("10_wander")
+radius = 90.0
+speed = 22.0

@@ -1,19 +1,22 @@
 [gd_scene format=3 uid="uid://b1vmplgrjeuxp"]
 
 [ext_resource type="Script" uid="uid://b5vmx3t5kau5j" path="res://scenes/npc/CocoNPC.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://c077f7nu0pxgo" path="res://assets/characters/Coco_Turtle.png" id="2_texture"]
+[ext_resource type="Texture2D" path="res://assets/characters/coco/idle.png" id="2_texture"]
+[ext_resource type="Script" path="res://scripts/fx/DropShadow.gd" id="9_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(16, 18)
+size = Vector2(32, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
-size = Vector2(16, 18)
+size = Vector2(140, 140)
 
 [node name="CocoNPC" type="StaticBody2D" unique_id=1017867462]
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=303006395]
-scale = Vector2(0.07, 0.07)
+position = Vector2(0, -24)
+hframes = 2
+vframes = 2
 texture = ExtResource("2_texture")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=457092568]
@@ -24,3 +27,9 @@ collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=1253304584]
 shape = SubResource("RectangleShape2D_interact")
+
+[node name="Shadow" type="Node2D" parent="."]
+script = ExtResource("9_shadow")
+width_ratio = 0.32
+height_ratio = 0.3
+foot_offset = Vector2(0, -4)

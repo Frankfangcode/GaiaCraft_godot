@@ -11,7 +11,7 @@ collision_mask = 1
 script = ExtResource("1_script")
 icon_frame = 4
 plant_name = "咖啡樹"
-plant_description = "這是政大校園引進的實驗作物，產出的咖啡豆帶有獨特的文山風味。"
+plant_description = "這是校園引進的實驗作物，產出的咖啡豆帶有獨特的文山風味。"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1

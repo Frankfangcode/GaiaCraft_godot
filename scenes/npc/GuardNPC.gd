@@ -24,7 +24,7 @@ func _create_prompt() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if can_interact and event.is_action_pressed("interact") and not DialogueManager.is_active:
 		if InventoryManager.has_item("Student_ID"):
-			DialogueManager.show_dialogue("喔！是澤享同學啊，請進！記得雨天路滑要小心喔。")
+			DialogueManager.show_dialogue("喔！是阿安同學啊，請進！記得雨天路滑要小心喔。")
 			if not gate_opened:
 				gate_opened = true
 				var gate := get_node_or_null("Gate/GateCollision")

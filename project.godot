@@ -10,19 +10,40 @@ config_version=5
 
 [application]
 
-config/name="top down game"
-run/main_scene="uid://33wvudbbj4cx"
+config/name="水底寮的約定"
+run/main_scene="res://scenes/main/TitleScene.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
+Language="*res://scripts/Language.gd"
 DialogueManager="*res://scripts/DialogueManager.gd"
 SceneChanger="*res://scripts/SceneChanger.gd"
 InventoryManager="*res://scripts/InventoryManager.gd"
 InventoryUI="*res://scripts/InventoryUI.gd"
 CharacterManager="*res://scripts/CharacterManager.gd"
 CharacterCreatorUI="*res://scripts/CharacterCreatorUI.gd"
+TouchControls="*res://scripts/TouchControls.gd"
+QuestManager="*res://scripts/QuestManager.gd"
+Journey="*res://scripts/ai/Journey.gd"
+QuestHUD="*res://scripts/QuestHUD.gd"
+MusicManager="*res://scripts/MusicManager.gd"
+GameFeel="*res://scripts/GameFeel.gd"
+LanguageMenu="*res://scripts/LanguageMenu.gd"
+SaveGame="*res://scripts/SaveGame.gd"
+AdventureGuide="*res://scripts/AdventureGuide.gd"
+QRScanManager="*res://scripts/QRScanManager.gd"
+AIClient="*res://scripts/ai/AIClient.gd"
+WebBridge="*res://scripts/ai/WebBridge.gd"
+GrandpaChat="*res://scripts/ai/GrandpaChat.gd"
+PhotoJournal="*res://scripts/ai/PhotoJournal.gd"
+EndingLetter="*res://scripts/ai/EndingLetter.gd"
+Passport="*res://scripts/Passport.gd"
+Atmosphere="*res://scripts/fx/Atmosphere.gd"
+FieldBook="*res://scripts/ui/FieldBook.gd"
+Finale="*res://scripts/story/Finale.gd"
+Soundscape="*res://scripts/fx/Soundscape.gd"
 
 [display]
 
@@ -31,6 +52,15 @@ window/size/viewport_height=480
 window/size/window_width_override=1280
 window/size/window_height_override=960
 window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/map_grid_painter/plugin.cfg")
+
+[gui]
+
+theme/custom_font="res://assets/fonts/NotoSansTC-Regular.otf"
 
 [input]
 
@@ -79,3 +109,20 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.07, 0.08, 0.1, 1)
+
+[internationalization]
+
+locale/include_text_server_data=true
+
+[shader_globals]
+
+gaia_wind={
+"type": "float",
+"value": 1.0
+}
+gaia_daylight={
+"type": "float",
+"value": 1.0
+}

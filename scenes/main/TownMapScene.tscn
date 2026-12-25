@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://33wvudbbj4cx"]
 
 [ext_resource type="PackedScene" uid="uid://bplayer001" path="res://scenes/player/Player.tscn" id="1_player"]
-[ext_resource type="Texture2D" uid="uid://dr2rjuui7nwvf" path="res://assets/maps/TownMap.jpeg" id="2_map"]
 [ext_resource type="PackedScene" path="res://scenes/items/PickupItem.tscn" id="3_pickup"]
 [ext_resource type="Script" uid="uid://dnjkncgqt0wes" path="res://scenes/main/TownMapScene.gd" id="4_script"]
 [ext_resource type="PackedScene" path="res://scenes/plants/PlantGuide.tscn" id="6_info"]
@@ -9,85 +8,137 @@
 [ext_resource type="PackedScene" uid="uid://b1vmplgrjeuxp" path="res://scenes/npc/CocoNPC.tscn" id="8_coco"]
 [ext_resource type="PackedScene" uid="uid://d151k4fnltgdr" path="res://scenes/npc/WaterGaugeNPC.tscn" id="9_gauge"]
 [ext_resource type="PackedScene" path="res://scenes/props/SchoolSign.tscn" id="10_sign"]
-[ext_resource type="PackedScene" uid="uid://b02f0mau7w1c3" path="res://scenes/props/TreeObstacle.tscn" id="11_tree"]
 [ext_resource type="PackedScene" uid="uid://copeg5ffdngw4" path="res://scenes/props/FoodCart.tscn" id="12_cart"]
+[ext_resource type="Script" uid="uid://f4kmpsd23qk0" path="res://scripts/MapLayers.gd" id="13_maplayers"]
+[ext_resource type="PackedScene" path="res://scenes/maps/WorldMap.tscn" id="14_layered"]
+[ext_resource type="PackedScene" path="res://scenes/eco/TurtleSpot.tscn" id="20_turtle"]
+[ext_resource type="PackedScene" path="res://scenes/eco/AzaleaBush.tscn" id="21_azalea"]
+[ext_resource type="PackedScene" path="res://scenes/eco/TrapCage.tscn" id="22_trap"]
+[ext_resource type="PackedScene" path="res://scenes/eco/PatrolMemberNPC.tscn" id="23_patrol"]
+[ext_resource type="Texture2D" path="res://assets/maps/world/sunken_tint.png" id="24_tint"]
+[ext_resource type="Script" uid="uid://briwuv2hv1oat" path="res://scenes/eco/WaterTint.gd" id="25_tint_script"]
+[ext_resource type="Script" uid="uid://d364c8deevvac" path="res://scripts/fx/Ambience.gd" id="90_ambience"]
+
+[ext_resource type="Texture2D" path="res://assets/items/tea_sprig.png" id="91_tea_art"]
+[ext_resource type="PackedScene" path="res://scenes/story/StoryNPC.tscn" id="fin_npc"]
 
 [node name="TownMapScene" type="Node2D" unique_id=1856397463]
 y_sort_enabled = true
 script = ExtResource("4_script")
 
-[node name="MapBackground" type="Sprite2D" parent="." unique_id=2101256985]
-z_index = -10
-texture_filter = 1
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_map")
-centered = false
+[node name="MapLayered" parent="." unique_id=1631669953 instance=ExtResource("14_layered")]
+
+[node name="MapLayers" type="Node2D" parent="." unique_id=330500779]
+script = ExtResource("13_maplayers")
+base_sprite_path = NodePath("../MapLayered/Base")
+data_path = "res://data/maps/TownMapScene.json"
+metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1211361317 instance=ExtResource("1_player")]
-position = Vector2(378, 694)
-scale = Vector2(2.5, 2.5)
+position = Vector2(320, 1696)
 
 [node name="Grandpa" parent="." unique_id=100000001 instance=ExtResource("7_grandpa")]
-position = Vector2(471, 374.00006)
+position = Vector2(992, 1984)
 scale = Vector2(2.5, 2.5)
 
 [node name="Coco" parent="." unique_id=100000002 instance=ExtResource("8_coco")]
-position = Vector2(469.00003, 699)
-rotation = 1.8963324
-scale = Vector2(-2.8206325, -2.8279886)
+position = Vector2(416, 1760)
 
 [node name="StudentID" parent="." unique_id=653469270 instance=ExtResource("3_pickup")]
-position = Vector2(1138, 366)
+position = Vector2(2240, 1536)
 scale = Vector2(1.2, 1.2)
 item_name = "Student_ID"
 
 [node name="Info_TeaTerrace" parent="." unique_id=323150441 instance=ExtResource("6_info")]
-position = Vector2(630, 367)
+position = Vector2(1472, 1056)
 scale = Vector2(1.5, 1.5)
+object_texture = ExtResource("91_tea_art")
 plant_name = "茶梯田"
 plant_description = "這裡曾有台灣第一座製茶示範工廠，文山包種茶冠軍就出自這裡。民國64年全國競賽，石碇茶農大獲全勝。"
 
 [node name="Info_School" parent="." unique_id=483901000 instance=ExtResource("10_sign")]
-position = Vector2(708, 187)
+position = Vector2(1920, 1536)
 scale = Vector2(0.28264666, 0.3011016)
 sign_title = "永安國小"
 sign_description = "1997年停招，最後一屆只有7個學生。
 碧山村消失後，孩子的笑聲也跟著沉入水底。"
 
 [node name="WaterGauge" parent="." unique_id=390306319 instance=ExtResource("9_gauge")]
-position = Vector2(120.000015, 580.00006)
-scale = Vector2(2.5, 2.5)
-
-[node name="Tree_01" parent="." unique_id=2107488293 instance=ExtResource("11_tree")]
-visible = false
-position = Vector2(320, 300)
-scale = Vector2(2, 2)
-
-[node name="Tree_02" parent="." unique_id=89381894 instance=ExtResource("11_tree")]
-visible = false
-position = Vector2(500, 250)
-scale = Vector2(2, 2)
-
-[node name="Tree_03" parent="." unique_id=133365488 instance=ExtResource("11_tree")]
-visible = false
-position = Vector2(903, 267)
-scale = Vector2(2, 2)
-
-[node name="Tree_04" parent="." unique_id=135073001 instance=ExtResource("11_tree")]
-visible = false
-position = Vector2(900, 350)
-scale = Vector2(2, 2)
-
-[node name="Tree_05" parent="." unique_id=171950455 instance=ExtResource("11_tree")]
-visible = false
-position = Vector2(1100, 500)
-scale = Vector2(2, 2)
-
-[node name="Tree_06" parent="." unique_id=1452504964 instance=ExtResource("11_tree")]
-visible = false
-position = Vector2(200, 480)
-scale = Vector2(2, 2)
+position = Vector2(1696, 3360)
 
 [node name="FoodCart" parent="." unique_id=675033357 instance=ExtResource("12_cart")]
-position = Vector2(1365, 198)
+visible = false
+position = Vector2(1504, 1856)
 scale = Vector2(1.2172873, 1.2172873)
+
+[node name="Ambience" type="Node2D" parent="." unique_id=761706742]
+script = ExtResource("90_ambience")
+
+[node name="WaterTint" type="Sprite2D" parent="." unique_id=1593701983]
+z_index = -9
+texture_filter = 1
+position = Vector2(752, 3072)
+texture = ExtResource("24_tint")
+centered = false
+script = ExtResource("25_tint_script")
+scale = Vector2(2, 2)
+
+[node name="Turtle_1" parent="." unique_id=1180328963 instance=ExtResource("20_turtle")]
+position = Vector2(1056, 2848)
+
+[node name="Turtle_2" parent="." unique_id=1967045368 instance=ExtResource("20_turtle")]
+position = Vector2(1312, 2912)
+species = "sinensis"
+spot_id = "t2"
+
+[node name="Turtle_3" parent="." unique_id=654485050 instance=ExtResource("20_turtle")]
+position = Vector2(1568, 2880)
+spot_id = "t3"
+
+[node name="Turtle_4" parent="." unique_id=385835440 instance=ExtResource("20_turtle")]
+position = Vector2(1856, 2880)
+species = "slider"
+spot_id = "t4"
+
+[node name="Turtle_5" parent="." unique_id=1311367806 instance=ExtResource("20_turtle")]
+position = Vector2(2112, 2912)
+spot_id = "t5"
+
+[node name="Azalea_1" parent="." unique_id=1657130473 instance=ExtResource("21_azalea")]
+position = Vector2(2688, 704)
+
+[node name="Azalea_2" parent="." unique_id=294700589 instance=ExtResource("21_azalea")]
+position = Vector2(2944, 832)
+kind = "broadleaf"
+bush_id = "a2"
+
+[node name="Azalea_3" parent="." unique_id=689258966 instance=ExtResource("21_azalea")]
+position = Vector2(3328, 1152)
+kind = "wulai_bud"
+bush_id = "a3"
+
+[node name="Azalea_4" parent="." unique_id=1314786127 instance=ExtResource("21_azalea")]
+position = Vector2(3392, 1408)
+kind = "broadleaf"
+bush_id = "a4"
+
+[node name="TrapCage_1" parent="." unique_id=576942653 instance=ExtResource("22_trap")]
+position = Vector2(480, 640)
+
+[node name="TrapCage_2" parent="." unique_id=1212180250 instance=ExtResource("22_trap")]
+position = Vector2(2304, 384)
+
+[node name="PatrolMember" parent="." unique_id=1647971713 instance=ExtResource("23_patrol")]
+position = Vector2(1472, 800)
+
+[node name="TeaGrandma" parent="." instance=ExtResource("fin_npc")]
+position = Vector2(1280, 1056)
+role = "tea_grandma"
+
+[node name="Captain" parent="." instance=ExtResource("fin_npc")]
+position = Vector2(1600, 3360)
+role = "captain"
+
+[node name="Chairperson" parent="." instance=ExtResource("fin_npc")]
+position = Vector2(2112, 2048)
+role = "chairperson"

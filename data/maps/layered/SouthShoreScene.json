@@ -1,0 +1,203 @@
+{
+ "scene": "SouthShoreScene",
+ "base": "res://assets/maps/layered-v2/south/base.png",
+ "world_size": [
+  1652,
+  922
+ ],
+ "source_scale": 0.6002906976744186,
+ "props": [
+  {
+   "id": "obj_01",
+   "image": "obj_01.png",
+   "x": 1444.2,
+   "y": 466.3,
+   "w": 145,
+   "h": 252,
+   "foot": 0.16,
+   "fw": 0.6,
+   "deco": false,
+   "nocollide": false
+  },
+  {
+   "id": "obj_02",
+   "image": "obj_02.png",
+   "x": 1243.4,
+   "y": 490.3,
+   "w": 267,
+   "h": 249,
+   "foot": 0.16,
+   "fw": 0.6,
+   "deco": false,
+   "nocollide": false
+  },
+  {
+   "id": "obj_03",
+   "image": "obj_03.png",
+   "x": 1043.2,
+   "y": 302.1,
+   "w": 55,
+   "h": 35,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": false
+  },
+  {
+   "id": "obj_04",
+   "image": "obj_04.png",
+   "x": 205.8,
+   "y": 327.3,
+   "w": 31,
+   "h": 44,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": false
+  },
+  {
+   "id": "obj_05",
+   "image": "obj_05.png",
+   "x": 1147.0,
+   "y": 323.7,
+   "w": 25,
+   "h": 23,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": true
+  },
+  {
+   "id": "obj_06",
+   "image": "obj_06.png",
+   "x": 177.6,
+   "y": 316.1,
+   "w": 19,
+   "h": 13,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": true
+  },
+  {
+   "id": "obj_07",
+   "image": "obj_07.png",
+   "x": 185.5,
+   "y": 346.6,
+   "w": 18,
+   "h": 17,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": true
+  },
+  {
+   "id": "obj_08",
+   "image": "obj_08.png",
+   "x": 236.7,
+   "y": 367.0,
+   "w": 28,
+   "h": 32,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": false
+  },
+  {
+   "id": "obj_09",
+   "image": "obj_09.png",
+   "x": 1246.1,
+   "y": 372.4,
+   "w": 13,
+   "h": 11,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": true
+  },
+  {
+   "id": "obj_10",
+   "image": "obj_10.png",
+   "x": 933.5,
+   "y": 494.2,
+   "w": 269,
+   "h": 107,
+   "foot": 0.16,
+   "fw": 0.6,
+   "deco": false,
+   "nocollide": false
+  },
+  {
+   "id": "obj_11",
+   "image": "obj_11.png",
+   "x": 752.7,
+   "y": 434.4,
+   "w": 25,
+   "h": 25,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": true
+  },
+  {
+   "id": "obj_12",
+   "image": "obj_12.png",
+   "x": 562.3,
+   "y": 436.0,
+   "w": 26,
+   "h": 23,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": true
+  },
+  {
+   "id": "obj_13",
+   "image": "obj_13.png",
+   "x": 684.5,
+   "y": 460.6,
+   "w": 46,
+   "h": 26,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": false
+  },
+  {
+   "id": "obj_14",
+   "image": "obj_14.png",
+   "x": 727.2,
+   "y": 462.6,
+   "w": 27,
+   "h": 25,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": false
+  },
+  {
+   "id": "obj_15",
+   "image": "obj_15.png",
+   "x": 588.1,
+   "y": 464.2,
+   "w": 26,
+   "h": 26,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": false
+  },
+  {
+   "id": "obj_16",
+   "image": "obj_16.png",
+   "x": 1387.7,
+   "y": 493.2,
+   "w": 26,
+   "h": 22,
+   "foot": 0.45,
+   "fw": 0.8,
+   "deco": false,
+   "nocollide": true
+  }
+ ]
+}

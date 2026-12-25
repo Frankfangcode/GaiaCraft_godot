@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/eco/AzaleaBush.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/eco/azalea_wulai_bloom.png" id="2_texture"]
+[ext_resource type="Script" path="res://scripts/fx/DropShadow.gd" id="9_shadow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(40, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
+size = Vector2(70, 60)
+
+[node name="AzaleaBush" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("2_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="InteractZone" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone"]
+shape = SubResource("RectangleShape2D_interact")
+
+[node name="Shadow" type="Node2D" parent="."]
+script = ExtResource("9_shadow")

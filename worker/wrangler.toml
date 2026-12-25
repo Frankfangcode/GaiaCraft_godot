@@ -1,0 +1,32 @@
+# 永安 AI 中繼（只放 /api/*）。遊戲網頁放在 GitHub Pages：
+# Cloudflare Workers／Pages 單一檔案上限 25 MiB，Godot 匯出的 index.pck（約 56 MB）和 index.wasm（約 36 MB）放不進去。
+# 部署步驟見 docs/三好2026_部署步驟.md
+name = "yongan-ai"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# 用哪一家 AI：放了哪一把 key 就用哪一家；兩把都放時用 PROVIDER 指定（"gemini" 或 "anthropic"）
+# PROVIDER = "gemini"
+MODEL = "claude-haiku-5-5"
+GEMINI_MODEL = "gemini-3.5-flash"
+# Gemini 免費方案時遊戲會在照片畫面提醒「Google 可能用來改進產品」；開了付費帳單就改成 "paid"
+GEMINI_TIER = "free"
+# 第一次部署先用 "*"；遊戲網址確定後改成只允許它，例如 "https://yongan-play.github.io"
+ALLOWED_ORIGINS = "*"
+PER_MINUTE = "12"
+DAILY_CAP = "800"
+
+# 問題簿與約定（匿名）會存在這裡，田野團隊用 wrangler 讀出來。建立後把 id 填進來：
+#   npx wrangler kv namespace create YONGAN_KV
+[[kv_namespaces]]
+binding = "YONGAN_KV"
+id = "請貼上 kv namespace create 印出來的 id"
+
+# （選用）Cloudflare 的分散式限流，比記憶體限流可靠。wrangler 版本支援的話取消註解：
+# [[ratelimits]]
+# name = "RATE_LIMITER"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 12
+#   period = 60

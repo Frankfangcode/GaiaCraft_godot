@@ -1,0 +1,9 @@
+[
+ {"tile": "lake", "image": "obj_07.png", "x": 1668, "y": 905, "foot": 0.12, "fw": 0.35, "note": "palm hiding the south/lake grass seam"},
+ {"tile": "lake", "image": "obj_25.png", "x": 1672, "y": 985, "foot": 0.12, "fw": 0.35, "note": "palm at the beach end of the seam"},
+ {"tile": "lake", "image": "obj_18.png", "x": 1656, "y": 812, "nocollide": true},
+ {"tile": "lake", "image": "obj_11.png", "x": 1662, "y": 850, "nocollide": true},
+ {"tile": "south", "image": "obj_04.png", "x": 1650, "y": 770, "nocollide": true},
+ {"tile": "lake", "image": "obj_13.png", "x": 1680, "y": 1152, "foot": 0.5, "fw": 0.8, "note": "rocks at the sand tongue"},
+ {"tile": "lake", "image": "obj_14.png", "x": 1705, "y": 1112, "foot": 0.5, "fw": 0.8}
+]

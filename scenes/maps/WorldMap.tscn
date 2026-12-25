@@ -1,0 +1,6774 @@
+[gd_scene load_steps=178 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/maps/world/ground.png" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/maps/world/props.png" id="atlas"]
+[ext_resource type="Script" path="res://scripts/MapPropInfo.gd" id="info_script"]
+[ext_resource type="Script" path="res://scripts/maps/WorldProps.gd" id="fader"]
+[ext_resource type="Script" path="res://scripts/maps/SunkenViewpoint.gd" id="viewpoint"]
+[ext_resource type="Shader" path="res://scripts/maps/water_fx.gdshader" id="water_shader"]
+[ext_resource type="Texture2D" path="res://assets/maps/world/water_fx.png" id="water_mask"]
+[ext_resource type="Shader" path="res://scripts/maps/sway.gdshader" id="sway_shader"]
+[ext_resource type="Script" path="res://scripts/story/StoryProp.gd" id="story_0"]
+[ext_resource type="Script" path="res://scripts/story/SchoolBell.gd" id="story_1"]
+[ext_resource type="Script" path="res://scripts/story/Spyglass.gd" id="story_2"]
+[ext_resource type="Script" path="res://scripts/story/YearStele.gd" id="story_3"]
+[ext_resource type="Script" path="res://scripts/story/PotTree.gd" id="story_4"]
+[ext_resource type="Texture2D" path="res://assets/maps/world/landmarks/town_bus_stop.png" id="lm_0"]
+[ext_resource type="Texture2D" path="res://assets/maps/world/landmarks/lost_village_wall.png" id="lm_1"]
+[ext_resource type="Texture2D" path="res://assets/maps/world/landmarks/town_signpost.png" id="lm_2"]
+[ext_resource type="Texture2D" path="res://assets/maps/world/landmarks/tea_signpost_mid.png" id="lm_3"]
+[ext_resource type="Texture2D" path="res://assets/maps/world/landmarks/lake_obj_12.png" id="lm_4"]
+[ext_resource type="Texture2D" path="res://assets/maps/world/landmarks/lost_village_stele.png" id="lm_5"]
+
+[sub_resource type="AtlasTexture" id="at_0"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 0, 202, 208)
+
+[sub_resource type="AtlasTexture" id="at_1"]
+atlas = ExtResource("atlas")
+region = Rect2(205, 0, 147, 179)
+
+[sub_resource type="AtlasTexture" id="at_2"]
+atlas = ExtResource("atlas")
+region = Rect2(355, 0, 208, 160)
+
+[sub_resource type="AtlasTexture" id="at_3"]
+atlas = ExtResource("atlas")
+region = Rect2(566, 0, 208, 160)
+
+[sub_resource type="AtlasTexture" id="at_4"]
+atlas = ExtResource("atlas")
+region = Rect2(777, 0, 208, 160)
+
+[sub_resource type="AtlasTexture" id="at_5"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 211, 128, 160)
+
+[sub_resource type="AtlasTexture" id="at_6"]
+atlas = ExtResource("atlas")
+region = Rect2(131, 211, 48, 144)
+
+[sub_resource type="AtlasTexture" id="at_7"]
+atlas = ExtResource("atlas")
+region = Rect2(182, 211, 160, 144)
+
+[sub_resource type="AtlasTexture" id="at_8"]
+atlas = ExtResource("atlas")
+region = Rect2(345, 211, 112, 128)
+
+[sub_resource type="AtlasTexture" id="at_9"]
+atlas = ExtResource("atlas")
+region = Rect2(460, 211, 112, 128)
+
+[sub_resource type="AtlasTexture" id="at_10"]
+atlas = ExtResource("atlas")
+region = Rect2(575, 211, 369, 123)
+
+[sub_resource type="AtlasTexture" id="at_11"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 374, 91, 120)
+
+[sub_resource type="AtlasTexture" id="at_12"]
+atlas = ExtResource("atlas")
+region = Rect2(94, 374, 80, 97)
+
+[sub_resource type="AtlasTexture" id="at_13"]
+atlas = ExtResource("atlas")
+region = Rect2(177, 374, 80, 96)
+
+[sub_resource type="AtlasTexture" id="at_14"]
+atlas = ExtResource("atlas")
+region = Rect2(260, 374, 64, 96)
+
+[sub_resource type="AtlasTexture" id="at_15"]
+atlas = ExtResource("atlas")
+region = Rect2(327, 374, 80, 96)
+
+[sub_resource type="AtlasTexture" id="at_16"]
+atlas = ExtResource("atlas")
+region = Rect2(410, 374, 64, 96)
+
+[sub_resource type="AtlasTexture" id="at_17"]
+atlas = ExtResource("atlas")
+region = Rect2(477, 374, 64, 96)
+
+[sub_resource type="AtlasTexture" id="at_18"]
+atlas = ExtResource("atlas")
+region = Rect2(544, 374, 64, 96)
+
+[sub_resource type="AtlasTexture" id="at_19"]
+atlas = ExtResource("atlas")
+region = Rect2(611, 374, 64, 96)
+
+[sub_resource type="AtlasTexture" id="at_20"]
+atlas = ExtResource("atlas")
+region = Rect2(678, 374, 64, 96)
+
+[sub_resource type="AtlasTexture" id="at_21"]
+atlas = ExtResource("atlas")
+region = Rect2(745, 374, 68, 93)
+
+[sub_resource type="AtlasTexture" id="at_22"]
+atlas = ExtResource("atlas")
+region = Rect2(816, 374, 186, 92)
+
+[sub_resource type="AtlasTexture" id="at_23"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 497, 64, 80)
+
+[sub_resource type="AtlasTexture" id="at_24"]
+atlas = ExtResource("atlas")
+region = Rect2(67, 497, 80, 80)
+
+[sub_resource type="AtlasTexture" id="at_25"]
+atlas = ExtResource("atlas")
+region = Rect2(150, 497, 80, 80)
+
+[sub_resource type="AtlasTexture" id="at_26"]
+atlas = ExtResource("atlas")
+region = Rect2(233, 497, 80, 80)
+
+[sub_resource type="AtlasTexture" id="at_27"]
+atlas = ExtResource("atlas")
+region = Rect2(316, 497, 80, 80)
+
+[sub_resource type="AtlasTexture" id="at_28"]
+atlas = ExtResource("atlas")
+region = Rect2(399, 497, 80, 80)
+
+[sub_resource type="AtlasTexture" id="at_29"]
+atlas = ExtResource("atlas")
+region = Rect2(482, 497, 64, 80)
+
+[sub_resource type="AtlasTexture" id="at_30"]
+atlas = ExtResource("atlas")
+region = Rect2(549, 497, 64, 80)
+
+[sub_resource type="AtlasTexture" id="at_31"]
+atlas = ExtResource("atlas")
+region = Rect2(616, 497, 64, 80)
+
+[sub_resource type="AtlasTexture" id="at_32"]
+atlas = ExtResource("atlas")
+region = Rect2(683, 497, 64, 80)
+
+[sub_resource type="AtlasTexture" id="at_33"]
+atlas = ExtResource("atlas")
+region = Rect2(750, 497, 64, 80)
+
+[sub_resource type="AtlasTexture" id="at_34"]
+atlas = ExtResource("atlas")
+region = Rect2(817, 497, 80, 80)
+
+[sub_resource type="AtlasTexture" id="at_35"]
+atlas = ExtResource("atlas")
+region = Rect2(900, 497, 48, 76)
+
+[sub_resource type="AtlasTexture" id="at_36"]
+atlas = ExtResource("atlas")
+region = Rect2(951, 497, 49, 68)
+
+[sub_resource type="AtlasTexture" id="at_37"]
+atlas = ExtResource("atlas")
+region = Rect2(1003, 497, 16, 64)
+
+[sub_resource type="AtlasTexture" id="at_38"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 580, 32, 64)
+
+[sub_resource type="AtlasTexture" id="at_39"]
+atlas = ExtResource("atlas")
+region = Rect2(35, 580, 48, 64)
+
+[sub_resource type="AtlasTexture" id="at_40"]
+atlas = ExtResource("atlas")
+region = Rect2(86, 580, 32, 64)
+
+[sub_resource type="AtlasTexture" id="at_41"]
+atlas = ExtResource("atlas")
+region = Rect2(121, 580, 32, 64)
+
+[sub_resource type="AtlasTexture" id="at_42"]
+atlas = ExtResource("atlas")
+region = Rect2(156, 580, 32, 64)
+
+[sub_resource type="AtlasTexture" id="at_43"]
+atlas = ExtResource("atlas")
+region = Rect2(191, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_44"]
+atlas = ExtResource("atlas")
+region = Rect2(258, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_45"]
+atlas = ExtResource("atlas")
+region = Rect2(325, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_46"]
+atlas = ExtResource("atlas")
+region = Rect2(392, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_47"]
+atlas = ExtResource("atlas")
+region = Rect2(459, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_48"]
+atlas = ExtResource("atlas")
+region = Rect2(526, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_49"]
+atlas = ExtResource("atlas")
+region = Rect2(593, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_50"]
+atlas = ExtResource("atlas")
+region = Rect2(660, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_51"]
+atlas = ExtResource("atlas")
+region = Rect2(727, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_52"]
+atlas = ExtResource("atlas")
+region = Rect2(794, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_53"]
+atlas = ExtResource("atlas")
+region = Rect2(861, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_54"]
+atlas = ExtResource("atlas")
+region = Rect2(928, 580, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_55"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_56"]
+atlas = ExtResource("atlas")
+region = Rect2(67, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_57"]
+atlas = ExtResource("atlas")
+region = Rect2(134, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_58"]
+atlas = ExtResource("atlas")
+region = Rect2(201, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_59"]
+atlas = ExtResource("atlas")
+region = Rect2(268, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_60"]
+atlas = ExtResource("atlas")
+region = Rect2(335, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_61"]
+atlas = ExtResource("atlas")
+region = Rect2(402, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_62"]
+atlas = ExtResource("atlas")
+region = Rect2(469, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_63"]
+atlas = ExtResource("atlas")
+region = Rect2(536, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_64"]
+atlas = ExtResource("atlas")
+region = Rect2(603, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_65"]
+atlas = ExtResource("atlas")
+region = Rect2(670, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_66"]
+atlas = ExtResource("atlas")
+region = Rect2(737, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_67"]
+atlas = ExtResource("atlas")
+region = Rect2(804, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_68"]
+atlas = ExtResource("atlas")
+region = Rect2(871, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_69"]
+atlas = ExtResource("atlas")
+region = Rect2(938, 647, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_70"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 714, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_71"]
+atlas = ExtResource("atlas")
+region = Rect2(67, 714, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_72"]
+atlas = ExtResource("atlas")
+region = Rect2(134, 714, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_73"]
+atlas = ExtResource("atlas")
+region = Rect2(201, 714, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_74"]
+atlas = ExtResource("atlas")
+region = Rect2(268, 714, 64, 64)
+
+[sub_resource type="AtlasTexture" id="at_75"]
+atlas = ExtResource("atlas")
+region = Rect2(335, 714, 89, 56)
+
+[sub_resource type="AtlasTexture" id="at_76"]
+atlas = ExtResource("atlas")
+region = Rect2(427, 714, 44, 56)
+
+[sub_resource type="AtlasTexture" id="at_77"]
+atlas = ExtResource("atlas")
+region = Rect2(474, 714, 49, 49)
+
+[sub_resource type="AtlasTexture" id="at_78"]
+atlas = ExtResource("atlas")
+region = Rect2(526, 714, 80, 48)
+
+[sub_resource type="AtlasTexture" id="at_79"]
+atlas = ExtResource("atlas")
+region = Rect2(609, 714, 48, 48)
+
+[sub_resource type="AtlasTexture" id="at_80"]
+atlas = ExtResource("atlas")
+region = Rect2(660, 714, 64, 48)
+
+[sub_resource type="AtlasTexture" id="at_81"]
+atlas = ExtResource("atlas")
+region = Rect2(727, 714, 64, 48)
+
+[sub_resource type="AtlasTexture" id="at_82"]
+atlas = ExtResource("atlas")
+region = Rect2(794, 714, 48, 48)
+
+[sub_resource type="AtlasTexture" id="at_83"]
+atlas = ExtResource("atlas")
+region = Rect2(845, 714, 32, 48)
+
+[sub_resource type="AtlasTexture" id="at_84"]
+atlas = ExtResource("atlas")
+region = Rect2(880, 714, 32, 48)
+
+[sub_resource type="AtlasTexture" id="at_85"]
+atlas = ExtResource("atlas")
+region = Rect2(915, 714, 48, 48)
+
+[sub_resource type="AtlasTexture" id="at_86"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 781, 64, 41)
+
+[sub_resource type="AtlasTexture" id="at_87"]
+atlas = ExtResource("atlas")
+region = Rect2(67, 781, 22, 36)
+
+[sub_resource type="AtlasTexture" id="at_88"]
+atlas = ExtResource("atlas")
+region = Rect2(92, 781, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_89"]
+atlas = ExtResource("atlas")
+region = Rect2(127, 781, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_90"]
+atlas = ExtResource("atlas")
+region = Rect2(162, 781, 28, 32)
+
+[sub_resource type="AtlasTexture" id="at_91"]
+atlas = ExtResource("atlas")
+region = Rect2(193, 781, 33, 32)
+
+[sub_resource type="AtlasTexture" id="at_92"]
+atlas = ExtResource("atlas")
+region = Rect2(229, 781, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_93"]
+atlas = ExtResource("atlas")
+region = Rect2(264, 781, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_94"]
+atlas = ExtResource("atlas")
+region = Rect2(299, 781, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_95"]
+atlas = ExtResource("atlas")
+region = Rect2(334, 781, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_96"]
+atlas = ExtResource("atlas")
+region = Rect2(369, 781, 48, 32)
+
+[sub_resource type="AtlasTexture" id="at_97"]
+atlas = ExtResource("atlas")
+region = Rect2(420, 781, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_98"]
+atlas = ExtResource("atlas")
+region = Rect2(455, 781, 16, 32)
+
+[sub_resource type="AtlasTexture" id="at_99"]
+atlas = ExtResource("atlas")
+region = Rect2(474, 781, 16, 32)
+
+[sub_resource type="AtlasTexture" id="at_100"]
+atlas = ExtResource("atlas")
+region = Rect2(493, 781, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_101"]
+atlas = ExtResource("atlas")
+region = Rect2(528, 781, 16, 32)
+
+[sub_resource type="AtlasTexture" id="at_102"]
+atlas = ExtResource("atlas")
+region = Rect2(547, 781, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_103"]
+atlas = ExtResource("atlas")
+region = Rect2(582, 781, 48, 32)
+
+[sub_resource type="AtlasTexture" id="at_104"]
+atlas = ExtResource("atlas")
+region = Rect2(633, 781, 16, 32)
+
+[sub_resource type="AtlasTexture" id="at_105"]
+atlas = ExtResource("atlas")
+region = Rect2(652, 781, 16, 32)
+
+[sub_resource type="AtlasTexture" id="at_106"]
+atlas = ExtResource("atlas")
+region = Rect2(671, 781, 16, 32)
+
+[sub_resource type="AtlasTexture" id="at_107"]
+atlas = ExtResource("atlas")
+region = Rect2(690, 781, 16, 32)
+
+[sub_resource type="AtlasTexture" id="at_108"]
+atlas = ExtResource("atlas")
+region = Rect2(709, 781, 16, 32)
+
+[sub_resource type="AtlasTexture" id="at_109"]
+atlas = ExtResource("atlas")
+region = Rect2(728, 781, 26, 30)
+
+[sub_resource type="AtlasTexture" id="at_110"]
+atlas = ExtResource("atlas")
+region = Rect2(757, 781, 26, 26)
+
+[sub_resource type="AtlasTexture" id="at_111"]
+atlas = ExtResource("atlas")
+region = Rect2(786, 781, 20, 26)
+
+[sub_resource type="AtlasTexture" id="at_112"]
+atlas = ExtResource("atlas")
+region = Rect2(809, 781, 20, 26)
+
+[sub_resource type="AtlasTexture" id="at_113"]
+atlas = ExtResource("atlas")
+region = Rect2(832, 781, 20, 26)
+
+[sub_resource type="AtlasTexture" id="at_114"]
+atlas = ExtResource("atlas")
+region = Rect2(855, 781, 28, 26)
+
+[sub_resource type="AtlasTexture" id="at_115"]
+atlas = ExtResource("atlas")
+region = Rect2(886, 781, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_116"]
+atlas = ExtResource("atlas")
+region = Rect2(913, 781, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_117"]
+atlas = ExtResource("atlas")
+region = Rect2(940, 781, 61, 22)
+
+[sub_resource type="AtlasTexture" id="at_118"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 825, 26, 19)
+
+[sub_resource type="AtlasTexture" id="at_119"]
+atlas = ExtResource("atlas")
+region = Rect2(29, 825, 32, 16)
+
+[sub_resource type="AtlasTexture" id="at_120"]
+atlas = ExtResource("atlas")
+region = Rect2(64, 825, 32, 16)
+
+[sub_resource type="AtlasTexture" id="at_121"]
+atlas = ExtResource("atlas")
+region = Rect2(99, 825, 32, 16)
+
+[sub_resource type="AtlasTexture" id="at_122"]
+atlas = ExtResource("atlas")
+region = Rect2(134, 825, 48, 16)
+
+[sub_resource type="AtlasTexture" id="at_123"]
+atlas = ExtResource("atlas")
+region = Rect2(185, 825, 48, 16)
+
+[sub_resource type="AtlasTexture" id="at_124"]
+atlas = ExtResource("atlas")
+region = Rect2(236, 825, 48, 16)
+
+[sub_resource type="AtlasTexture" id="at_125"]
+atlas = ExtResource("atlas")
+region = Rect2(287, 825, 16, 16)
+
+[sub_resource type="AtlasTexture" id="at_126"]
+atlas = ExtResource("atlas")
+region = Rect2(306, 825, 16, 16)
+
+[sub_resource type="AtlasTexture" id="at_127"]
+atlas = ExtResource("atlas")
+region = Rect2(325, 825, 16, 16)
+
+[sub_resource type="AtlasTexture" id="at_128"]
+atlas = ExtResource("atlas")
+region = Rect2(344, 825, 32, 16)
+
+[sub_resource type="AtlasTexture" id="at_129"]
+atlas = ExtResource("atlas")
+region = Rect2(379, 825, 32, 16)
+
+[sub_resource type="AtlasTexture" id="at_130"]
+atlas = ExtResource("atlas")
+region = Rect2(414, 825, 16, 16)
+
+[sub_resource type="AtlasTexture" id="at_131"]
+atlas = ExtResource("atlas")
+region = Rect2(433, 825, 32, 16)
+
+[sub_resource type="AtlasTexture" id="at_132"]
+atlas = ExtResource("atlas")
+region = Rect2(468, 825, 32, 16)
+
+[sub_resource type="ShaderMaterial" id="sway_tree"]
+shader = ExtResource("sway_shader")
+shader_parameter/strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="sway_bush"]
+shader = ExtResource("sway_shader")
+shader_parameter/strength = 0.6
+shader_parameter/still_px = 3.0
+
+[sub_resource type="ShaderMaterial" id="water_fx_mat"]
+shader = ExtResource("water_shader")
+shader_parameter/water_mask = ExtResource("water_mask")
+shader_parameter/rect_px = Vector2(5120, 4480)
+
+[sub_resource type="RectangleShape2D" id="fp_0"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_1"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_2"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_3"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_4"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_5"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="fp_6"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_7"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_8"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_9"]
+size = Vector2(384, 160)
+
+[sub_resource type="RectangleShape2D" id="fp_10"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_11"]
+size = Vector2(416, 160)
+
+[sub_resource type="RectangleShape2D" id="fp_12"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_13"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_14"]
+size = Vector2(192, 96)
+
+[sub_resource type="RectangleShape2D" id="fp_15"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_16"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_17"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_18"]
+size = Vector2(352, 96)
+
+[sub_resource type="RectangleShape2D" id="fp_19"]
+size = Vector2(128, 64)
+
+[sub_resource type="RectangleShape2D" id="fp_20"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="fp_21"]
+size = Vector2(64, 32)
+
+[node name="WorldMap" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Base" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(-16, -656)
+scale = Vector2(2, 2)
+texture = ExtResource("ground")
+centered = false
+
+[node name="WaterFX" type="ColorRect" parent="."]
+z_index = -8
+material = SubResource("water_fx_mat")
+offset_left = -16.0
+offset_top = -656.0
+offset_right = 5104.0
+offset_bottom = 3824.0
+mouse_filter = 2
+
+[node name="SunkenViewpoint" type="Node2D" parent="."]
+position = Vector2(1344, 2976)
+script = ExtResource("viewpoint")
+focus = Vector2(1664, 3488)
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("fader")
+
+[node name="Vehicles_Boat_1_Down_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(1520, -240)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_40")
+centered = false
+offset = Vector2(-16, -64)
+
+[node name="Tree_Pine_Green_Huge_1" type="Sprite2D" parent="Props"]
+position = Vector2(1656, -240)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_2" type="Sprite2D" parent="Props"]
+position = Vector2(1764, -240)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_38_1" type="Sprite2D" parent="Props"]
+position = Vector2(1864, -240)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_1" type="Sprite2D" parent="Props"]
+position = Vector2(1960, -240)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_37_1" type="Sprite2D" parent="Props"]
+position = Vector2(1632, -208)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_13_1" type="Sprite2D" parent="Props"]
+position = Vector2(1662, -208)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_108")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Fish_Bucket_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(1328, -176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_101")
+centered = false
+offset = Vector2(-8, -32)
+
+[node name="Garden_Bush_13_2" type="Sprite2D" parent="Props"]
+position = Vector2(1572, -176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_108")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_74_1" type="Sprite2D" parent="Props"]
+position = Vector2(1760, -176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_15_1" type="Sprite2D" parent="Props"]
+position = Vector2(1790, -176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_132")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_12_1" type="Sprite2D" parent="Props"]
+position = Vector2(1916, -176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_9_1" type="Sprite2D" parent="Props"]
+position = Vector2(2138, -176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Pine_Green_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(2458, -176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_73_1" type="Sprite2D" parent="Props"]
+position = Vector2(1504, -144)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_64")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_11_1" type="Sprite2D" parent="Props"]
+position = Vector2(2436, -144)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Pine_Green_Medium_1" type="Sprite2D" parent="Props"]
+position = Vector2(2552, -112)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="City_Props_Bench_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(1280, -80)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_89")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Tree_Oak_Green_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(1696, -80)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_3_1" type="Sprite2D" parent="Props"]
+position = Vector2(2368, -80)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_71")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_1" type="Sprite2D" parent="Props"]
+position = Vector2(2650, -80)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_1" type="Sprite2D" parent="Props"]
+position = Vector2(360, -48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(418, -48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_14_1" type="Sprite2D" parent="Props"]
+position = Vector2(482, -48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_38_2" type="Sprite2D" parent="Props"]
+position = Vector2(544, -48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Sign_2_1" type="Sprite2D" parent="Props"]
+position = Vector2(1472, -48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_126")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Camping_Tree_2_1" type="Sprite2D" parent="Props"]
+position = Vector2(2496, -48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Huge_1" type="Sprite2D" parent="Props"]
+position = Vector2(2568, -48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(198, -16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_9_1" type="Sprite2D" parent="Props"]
+position = Vector2(284, -16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Huge_1" type="Sprite2D" parent="Props"]
+position = Vector2(672, -16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_9")
+centered = false
+offset = Vector2(-56, -128)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_9_2" type="Sprite2D" parent="Props"]
+position = Vector2(832, -16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Medium_1" type="Sprite2D" parent="Props"]
+position = Vector2(1216, -16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_29")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Huge_1" type="Sprite2D" parent="Props"]
+position = Vector2(1600, -16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_8")
+centered = false
+offset = Vector2(-56, -128)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_2" type="Sprite2D" parent="Props"]
+position = Vector2(1792, -16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_12_2" type="Sprite2D" parent="Props"]
+position = Vector2(2434, -16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Pine_Green_Big_2" type="Sprite2D" parent="Props"]
+position = Vector2(2686, -16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Huge_2" type="Sprite2D" parent="Props"]
+position = Vector2(100, 16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_9_3" type="Sprite2D" parent="Props"]
+position = Vector2(1984, 16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_2" type="Sprite2D" parent="Props"]
+position = Vector2(2272, 16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_11_2" type="Sprite2D" parent="Props"]
+position = Vector2(2556, 16)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Pine_Blue_Green_Big_2" type="Sprite2D" parent="Props"]
+position = Vector2(-4, 48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_2" type="Sprite2D" parent="Props"]
+position = Vector2(194, 48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_14_2" type="Sprite2D" parent="Props"]
+position = Vector2(420, 48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Tree_Oak_Green_Big_2" type="Sprite2D" parent="Props"]
+position = Vector2(1008, 48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="tudigong_hill" type="StaticBody2D" parent="Props"]
+position = Vector2(1056, 48)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "石頭土地公"
+info_description = "樹下一塊石頭，繫著紅布，前面擺了一只小小的香爐。
+庄裡的長輩說，早期的土地公不像現在這麼漂亮，就是一塊石頭，有的刻了字，有的連刻都沒刻；廟也是用石頭砌的，小小的。"
+stamp_id = "tudigong_hill"
+
+[node name="Artwork" type="Sprite2D" parent="Props/tudigong_hill"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_115")
+centered = false
+offset = Vector2(-12, -24)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tudigong_hill"]
+position = Vector2(0, -16)
+shape = SubResource("fp_0")
+
+[node name="Tree_Oak_Green_Medium_1" type="Sprite2D" parent="Props"]
+position = Vector2(2496, 48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_31")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_2" type="Sprite2D" parent="Props"]
+position = Vector2(2622, 48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_51_1" type="Sprite2D" parent="Props"]
+position = Vector2(2716, 48)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_50")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_3" type="Sprite2D" parent="Props"]
+position = Vector2(292, 80)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(2080, 80)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_52")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_9_4" type="Sprite2D" parent="Props"]
+position = Vector2(100, 112)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_3" type="Sprite2D" parent="Props"]
+position = Vector2(162, 112)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Big_3" type="Sprite2D" parent="Props"]
+position = Vector2(2208, 112)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_49_1" type="Sprite2D" parent="Props"]
+position = Vector2(2400, 112)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_3" type="Sprite2D" parent="Props"]
+position = Vector2(2690, 112)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_2" type="Sprite2D" parent="Props"]
+position = Vector2(296, 144)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_50_1" type="Sprite2D" parent="Props"]
+position = Vector2(2528, 144)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_2" type="Sprite2D" parent="Props"]
+position = Vector2(2592, 144)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_4" type="Sprite2D" parent="Props"]
+position = Vector2(0, 176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_9_2" type="Sprite2D" parent="Props"]
+position = Vector2(318, 176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="stele_1979" type="StaticBody2D" parent="Props"]
+position = Vector2(1664, 176)
+collision_mask = 0
+script = ExtResource("story_3")
+info_title = "年代石碑"
+info_description = "【1979】翡翠水庫動工。"
+year = 1979
+
+[node name="Artwork" type="Sprite2D" parent="Props/stele_1979"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_111")
+centered = false
+offset = Vector2(-10, -26)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/stele_1979"]
+position = Vector2(0, -16)
+shape = SubResource("fp_1")
+
+[node name="stele_1987" type="StaticBody2D" parent="Props"]
+position = Vector2(1760, 176)
+collision_mask = 0
+script = ExtResource("story_3")
+info_title = "年代石碑"
+info_description = "【1987】水庫落成蓄水，碧山村沒入水底。"
+year = 1987
+
+[node name="Artwork" type="Sprite2D" parent="Props/stele_1987"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_112")
+centered = false
+offset = Vector2(-10, -26)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/stele_1987"]
+position = Vector2(0, -16)
+shape = SubResource("fp_2")
+
+[node name="stele_1998" type="StaticBody2D" parent="Props"]
+position = Vector2(1856, 176)
+collision_mask = 0
+script = ExtResource("story_3")
+info_title = "年代石碑"
+info_description = "【1998】碧山村正式廢村，納入永安社區。"
+year = 1998
+
+[node name="Artwork" type="Sprite2D" parent="Props/stele_1998"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_113")
+centered = false
+offset = Vector2(-10, -26)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/stele_1998"]
+position = Vector2(0, -16)
+shape = SubResource("fp_3")
+
+[node name="Tree_Pine_Blue_Green_Medium_3" type="Sprite2D" parent="Props"]
+position = Vector2(2664, 176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_1" type="Sprite2D" parent="Props"]
+position = Vector2(2744, 176)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_37_2" type="Sprite2D" parent="Props"]
+position = Vector2(94, 208)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_4" type="Sprite2D" parent="Props"]
+position = Vector2(224, 208)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="spyglass" type="StaticBody2D" parent="Props"]
+position = Vector2(2144, 208)
+collision_mask = 0
+script = ExtResource("story_2")
+info_title = "望遠鏡"
+info_description = "【神龜島】
+水面上那座島，地圖上叫神龜島。水庫蓄水前，它是碧山村後面的山頭。
+阿公說，以前大家都叫它「大土虱」——你看那個形狀，像不像一條土虱趴在水裡？
+山頭變成島，是因為水漲到了山腰。"
+stamp_id = "turtle_island"
+focus_x = 4288.0
+focus_y = 576.0
+
+[node name="Artwork" type="Sprite2D" parent="Props/spyglass"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_109")
+centered = false
+offset = Vector2(-13, -30)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/spyglass"]
+position = Vector2(0, -16)
+shape = SubResource("fp_4")
+
+[node name="Camping_Tree_37_3" type="Sprite2D" parent="Props"]
+position = Vector2(2368, 208)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_5" type="Sprite2D" parent="Props"]
+position = Vector2(2600, 240)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_3" type="Sprite2D" parent="Props"]
+position = Vector2(2694, 240)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_15_1" type="Sprite2D" parent="Props"]
+position = Vector2(32, 272)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_27_1" type="Sprite2D" parent="Props"]
+position = Vector2(156, 272)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_60")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="tea_lookout_deck" type="StaticBody2D" parent="Props"]
+position = Vector2(2016, 272)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "觀景木棧台"
+info_description = "用木頭搭的觀景平台，站上去可以看到整片翡翠水庫的湖面。
+枯水期水位下降的時候，從這裡往下看，有時候能看到沉在水裡的老屋屋頂和石階——那就是「失落的村莊」。
+（提示：南邊沙灘旁的水位計，可以模擬不同水位看看。）"
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_lookout_deck"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_75")
+centered = false
+offset = Vector2(-44, -56)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_lookout_deck"]
+position = Vector2(0, -32)
+shape = SubResource("fp_5")
+
+[node name="Garden_Bush_14_3" type="Sprite2D" parent="Props"]
+position = Vector2(2534, 272)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_63_1" type="Sprite2D" parent="Props"]
+position = Vector2(2560, 272)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_63")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_15_2" type="Sprite2D" parent="Props"]
+position = Vector2(2662, 272)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_4" type="Sprite2D" parent="Props"]
+position = Vector2(260, 304)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Benched_Table_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(1824, 304)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_100")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Tree_Pine_Green_Big_6" type="Sprite2D" parent="Props"]
+position = Vector2(2780, 304)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_51_2" type="Sprite2D" parent="Props"]
+position = Vector2(100, 336)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_50")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_10_1" type="Sprite2D" parent="Props"]
+position = Vector2(348, 336)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_62_1" type="Sprite2D" parent="Props"]
+position = Vector2(2496, 336)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_3" type="Sprite2D" parent="Props"]
+position = Vector2(2716, 336)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_4" type="Sprite2D" parent="Props"]
+position = Vector2(-2, 368)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_3" type="Sprite2D" parent="Props"]
+position = Vector2(190, 368)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_4" type="Sprite2D" parent="Props"]
+position = Vector2(280, 368)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_4" type="Sprite2D" parent="Props"]
+position = Vector2(2596, 368)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_10_2" type="Sprite2D" parent="Props"]
+position = Vector2(2556, 400)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Pine_Blue_Green_Big_5" type="Sprite2D" parent="Props"]
+position = Vector2(2748, 400)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="21_Beach_Big_Sea_Rock_Vers_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(3840, 400)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_43")
+centered = false
+offset = Vector2(-32, -64)
+
+[node name="Tree_Pine_Blue_Green_Big_6" type="Sprite2D" parent="Props"]
+position = Vector2(120, 432)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_38_3" type="Sprite2D" parent="Props"]
+position = Vector2(2560, 432)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_4" type="Sprite2D" parent="Props"]
+position = Vector2(2816, 432)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_1" type="Sprite2D" parent="Props"]
+position = Vector2(-8, 464)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_5" type="Sprite2D" parent="Props"]
+position = Vector2(200, 464)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_2" type="Sprite2D" parent="Props"]
+position = Vector2(294, 464)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_11_3" type="Sprite2D" parent="Props"]
+position = Vector2(348, 464)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Pine_Green_Huge_5" type="Sprite2D" parent="Props"]
+position = Vector2(2760, 464)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_63_2" type="Sprite2D" parent="Props"]
+position = Vector2(3752, 464)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_63")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(2400, 496)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_15")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_3" type="Sprite2D" parent="Props"]
+position = Vector2(2588, 496)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_2" type="Sprite2D" parent="Props"]
+position = Vector2(2688, 496)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_7" type="Sprite2D" parent="Props"]
+position = Vector2(3942, 496)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_7" type="Sprite2D" parent="Props"]
+position = Vector2(66, 528)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_3_2" type="Sprite2D" parent="Props"]
+position = Vector2(128, 528)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_71")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_3" type="Sprite2D" parent="Props"]
+position = Vector2(260, 528)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_6" type="Sprite2D" parent="Props"]
+position = Vector2(2814, 528)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_5" type="Sprite2D" parent="Props"]
+position = Vector2(3866, 528)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_3" type="Sprite2D" parent="Props"]
+position = Vector2(2528, 560)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_50_2" type="Sprite2D" parent="Props"]
+position = Vector2(2654, 560)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_61_1" type="Sprite2D" parent="Props"]
+position = Vector2(2888, 560)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_59")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_5" type="Sprite2D" parent="Props"]
+position = Vector2(3640, 560)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_75_1" type="Sprite2D" parent="Props"]
+position = Vector2(3744, 560)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_65")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_8" type="Sprite2D" parent="Props"]
+position = Vector2(3932, 560)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_6" type="Sprite2D" parent="Props"]
+position = Vector2(162, 592)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_3" type="Sprite2D" parent="Props"]
+position = Vector2(2584, 592)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_9" type="Sprite2D" parent="Props"]
+position = Vector2(2750, 592)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_4" type="Sprite2D" parent="Props"]
+position = Vector2(3560, 592)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_73_2" type="Sprite2D" parent="Props"]
+position = Vector2(3866, 592)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_64")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_10" type="Sprite2D" parent="Props"]
+position = Vector2(40, 624)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_61_2" type="Sprite2D" parent="Props"]
+position = Vector2(230, 624)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_59")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_9_5" type="Sprite2D" parent="Props"]
+position = Vector2(2400, 624)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_11" type="Sprite2D" parent="Props"]
+position = Vector2(2812, 624)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_6" type="Sprite2D" parent="Props"]
+position = Vector2(3682, 624)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_14_4" type="Sprite2D" parent="Props"]
+position = Vector2(354, 656)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_62_4" type="Sprite2D" parent="Props"]
+position = Vector2(2528, 656)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_7" type="Sprite2D" parent="Props"]
+position = Vector2(2910, 656)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_7" type="Sprite2D" parent="Props"]
+position = Vector2(3492, 656)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_8" type="Sprite2D" parent="Props"]
+position = Vector2(3784, 656)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_6" type="Sprite2D" parent="Props"]
+position = Vector2(0, 688)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_12" type="Sprite2D" parent="Props"]
+position = Vector2(102, 688)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_11_4" type="Sprite2D" parent="Props"]
+position = Vector2(2566, 688)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="plant_taro" type="StaticBody2D" parent="Props"]
+position = Vector2(2816, 688)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "姑婆芋"
+info_description = "【姑婆芋】葉子很大，常被誤認成芋頭——它有毒，不能吃。
+下雨時，老一輩會摘來當傘。"
+stamp_id = "plant_taro"
+
+[node name="Artwork" type="Sprite2D" parent="Props/plant_taro"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_114")
+centered = false
+offset = Vector2(-14, -26)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/plant_taro"]
+position = Vector2(0, -16)
+shape = SubResource("fp_6")
+
+[node name="Tree_Pine_Green_Big_8" type="Sprite2D" parent="Props"]
+position = Vector2(3582, 688)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_5" type="Sprite2D" parent="Props"]
+position = Vector2(184, 720)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_73_3" type="Sprite2D" parent="Props"]
+position = Vector2(294, 720)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_64")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="trail_sign" type="StaticBody2D" parent="Props"]
+position = Vector2(2528, 720)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "淡蘭古道・南線"
+info_description = "木牌指著山裡的一條老路。
+長輩說，上村有一條古道，是淡蘭古道的南段，從前是挑茶人走的路。
+淡蘭古道分北、中、南三線：北線是官道，南線是民道，路也比較短。整條古道連起了淡水與宜蘭。"
+stamp_id = "trail_sign"
+
+[node name="Artwork" type="Sprite2D" parent="Props/trail_sign"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_127")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/trail_sign"]
+position = Vector2(0, -16)
+shape = SubResource("fp_7")
+
+[node name="Tree_Pine_Dark_Green_Medium_7" type="Sprite2D" parent="Props"]
+position = Vector2(3640, 720)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_7" type="Sprite2D" parent="Props"]
+position = Vector2(3738, 720)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_9" type="Sprite2D" parent="Props"]
+position = Vector2(3418, 752)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_9" type="Sprite2D" parent="Props"]
+position = Vector2(3492, 752)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_8" type="Sprite2D" parent="Props"]
+position = Vector2(3544, 752)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_9" type="Sprite2D" parent="Props"]
+position = Vector2(-6, 784)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_8" type="Sprite2D" parent="Props"]
+position = Vector2(166, 784)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_9_3" type="Sprite2D" parent="Props"]
+position = Vector2(356, 784)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_50_3" type="Sprite2D" parent="Props"]
+position = Vector2(3682, 784)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_5" type="Sprite2D" parent="Props"]
+position = Vector2(62, 816)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Huge_3" type="Sprite2D" parent="Props"]
+position = Vector2(290, 816)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_37_4" type="Sprite2D" parent="Props"]
+position = Vector2(3292, 816)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_6" type="Sprite2D" parent="Props"]
+position = Vector2(3416, 848)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_9" type="Sprite2D" parent="Props"]
+position = Vector2(3490, 848)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_10" type="Sprite2D" parent="Props"]
+position = Vector2(3620, 848)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_10" type="Sprite2D" parent="Props"]
+position = Vector2(104, 880)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_13" type="Sprite2D" parent="Props"]
+position = Vector2(222, 880)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_14" type="Sprite2D" parent="Props"]
+position = Vector2(3230, 880)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_8" type="Sprite2D" parent="Props"]
+position = Vector2(3552, 880)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_9" type="Sprite2D" parent="Props"]
+position = Vector2(40, 912)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_37_5" type="Sprite2D" parent="Props"]
+position = Vector2(188, 912)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_10_3" type="Sprite2D" parent="Props"]
+position = Vector2(348, 912)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_9_4" type="Sprite2D" parent="Props"]
+position = Vector2(2630, 912)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_14_5" type="Sprite2D" parent="Props"]
+position = Vector2(2754, 912)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_9_6" type="Sprite2D" parent="Props"]
+position = Vector2(3294, 912)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_9_7" type="Sprite2D" parent="Props"]
+position = Vector2(3384, 912)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_6" type="Sprite2D" parent="Props"]
+position = Vector2(256, 944)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="pot_tree" type="StaticBody2D" parent="Props"]
+position = Vector2(2864, 944)
+collision_mask = 0
+script = ExtResource("story_4")
+info_title = "掛著鍋子的老樹"
+info_description = "枯樹的枝上掛著一只舊鍋子。
+長輩說，山裡有魔神仔——不是電視上那種紅衣小女孩，是矮矮小小的山中精靈，多半在下午四五點、太陽下山的時候出現，會把人「牽」走。
+要是有人被帶走，得拿大鍋子用力地敲、大聲地叫，人才會醒過來。"
+stamp_id = "pot_tree"
+
+[node name="Artwork" type="Sprite2D" parent="Props/pot_tree"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_82")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/pot_tree"]
+position = Vector2(-16, -16)
+shape = SubResource("fp_8")
+
+[node name="Camping_Tree_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(3462, 944)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_52")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_8_1" type="Sprite2D" parent="Props"]
+position = Vector2(3518, 944)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_46")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_2" type="Sprite2D" parent="Props"]
+position = Vector2(3680, 944)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_5" type="Sprite2D" parent="Props"]
+position = Vector2(-8, 976)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_7" type="Sprite2D" parent="Props"]
+position = Vector2(3608, 976)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_8" type="Sprite2D" parent="Props"]
+position = Vector2(66, 1008)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_9" type="Sprite2D" parent="Props"]
+position = Vector2(158, 1008)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_7_1" type="Sprite2D" parent="Props"]
+position = Vector2(1632, 1008)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_45")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Big_4" type="Sprite2D" parent="Props"]
+position = Vector2(1760, 1008)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_25_1" type="Sprite2D" parent="Props"]
+position = Vector2(1856, 1008)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_67")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_10_4" type="Sprite2D" parent="Props"]
+position = Vector2(1886, 1008)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_12_3" type="Sprite2D" parent="Props"]
+position = Vector2(2076, 1008)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Oak_Green_Big_5" type="Sprite2D" parent="Props"]
+position = Vector2(2336, 1008)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_4" type="Sprite2D" parent="Props"]
+position = Vector2(2464, 1008)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_10" type="Sprite2D" parent="Props"]
+position = Vector2(218, 1040)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_10" type="Sprite2D" parent="Props"]
+position = Vector2(136, 1072)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_11" type="Sprite2D" parent="Props"]
+position = Vector2(284, 1072)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_15_2" type="Sprite2D" parent="Props"]
+position = Vector2(3040, 1072)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_132")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="21_Beach_Big_Sea_Rock_Vers_2_1" type="Sprite2D" parent="Props"]
+position = Vector2(4608, 1104)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_44")
+centered = false
+offset = Vector2(-32, -64)
+
+[node name="Camping_Tree_15_3" type="Sprite2D" parent="Props"]
+position = Vector2(24, 1136)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_10" type="Sprite2D" parent="Props"]
+position = Vector2(130, 1136)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_4" type="Sprite2D" parent="Props"]
+position = Vector2(220, 1136)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_74_2" type="Sprite2D" parent="Props"]
+position = Vector2(0, 1168)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_11_5" type="Sprite2D" parent="Props"]
+position = Vector2(62, 1168)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_11_6" type="Sprite2D" parent="Props"]
+position = Vector2(192, 1168)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_10_5" type="Sprite2D" parent="Props"]
+position = Vector2(314, 1168)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_73_4" type="Sprite2D" parent="Props"]
+position = Vector2(2496, 1168)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_64")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_5" type="Sprite2D" parent="Props"]
+position = Vector2(224, 1200)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="tea_farmstead" type="StaticBody2D" parent="Props"]
+position = Vector2(608, 1200)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "茶農老厝"
+info_description = "紅磚砌的老厝，前埕架著一排排竹棚，上面曬的是剛採下來的茶菁。
+包種茶的做法：採茶 → 日光萎凋 → 室內靜置攪拌 → 殺青 → 揉捻 → 乾燥。
+曬茶就是第一步「萎凋」，讓茶葉的水分慢慢散掉，香氣才出得來。
+門上還貼著褪色的春聯，屋裡飄出淡淡的茶香。"
+stamp_id = "farmstead"
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_farmstead"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_0")
+centered = false
+offset = Vector2(-101, -208)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_farmstead"]
+position = Vector2(-16, -80)
+shape = SubResource("fp_9")
+
+[node name="Camping_Tree_37_6" type="Sprite2D" parent="Props"]
+position = Vector2(928, 1200)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_50_4" type="Sprite2D" parent="Props"]
+position = Vector2(1056, 1200)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Big_6" type="Sprite2D" parent="Props"]
+position = Vector2(1600, 1200)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_61_3" type="Sprite2D" parent="Props"]
+position = Vector2(2240, 1200)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_59")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Trunk_Oak_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(3024, 1200)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_96")
+centered = false
+offset = Vector2(-24, -32)
+
+[node name="plant_fern" type="StaticBody2D" parent="Props"]
+position = Vector2(3184, 1200)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "筆筒樹"
+info_description = "【筆筒樹】樹蕨，北台灣潮濕的山谷很常見。
+樹幹上一圈一圈的疤，是老葉子掉下來留的。"
+stamp_id = "plant_fern"
+
+[node name="Artwork" type="Sprite2D" parent="Props/plant_fern"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_76")
+centered = false
+offset = Vector2(-22, -56)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/plant_fern"]
+position = Vector2(-16, -16)
+shape = SubResource("fp_10")
+
+[node name="old_tea_signpost_1" type="Sprite2D" parent="Props"]
+position = Vector2(1488, 1232)
+texture_filter = 1
+scale = Vector2(1, 1)
+texture = ExtResource("lm_3")
+centered = false
+offset = Vector2(-38, -67)
+
+[node name="Camping_Tree_7_2" type="Sprite2D" parent="Props"]
+position = Vector2(1728, 1232)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_45")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_7_3" type="Sprite2D" parent="Props"]
+position = Vector2(2400, 1232)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_45")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="tea_factory" type="StaticBody2D" parent="Props"]
+position = Vector2(2752, 1232)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "老茶廠"
+info_description = "鐵皮屋頂的老廠房，門口還堆著木桶和茶簍。
+長輩說，茶葉進來以後，永安設了第一間製茶的工廠，做出來的茶大多銷往東南亞。那時候的人多半不是自己製茶，而是把採下來的茶菁交給茶廠。
+（這間茶廠正式的名字，田野團隊還沒問到；遊戲裡的廠房是照口述想像的。）"
+stamp_id = "tea_factory"
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_factory"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_2")
+centered = false
+offset = Vector2(-104, -160)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_factory"]
+position = Vector2(0, -80)
+shape = SubResource("fp_11")
+
+[node name="Tree_Pine_Blue_Green_Medium_11" type="Sprite2D" parent="Props"]
+position = Vector2(3616, 1232)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_75_2" type="Sprite2D" parent="Props"]
+position = Vector2(1184, 1264)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_65")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="plant_tea" type="StaticBody2D" parent="Props"]
+position = Vector2(1552, 1264)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "茶樹"
+info_description = "【茶樹】山茶科。
+你現在看到的梯田就是它。一年可以採好幾次，春茶最香。"
+stamp_id = "plant_tea"
+
+[node name="Artwork" type="Sprite2D" parent="Props/plant_tea"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_118")
+centered = false
+offset = Vector2(-13, -19)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/plant_tea"]
+position = Vector2(-16, -16)
+shape = SubResource("fp_12")
+
+[node name="City_Props_Stacked_Barrels_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(2544, 1264)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_79")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Camping_Tree_13_1" type="Sprite2D" parent="Props"]
+position = Vector2(3520, 1264)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_69")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_11_7" type="Sprite2D" parent="Props"]
+position = Vector2(3550, 1264)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_73_5" type="Sprite2D" parent="Props"]
+position = Vector2(768, 1296)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_64")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_3" type="Sprite2D" parent="Props"]
+position = Vector2(1056, 1296)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Crate_Dark_Brown_Empty_1" type="Sprite2D" parent="Props"]
+position = Vector2(2608, 1296)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_94")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="21_Beach_Big_Sea_Rock_Vers_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(4032, 1296)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_43")
+centered = false
+offset = Vector2(-32, -64)
+
+[node name="Garden_Bush_9_5" type="Sprite2D" parent="Props"]
+position = Vector2(1212, 1328)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_10_6" type="Sprite2D" parent="Props"]
+position = Vector2(1466, 1328)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Big_Wood_Cart_Empty_1" type="Sprite2D" parent="Props"]
+position = Vector2(2896, 1328)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_95")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="tudigong_lake" type="StaticBody2D" parent="Props"]
+position = Vector2(3280, 1328)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "石頭土地公"
+info_description = "路邊用石板砌成的小小土地公。
+為什麼是石頭？長輩說，從前鐵器難得，石頭最好找，連睡覺都在床頭擺一顆，野獸來了好應付——這就是「石敢當」的道理。
+庄裡有三個土地公，彼此沒有大小之分。"
+stamp_id = "tudigong_lake"
+
+[node name="Artwork" type="Sprite2D" parent="Props/tudigong_lake"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_116")
+centered = false
+offset = Vector2(-12, -24)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tudigong_lake"]
+position = Vector2(-16, -16)
+shape = SubResource("fp_13")
+
+[node name="Garden_Bush_12_4" type="Sprite2D" parent="Props"]
+position = Vector2(32, 1360)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_61_4" type="Sprite2D" parent="Props"]
+position = Vector2(3584, 1360)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_59")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_51_3" type="Sprite2D" parent="Props"]
+position = Vector2(2624, 1392)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_50")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="old_house_a_1" type="Sprite2D" parent="Props"]
+position = Vector2(496, 1424)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_35")
+centered = false
+offset = Vector2(-24, -76)
+metadata/fade = true
+
+[node name="old_house_b_1" type="Sprite2D" parent="Props"]
+position = Vector2(656, 1424)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_36")
+centered = false
+offset = Vector2(-24, -68)
+metadata/fade = true
+
+[node name="Crate_Brown_Oranges_1" type="Sprite2D" parent="Props"]
+position = Vector2(768, 1424)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_88")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="old_house_d_1" type="Sprite2D" parent="Props"]
+position = Vector2(896, 1424)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_12")
+centered = false
+offset = Vector2(-40, -97)
+metadata/fade = true
+
+[node name="old_house_c_1" type="Sprite2D" parent="Props"]
+position = Vector2(1088, 1424)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_77")
+centered = false
+offset = Vector2(-24, -49)
+metadata/fade = true
+
+[node name="City_Props_Stacked_Barrels_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(1216, 1424)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_79")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Garden_Bush_10_7" type="Sprite2D" parent="Props"]
+position = Vector2(1600, 1424)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_14_1" type="Sprite2D" parent="Props"]
+position = Vector2(2496, 1424)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_68")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_9_6" type="Sprite2D" parent="Props"]
+position = Vector2(3550, 1424)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="reservoir_sign" type="Sprite2D" parent="Props"]
+position = Vector2(3440, 1456)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_117")
+centered = false
+offset = Vector2(-30, -22)
+
+[node name="Garden_Bush_11_8" type="Sprite2D" parent="Props"]
+position = Vector2(32, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="tower_hut" type="Sprite2D" parent="Props"]
+position = Vector2(224, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_11")
+centered = false
+offset = Vector2(-45, -120)
+metadata/fade = true
+
+[node name="City_Props_Flower_Bush_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(432, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_119")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Flower_Bush_2_1" type="Sprite2D" parent="Props"]
+position = Vector2(496, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_120")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Flower_Bush_3_1" type="Sprite2D" parent="Props"]
+position = Vector2(560, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_121")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Flower_Bush_4_1" type="Sprite2D" parent="Props"]
+position = Vector2(624, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_122")
+centered = false
+offset = Vector2(-24, -16)
+
+[node name="City_Props_Flower_Bush_5_1" type="Sprite2D" parent="Props"]
+position = Vector2(688, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_123")
+centered = false
+offset = Vector2(-24, -16)
+
+[node name="City_Props_Flower_Bush_6_1" type="Sprite2D" parent="Props"]
+position = Vector2(752, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_124")
+centered = false
+offset = Vector2(-24, -16)
+
+[node name="City_Props_Flower_Bush_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(816, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_119")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Flower_Bush_2_2" type="Sprite2D" parent="Props"]
+position = Vector2(880, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_120")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Flower_Bush_3_2" type="Sprite2D" parent="Props"]
+position = Vector2(944, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_121")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Flower_Bush_4_2" type="Sprite2D" parent="Props"]
+position = Vector2(1008, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_122")
+centered = false
+offset = Vector2(-24, -16)
+
+[node name="City_Props_Flower_Bush_5_2" type="Sprite2D" parent="Props"]
+position = Vector2(1072, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_123")
+centered = false
+offset = Vector2(-24, -16)
+
+[node name="school" type="Sprite2D" parent="Props"]
+position = Vector2(2032, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_10")
+centered = false
+offset = Vector2(-184, -123)
+metadata/fade = true
+
+[node name="lake_obj_05" type="StaticBody2D" parent="Props"]
+position = Vector2(3104, 1488)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "紅磚廢墟"
+info_description = "一間只剩四面牆的紅磚屋，屋頂早就沒了，牆裡長滿了草。
+翡翠水庫蓄水以前，這一帶有好幾個聚落；水庫蓋好後，有的房子沉到水底，留在岸邊的就慢慢變成這樣的廢墟。
+阿公說，以前住這裡的人家搬走的時候，連門板都拆下來帶走了。"
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_05"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_1")
+centered = false
+offset = Vector2(-73, -179)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_05"]
+position = Vector2(-16, -48)
+shape = SubResource("fp_14")
+
+[node name="City_Props_Bench_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(3360, 1488)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_89")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Garden_Bush_10_8" type="Sprite2D" parent="Props"]
+position = Vector2(1146, 1520)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_12_5" type="Sprite2D" parent="Props"]
+position = Vector2(1314, 1520)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Oak_Green_Big_7" type="Sprite2D" parent="Props"]
+position = Vector2(1568, 1520)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="School_Flag_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(1872, 1520)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_6")
+centered = false
+offset = Vector2(-24, -144)
+metadata/fade = true
+
+[node name="lake_obj_12" type="StaticBody2D" parent="Props"]
+position = Vector2(3264, 1520)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "社區公告牌"
+info_description = "【永安社區公告】
+・翡翠水庫是大台北的水源保護區，湖邊禁止游泳、釣魚、丟垃圾。
+・生態巡守隊每週巡視湖岸，看到捕獸籠、電魚或亂倒垃圾，請通報巡守隊。
+・這一帶常見食蟹獴、台灣藍鵲、翡翠樹蛙，遇到請保持距離、不要餵食。"
+
+[node name="Artwork" type="Sprite2D" parent="Props/lake_obj_12"]
+texture_filter = 1
+scale = Vector2(1, 1)
+texture = ExtResource("lm_4")
+centered = false
+offset = Vector2(-32, -60)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lake_obj_12"]
+position = Vector2(-16, -16)
+shape = SubResource("fp_15")
+
+[node name="Garden_Bush_12_6" type="Sprite2D" parent="Props"]
+position = Vector2(1472, 1552)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_15_3" type="Sprite2D" parent="Props"]
+position = Vector2(1566, 1552)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_132")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="school_bell" type="StaticBody2D" parent="Props"]
+position = Vector2(1776, 1552)
+collision_mask = 0
+script = ExtResource("story_1")
+info_title = "永安國小的鐘"
+info_description = "鐘聲還在，學生不在了。
+1997 年永安國小停招，最後一屆只有 7 個學生。
+遷村之後，年輕人一個一個搬去台北。沒有小孩，學校就關了。"
+stamp_id = "school_bell"
+
+[node name="Artwork" type="Sprite2D" parent="Props/school_bell"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_87")
+centered = false
+offset = Vector2(-11, -36)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/school_bell"]
+position = Vector2(-16, -16)
+shape = SubResource("fp_16")
+
+[node name="School_Basketball_Net_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(2400, 1552)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_39")
+centered = false
+offset = Vector2(-24, -64)
+metadata/fade = true
+
+[node name="Camping_Binoculars_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(3520, 1552)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_130")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="bus_sign" type="StaticBody2D" parent="Props"]
+position = Vector2(128, 1584)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "「水底寮站」站牌"
+info_description = "站牌上寫的不是「永安」，是「水底寮」。
+日本時代，這整片地方都叫水底寮。民國五十四年，村長覺得「水底」這個名字不夠歡喜，提議改成「永安」——永保安康。
+名字改了，這塊站牌卻一直沒有換。"
+stamp_id = "bus_sign"
+
+[node name="Artwork" type="Sprite2D" parent="Props/bus_sign"]
+texture_filter = 1
+scale = Vector2(1, 1)
+texture = ExtResource("lm_0")
+centered = false
+offset = Vector2(-11, -65)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/bus_sign"]
+position = Vector2(0, -16)
+shape = SubResource("fp_17")
+
+[node name="bus_stop" type="Sprite2D" parent="Props"]
+position = Vector2(256, 1584)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_78")
+centered = false
+offset = Vector2(-40, -48)
+metadata/fade = true
+
+[node name="City_Props_Electric_Pole_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(352, 1584)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_37")
+centered = false
+offset = Vector2(-8, -64)
+metadata/fade = true
+
+[node name="lost_village_wall" type="Sprite2D" parent="Props"]
+position = Vector2(736, 1584)
+texture_filter = 1
+scale = Vector2(1, 1)
+texture = ExtResource("lm_1")
+centered = false
+offset = Vector2(-343, -114)
+
+[node name="City_Props_Electric_Pole_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(1216, 1584)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_37")
+centered = false
+offset = Vector2(-8, -64)
+metadata/fade = true
+
+[node name="old_signpost_1" type="Sprite2D" parent="Props"]
+position = Vector2(1312, 1584)
+texture_filter = 1
+scale = Vector2(1, 1)
+texture = ExtResource("lm_2")
+centered = false
+offset = Vector2(-30, -65)
+
+[node name="City_Props_Electric_Pole_1_3" type="Sprite2D" parent="Props"]
+position = Vector2(2496, 1584)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_37")
+centered = false
+offset = Vector2(-8, -64)
+metadata/fade = true
+
+[node name="town_tea_shop" type="StaticBody2D" parent="Props"]
+position = Vector2(2752, 1584)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "千山茶莊"
+info_description = "永安社區的老茶行，招牌寫著「文山包種茶」。
+這一帶的山坡從很久以前就開始種茶，包種茶講究清香，泡起來帶一點花香，是文山地區最有名的茶。
+門口的黑板寫著「失落的村莊・翡翠三美景」——想看沉在水底的碧山村，就往南邊的湖岸走。
+老闆說：茶要用翡翠水庫的水泡，才是真正的在地味。"
+
+[node name="Artwork" type="Sprite2D" parent="Props/town_tea_shop"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_22")
+centered = false
+offset = Vector2(-93, -92)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/town_tea_shop"]
+position = Vector2(0, -48)
+shape = SubResource("fp_18")
+
+[node name="City_Props_Electric_Pole_1_4" type="Sprite2D" parent="Props"]
+position = Vector2(3136, 1584)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_37")
+centered = false
+offset = Vector2(-8, -64)
+metadata/fade = true
+
+[node name="Garden_Bush_13_3" type="Sprite2D" parent="Props"]
+position = Vector2(3580, 1616)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_108")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_38_4" type="Sprite2D" parent="Props"]
+position = Vector2(3614, 1616)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="City_Props_Street_Lamp_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(704, 1712)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_38")
+centered = false
+offset = Vector2(-16, -64)
+metadata/fade = true
+
+[node name="City_Props_Street_Lamp_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(1536, 1712)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_38")
+centered = false
+offset = Vector2(-16, -64)
+metadata/fade = true
+
+[node name="City_Props_Street_Lamp_1_3" type="Sprite2D" parent="Props"]
+position = Vector2(2176, 1712)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_38")
+centered = false
+offset = Vector2(-16, -64)
+metadata/fade = true
+
+[node name="City_Props_Street_Lamp_1_4" type="Sprite2D" parent="Props"]
+position = Vector2(2816, 1712)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_38")
+centered = false
+offset = Vector2(-16, -64)
+metadata/fade = true
+
+[node name="City_Props_Traffic_Barrier_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(3088, 1712)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_129")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Traffic_Barrier_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(3152, 1712)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_129")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Traffic_Barrier_1_3" type="Sprite2D" parent="Props"]
+position = Vector2(3216, 1712)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_129")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Traffic_Barrier_1_4" type="Sprite2D" parent="Props"]
+position = Vector2(3280, 1712)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_129")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="Garden_Bush_15_4" type="Sprite2D" parent="Props"]
+position = Vector2(32, 1744)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_132")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_13_4" type="Sprite2D" parent="Props"]
+position = Vector2(1120, 1744)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_108")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_12_7" type="Sprite2D" parent="Props"]
+position = Vector2(1346, 1744)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="old_stall_red_1" type="Sprite2D" parent="Props"]
+position = Vector2(1344, 1808)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_90")
+centered = false
+offset = Vector2(-14, -32)
+
+[node name="old_stall_blue_1" type="Sprite2D" parent="Props"]
+position = Vector2(1456, 1808)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_91")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Garden_Bush_9_7" type="Sprite2D" parent="Props"]
+position = Vector2(414, 1872)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Lantern_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(896, 1872)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_125")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="tea_shrine" type="StaticBody2D" parent="Props"]
+position = Vector2(976, 1872)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "土地公廟"
+info_description = "路邊小小的土地公廟，紅瓦屋頂，兩盞燈還亮著。
+以前碧山村的人上山採茶、下山賣茶，都會先來拜一下，求平安、求收成。
+水庫蓋好後村子沉到水底，村民把土地公請到岸上，這座小廟就一直留到現在。"
+stamp_id = "tudigong_plaza"
+
+[node name="Artwork" type="Sprite2D" parent="Props/tea_shrine"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_21")
+centered = false
+offset = Vector2(-34, -93)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/tea_shrine"]
+position = Vector2(0, -32)
+shape = SubResource("fp_19")
+
+[node name="Camping_Lantern_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(1056, 1872)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_125")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Crate_Dark_Brown_Oranges_1" type="Sprite2D" parent="Props"]
+position = Vector2(1312, 1872)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_92")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Camping_Tree_25_2" type="Sprite2D" parent="Props"]
+position = Vector2(128, 1904)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_67")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_12_8" type="Sprite2D" parent="Props"]
+position = Vector2(284, 1904)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="old_well_1" type="Sprite2D" parent="Props"]
+position = Vector2(1392, 1904)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_110")
+centered = false
+offset = Vector2(-13, -26)
+
+[node name="Crate_Brown_Empty_1" type="Sprite2D" parent="Props"]
+position = Vector2(1488, 1904)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_93")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Camping_Tree_74_3" type="Sprite2D" parent="Props"]
+position = Vector2(0, 1936)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="banyan" type="Sprite2D" parent="Props"]
+position = Vector2(800, 1968)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_8")
+centered = false
+offset = Vector2(-56, -128)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_Potted_5_1" type="Sprite2D" parent="Props"]
+position = Vector2(2272, 1968)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_99")
+centered = false
+offset = Vector2(-8, -32)
+
+[node name="24_Additional_Houses_Post_Apocalyptic_Ho_1" type="Sprite2D" parent="Props"]
+position = Vector2(1712, 2000)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_3")
+centered = false
+offset = Vector2(-104, -160)
+metadata/fade = true
+
+[node name="community_hall" type="Sprite2D" parent="Props"]
+position = Vector2(2112, 2000)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_7")
+centered = false
+offset = Vector2(-80, -144)
+metadata/fade = true
+
+[node name="24_Additional_Houses_Post_Apocalyptic_Ho_2" type="Sprite2D" parent="Props"]
+position = Vector2(2704, 2000)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_4")
+centered = false
+offset = Vector2(-104, -160)
+metadata/fade = true
+
+[node name="21_Beach_Big_Sea_Rock_Vers_2_2" type="Sprite2D" parent="Props"]
+position = Vector2(4800, 2000)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_44")
+centered = false
+offset = Vector2(-32, -64)
+
+[node name="Chicken_Coop_1" type="Sprite2D" parent="Props"]
+position = Vector2(416, 2032)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_23")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+
+[node name="City_Props_Hanging_Clothes_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(768, 2032)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_80")
+centered = false
+offset = Vector2(-32, -48)
+
+[node name="City_Props_Bench_1_3" type="Sprite2D" parent="Props"]
+position = Vector2(1024, 2032)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_89")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Garden_Bush_Potted_3_1" type="Sprite2D" parent="Props"]
+position = Vector2(1936, 2032)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_98")
+centered = false
+offset = Vector2(-8, -32)
+
+[node name="hall_board" type="Sprite2D" parent="Props"]
+position = Vector2(2288, 2032)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_97")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Camping_Tree_9_8" type="Sprite2D" parent="Props"]
+position = Vector2(32, 2064)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Medium_2" type="Sprite2D" parent="Props"]
+position = Vector2(160, 2064)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_29")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Farmer_House_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(608, 2064)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_5")
+centered = false
+offset = Vector2(-64, -160)
+metadata/fade = true
+
+[node name="Doghouse_1" type="Sprite2D" parent="Props"]
+position = Vector2(800, 2064)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_84")
+centered = false
+offset = Vector2(-16, -48)
+
+[node name="Garden_Bush_9_8" type="Sprite2D" parent="Props"]
+position = Vector2(1126, 2064)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="City_Props_Hanging_Clothes_5_1" type="Sprite2D" parent="Props"]
+position = Vector2(2496, 2064)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_81")
+centered = false
+offset = Vector2(-32, -48)
+
+[node name="Garden_Bush_12_9" type="Sprite2D" parent="Props"]
+position = Vector2(3552, 2064)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="21_Beach_Big_Sea_Rock_Vers_1_3" type="Sprite2D" parent="Props"]
+position = Vector2(3968, 2064)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_43")
+centered = false
+offset = Vector2(-32, -64)
+
+[node name="Garden_Bush_15_5" type="Sprite2D" parent="Props"]
+position = Vector2(38, 2096)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_132")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_9_9" type="Sprite2D" parent="Props"]
+position = Vector2(288, 2128)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_37_7" type="Sprite2D" parent="Props"]
+position = Vector2(3748, 2128)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_12_10" type="Sprite2D" parent="Props"]
+position = Vector2(162, 2160)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_3_3" type="Sprite2D" parent="Props"]
+position = Vector2(3648, 2160)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_71")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_9_10" type="Sprite2D" parent="Props"]
+position = Vector2(1148, 2192)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="orange_sign" type="StaticBody2D" parent="Props"]
+position = Vector2(1792, 2192)
+collision_mask = 0
+script = ExtResource("story_0")
+info_title = "橘子園"
+info_description = "一排排橘子樹，樹下放著裝滿的木箱。
+長輩說，這片土地上的作物是慢慢變的：先是米，後來有人種起橘子，再後來，茶葉才進來。"
+stamp_id = "orange_grove"
+
+[node name="Artwork" type="Sprite2D" parent="Props/orange_sign"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_126")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/orange_sign"]
+position = Vector2(0, -16)
+shape = SubResource("fp_20")
+
+[node name="Fruit_Tree_Banana_Ripe_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(2448, 2192)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_27")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Banana_Ripe_Big_2" type="Sprite2D" parent="Props"]
+position = Vector2(2544, 2192)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_27")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Fishing_Spot_3_1" type="Sprite2D" parent="Props"]
+position = Vector2(2960, 2192)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_41")
+centered = false
+offset = Vector2(-16, -64)
+
+[node name="Camping_Tree_4_1" type="Sprite2D" parent="Props"]
+position = Vector2(3716, 2192)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_48")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_50_5" type="Sprite2D" parent="Props"]
+position = Vector2(0, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_74_4" type="Sprite2D" parent="Props"]
+position = Vector2(96, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_14_6" type="Sprite2D" parent="Props"]
+position = Vector2(348, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Crate_Brown_Oranges_2" type="Sprite2D" parent="Props"]
+position = Vector2(1840, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_88")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Crate_Dark_Brown_Oranges_2" type="Sprite2D" parent="Props"]
+position = Vector2(1880, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_92")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Fruit_Tree_Orange_Ripe_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(2000, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_24")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Orange_Ripe_1" type="Sprite2D" parent="Props"]
+position = Vector2(2116, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_25")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Orange_Ripe_2" type="Sprite2D" parent="Props"]
+position = Vector2(2262, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_25")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_12_11" type="Sprite2D" parent="Props"]
+position = Vector2(3548, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_50_6" type="Sprite2D" parent="Props"]
+position = Vector2(3584, 2224)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_14_7" type="Sprite2D" parent="Props"]
+position = Vector2(62, 2256)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Well_Usable_Bucket_Full_1" type="Sprite2D" parent="Props"]
+position = Vector2(1104, 2256)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_103")
+centered = false
+offset = Vector2(-24, -32)
+
+[node name="Garden_Bush_10_9" type="Sprite2D" parent="Props"]
+position = Vector2(218, 2288)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_15_4" type="Sprite2D" parent="Props"]
+position = Vector2(3620, 2288)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_38_5" type="Sprite2D" parent="Props"]
+position = Vector2(3802, 2288)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_75_3" type="Sprite2D" parent="Props"]
+position = Vector2(32, 2320)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_65")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_6" type="Sprite2D" parent="Props"]
+position = Vector2(3704, 2320)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Hay_Dry_Pile_1" type="Sprite2D" parent="Props"]
+position = Vector2(384, 2352)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_128")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="Scarecrow_1" type="Sprite2D" parent="Props"]
+position = Vector2(736, 2352)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_85")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Fruit_Tree_Orange_Ripe_Big_2" type="Sprite2D" parent="Props"]
+position = Vector2(1882, 2352)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_24")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Orange_Ripe_Big_3" type="Sprite2D" parent="Props"]
+position = Vector2(2010, 2352)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_24")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Orange_Ripe_3" type="Sprite2D" parent="Props"]
+position = Vector2(2124, 2352)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_25")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Orange_Ripe_Big_4" type="Sprite2D" parent="Props"]
+position = Vector2(2244, 2352)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_24")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_51_4" type="Sprite2D" parent="Props"]
+position = Vector2(3552, 2352)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_50")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Medium_3" type="Sprite2D" parent="Props"]
+position = Vector2(3648, 2352)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_29")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_63_3" type="Sprite2D" parent="Props"]
+position = Vector2(3800, 2352)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_63")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_10_10" type="Sprite2D" parent="Props"]
+position = Vector2(102, 2384)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Big_Wood_Cart_Full_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(1072, 2384)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_83")
+centered = false
+offset = Vector2(-16, -48)
+
+[node name="Farmer_House_1_2" type="Sprite2D" parent="Props"]
+position = Vector2(1600, 2384)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_5")
+centered = false
+offset = Vector2(-64, -160)
+metadata/fade = true
+
+[node name="Camping_Tree_27_2" type="Sprite2D" parent="Props"]
+position = Vector2(2496, 2384)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_60")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_14_8" type="Sprite2D" parent="Props"]
+position = Vector2(3556, 2384)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_26_4" type="Sprite2D" parent="Props"]
+position = Vector2(3776, 2384)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_11_9" type="Sprite2D" parent="Props"]
+position = Vector2(230, 2416)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_9_9" type="Sprite2D" parent="Props"]
+position = Vector2(2624, 2416)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_38_6" type="Sprite2D" parent="Props"]
+position = Vector2(3644, 2416)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_14_9" type="Sprite2D" parent="Props"]
+position = Vector2(386, 2448)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_13_2" type="Sprite2D" parent="Props"]
+position = Vector2(3456, 2448)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_69")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_10_11" type="Sprite2D" parent="Props"]
+position = Vector2(-6, 2480)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Oak_Green_Big_8" type="Sprite2D" parent="Props"]
+position = Vector2(1088, 2480)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Orange_Unripe_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(1856, 2480)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_26")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Orange_Ripe_Big_5" type="Sprite2D" parent="Props"]
+position = Vector2(2006, 2480)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_24")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Orange_Unripe_Big_2" type="Sprite2D" parent="Props"]
+position = Vector2(2126, 2480)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_26")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Orange_Ripe_Big_6" type="Sprite2D" parent="Props"]
+position = Vector2(2244, 2480)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_24")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_37_8" type="Sprite2D" parent="Props"]
+position = Vector2(2816, 2480)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_8_2" type="Sprite2D" parent="Props"]
+position = Vector2(3584, 2480)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_46")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="City_Props_Flower_Bush_3_3" type="Sprite2D" parent="Props"]
+position = Vector2(1280, 2512)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_121")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="Tree_Oak_Green_Medium_2" type="Sprite2D" parent="Props"]
+position = Vector2(2912, 2512)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_31")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_11_10" type="Sprite2D" parent="Props"]
+position = Vector2(3588, 2512)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Oak_Blue_Green_Medium_4" type="Sprite2D" parent="Props"]
+position = Vector2(3620, 2512)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_29")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Fruit_Tree_Banana_Unripe_Big_1" type="Sprite2D" parent="Props"]
+position = Vector2(2720, 2544)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_34")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_14_10" type="Sprite2D" parent="Props"]
+position = Vector2(3142, 2544)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_13_5" type="Sprite2D" parent="Props"]
+position = Vector2(3292, 2544)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_108")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_8_3" type="Sprite2D" parent="Props"]
+position = Vector2(3360, 2544)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_46")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_9_11" type="Sprite2D" parent="Props"]
+position = Vector2(3458, 2544)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Tree_Oak_Green_Huge_2" type="Sprite2D" parent="Props"]
+position = Vector2(3680, 2544)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_8")
+centered = false
+offset = Vector2(-56, -128)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_9_12" type="Sprite2D" parent="Props"]
+position = Vector2(188, 2576)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_104")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Garden_Bush_12_12" type="Sprite2D" parent="Props"]
+position = Vector2(318, 2576)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_106")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="City_Props_Bench_1_4" type="Sprite2D" parent="Props"]
+position = Vector2(1152, 2576)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_89")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Camping_Tree_62_6" type="Sprite2D" parent="Props"]
+position = Vector2(2432, 2576)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="City_Props_Container_House_1_1" type="Sprite2D" parent="Props"]
+position = Vector2(2560, 2576)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_28")
+centered = false
+offset = Vector2(-40, -80)
+metadata/fade = true
+
+[node name="Garden_Bush_14_11" type="Sprite2D" parent="Props"]
+position = Vector2(3002, 2576)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_8_4" type="Sprite2D" parent="Props"]
+position = Vector2(3488, 2576)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_46")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_10_1" type="Sprite2D" parent="Props"]
+position = Vector2(3620, 2576)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_70")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_75_4" type="Sprite2D" parent="Props"]
+position = Vector2(100, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_65")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_73_6" type="Sprite2D" parent="Props"]
+position = Vector2(196, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_64")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_11" type="Sprite2D" parent="Props"]
+position = Vector2(294, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_12" type="Sprite2D" parent="Props"]
+position = Vector2(360, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_14_12" type="Sprite2D" parent="Props"]
+position = Vector2(2854, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_131")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Tree_Oak_Blue_Green_Medium_5" type="Sprite2D" parent="Props"]
+position = Vector2(2918, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_29")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_9_10" type="Sprite2D" parent="Props"]
+position = Vector2(2972, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_61_5" type="Sprite2D" parent="Props"]
+position = Vector2(3046, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_59")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_15_5" type="Sprite2D" parent="Props"]
+position = Vector2(3128, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_51_5" type="Sprite2D" parent="Props"]
+position = Vector2(3262, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_50")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_5" type="Sprite2D" parent="Props"]
+position = Vector2(3360, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_5" type="Sprite2D" parent="Props"]
+position = Vector2(3432, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_40_1" type="Sprite2D" parent="Props"]
+position = Vector2(3528, 2608)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_72")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_10_2" type="Sprite2D" parent="Props"]
+position = Vector2(516, 2640)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_70")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Medium_3" type="Sprite2D" parent="Props"]
+position = Vector2(648, 2640)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_31")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="City_Props_Flower_Bush_3_4" type="Sprite2D" parent="Props"]
+position = Vector2(1088, 2640)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_121")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="City_Props_Flower_Bush_3_5" type="Sprite2D" parent="Props"]
+position = Vector2(1536, 2640)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_121")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="Camping_Tree_50_7" type="Sprite2D" parent="Props"]
+position = Vector2(2624, 2640)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Medium_4" type="Sprite2D" parent="Props"]
+position = Vector2(2784, 2640)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_31")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_6" type="Sprite2D" parent="Props"]
+position = Vector2(3160, 2640)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_31_1" type="Sprite2D" parent="Props"]
+position = Vector2(3648, 2640)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_61")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_11" type="Sprite2D" parent="Props"]
+position = Vector2(8, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Huge_4" type="Sprite2D" parent="Props"]
+position = Vector2(102, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_15" type="Sprite2D" parent="Props"]
+position = Vector2(292, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_38_7" type="Sprite2D" parent="Props"]
+position = Vector2(450, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_74_5" type="Sprite2D" parent="Props"]
+position = Vector2(706, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_74_6" type="Sprite2D" parent="Props"]
+position = Vector2(960, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_25_3" type="Sprite2D" parent="Props"]
+position = Vector2(2400, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_67")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_7" type="Sprite2D" parent="Props"]
+position = Vector2(2496, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_7" type="Sprite2D" parent="Props"]
+position = Vector2(2880, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_8_5" type="Sprite2D" parent="Props"]
+position = Vector2(3068, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_46")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_4_2" type="Sprite2D" parent="Props"]
+position = Vector2(3394, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_48")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_15_6" type="Sprite2D" parent="Props"]
+position = Vector2(3576, 2672)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_11" type="Sprite2D" parent="Props"]
+position = Vector2(164, 2704)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_15_7" type="Sprite2D" parent="Props"]
+position = Vector2(546, 2704)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_73_7" type="Sprite2D" parent="Props"]
+position = Vector2(740, 2704)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_64")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="City_Props_Bench_1_5" type="Sprite2D" parent="Props"]
+position = Vector2(1472, 2704)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_89")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Camping_Tree_2_8" type="Sprite2D" parent="Props"]
+position = Vector2(2942, 2704)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_25_4" type="Sprite2D" parent="Props"]
+position = Vector2(3234, 2704)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_67")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Huge_3" type="Sprite2D" parent="Props"]
+position = Vector2(3456, 2704)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_8")
+centered = false
+offset = Vector2(-56, -128)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_7" type="Sprite2D" parent="Props"]
+position = Vector2(-4, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_9" type="Sprite2D" parent="Props"]
+position = Vector2(384, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_7" type="Sprite2D" parent="Props"]
+position = Vector2(616, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_11_11" type="Sprite2D" parent="Props"]
+position = Vector2(802, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_107")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_7_4" type="Sprite2D" parent="Props"]
+position = Vector2(1088, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_45")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_14_2" type="Sprite2D" parent="Props"]
+position = Vector2(2688, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_68")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_15_6" type="Sprite2D" parent="Props"]
+position = Vector2(2850, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_132")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Tree_Oak_Blue_Green_Huge_2" type="Sprite2D" parent="Props"]
+position = Vector2(3000, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_9")
+centered = false
+offset = Vector2(-56, -128)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_50_8" type="Sprite2D" parent="Props"]
+position = Vector2(3336, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_14_3" type="Sprite2D" parent="Props"]
+position = Vector2(3526, 2736)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_68")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Huge_5" type="Sprite2D" parent="Props"]
+position = Vector2(290, 2768)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Huge_4" type="Sprite2D" parent="Props"]
+position = Vector2(450, 2768)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_8")
+centered = false
+offset = Vector2(-56, -128)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="City_Props_Street_Lamp_3_1" type="Sprite2D" parent="Props"]
+position = Vector2(1440, 2768)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_42")
+centered = false
+offset = Vector2(-16, -64)
+metadata/fade = true
+
+[node name="Camping_Tree_49_2" type="Sprite2D" parent="Props"]
+position = Vector2(2464, 2768)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_4_3" type="Sprite2D" parent="Props"]
+position = Vector2(3106, 2768)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_48")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_7_5" type="Sprite2D" parent="Props"]
+position = Vector2(3202, 2768)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_45")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_50_9" type="Sprite2D" parent="Props"]
+position = Vector2(-4, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_12" type="Sprite2D" parent="Props"]
+position = Vector2(156, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_10" type="Sprite2D" parent="Props"]
+position = Vector2(216, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_5_1" type="Sprite2D" parent="Props"]
+position = Vector2(540, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_74")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_6" type="Sprite2D" parent="Props"]
+position = Vector2(632, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_63_4" type="Sprite2D" parent="Props"]
+position = Vector2(896, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_63")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_37_9" type="Sprite2D" parent="Props"]
+position = Vector2(2784, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_63_5" type="Sprite2D" parent="Props"]
+position = Vector2(2976, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_63")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_38_8" type="Sprite2D" parent="Props"]
+position = Vector2(3040, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_25_5" type="Sprite2D" parent="Props"]
+position = Vector2(3260, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_67")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_49_3" type="Sprite2D" parent="Props"]
+position = Vector2(3422, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_10" type="Sprite2D" parent="Props"]
+position = Vector2(3516, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Big_2" type="Sprite2D" parent="Props"]
+position = Vector2(3576, 2800)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_15")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_13" type="Sprite2D" parent="Props"]
+position = Vector2(70, 2832)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Huge_6" type="Sprite2D" parent="Props"]
+position = Vector2(344, 2832)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_8" type="Sprite2D" parent="Props"]
+position = Vector2(742, 2832)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_7" type="Sprite2D" parent="Props"]
+position = Vector2(2688, 2832)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_9_11" type="Sprite2D" parent="Props"]
+position = Vector2(2904, 2832)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_57")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_8" type="Sprite2D" parent="Props"]
+position = Vector2(3362, 2832)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_49_4" type="Sprite2D" parent="Props"]
+position = Vector2(158, 2864)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_14_4" type="Sprite2D" parent="Props"]
+position = Vector2(516, 2864)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_68")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Medium_6" type="Sprite2D" parent="Props"]
+position = Vector2(768, 2864)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_29")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Big_3" type="Sprite2D" parent="Props"]
+position = Vector2(1184, 2864)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_15")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_13_6" type="Sprite2D" parent="Props"]
+position = Vector2(2850, 2864)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_108")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_39_9" type="Sprite2D" parent="Props"]
+position = Vector2(3000, 2864)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_63_6" type="Sprite2D" parent="Props"]
+position = Vector2(3174, 2864)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_63")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Medium_5" type="Sprite2D" parent="Props"]
+position = Vector2(3464, 2864)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_31")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_73_8" type="Sprite2D" parent="Props"]
+position = Vector2(3558, 2864)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_64")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_12" type="Sprite2D" parent="Props"]
+position = Vector2(258, 2896)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Big_4" type="Sprite2D" parent="Props"]
+position = Vector2(392, 2896)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_15")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_8" type="Sprite2D" parent="Props"]
+position = Vector2(670, 2896)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_9" type="Sprite2D" parent="Props"]
+position = Vector2(864, 2896)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Big_9" type="Sprite2D" parent="Props"]
+position = Vector2(3294, 2896)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_12" type="Sprite2D" parent="Props"]
+position = Vector2(36, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_13" type="Sprite2D" parent="Props"]
+position = Vector2(156, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_1_3" type="Sprite2D" parent="Props"]
+position = Vector2(482, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_52")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_10" type="Sprite2D" parent="Props"]
+position = Vector2(606, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_7_6" type="Sprite2D" parent="Props"]
+position = Vector2(728, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_45")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_11" type="Sprite2D" parent="Props"]
+position = Vector2(2904, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_49_5" type="Sprite2D" parent="Props"]
+position = Vector2(3012, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_7_7" type="Sprite2D" parent="Props"]
+position = Vector2(3112, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_45")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_1_4" type="Sprite2D" parent="Props"]
+position = Vector2(3224, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_52")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_49_6" type="Sprite2D" parent="Props"]
+position = Vector2(3416, 2928)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_13" type="Sprite2D" parent="Props"]
+position = Vector2(254, 2960)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_74_7" type="Sprite2D" parent="Props"]
+position = Vector2(348, 2960)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_7_8" type="Sprite2D" parent="Props"]
+position = Vector2(414, 2960)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_45")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_15_7" type="Sprite2D" parent="Props"]
+position = Vector2(796, 2960)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_132")
+centered = false
+offset = Vector2(-16, -16)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_49_7" type="Sprite2D" parent="Props"]
+position = Vector2(3162, 2960)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_5_2" type="Sprite2D" parent="Props"]
+position = Vector2(3524, 2960)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_74")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="21_Beach_Big_Sea_Rock_Vers_1_4" type="Sprite2D" parent="Props"]
+position = Vector2(4352, 2960)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_43")
+centered = false
+offset = Vector2(-32, -64)
+
+[node name="City_Props_Street_Lamp_3_2" type="Sprite2D" parent="Props"]
+position = Vector2(1600, 2992)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_42")
+centered = false
+offset = Vector2(-16, -64)
+metadata/fade = true
+
+[node name="Garden_Bush_10_12" type="Sprite2D" parent="Props"]
+position = Vector2(2852, 2992)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_37_10" type="Sprite2D" parent="Props"]
+position = Vector2(2940, 2992)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_10" type="Sprite2D" parent="Props"]
+position = Vector2(3064, 2992)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Big_10" type="Sprite2D" parent="Props"]
+position = Vector2(3256, 2992)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_8" type="Sprite2D" parent="Props"]
+position = Vector2(64, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_12" type="Sprite2D" parent="Props"]
+position = Vector2(158, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_14" type="Sprite2D" parent="Props"]
+position = Vector2(282, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_74_8" type="Sprite2D" parent="Props"]
+position = Vector2(444, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_31_2" type="Sprite2D" parent="Props"]
+position = Vector2(548, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_61")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Medium_6" type="Sprite2D" parent="Props"]
+position = Vector2(638, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_31")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_11" type="Sprite2D" parent="Props"]
+position = Vector2(706, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_37_11" type="Sprite2D" parent="Props"]
+position = Vector2(896, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_53")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="lost_village_stele" type="StaticBody2D" parent="Props"]
+position = Vector2(1232, 3024)
+collision_mask = 0
+script = ExtResource("info_script")
+info_title = "失落的村莊"
+info_description = "翡翠水庫蓄水以前，這一帶有好幾個聚落。水庫蓋好後，碧山村沉到了水底，村民把土地公請到了岸上。
+枯水期水位下降的時候，湖面下會露出老屋的屋頂和石階——那就是「失落的村莊」。
+（棧橋盡頭的水位計，可以模擬不同水位看看。）"
+
+[node name="Artwork" type="Sprite2D" parent="Props/lost_village_stele"]
+texture_filter = 1
+scale = Vector2(1, 1)
+texture = ExtResource("lm_5")
+centered = false
+offset = Vector2(-44, -108)
+
+[node name="Footprint" type="CollisionShape2D" parent="Props/lost_village_stele"]
+position = Vector2(0, -16)
+shape = SubResource("fp_21")
+
+[node name="City_Props_Bench_1_6" type="Sprite2D" parent="Props"]
+position = Vector2(1488, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_89")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Camping_Tree_1_5" type="Sprite2D" parent="Props"]
+position = Vector2(2752, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_52")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_4_4" type="Sprite2D" parent="Props"]
+position = Vector2(3198, 3024)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_48")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_74_9" type="Sprite2D" parent="Props"]
+position = Vector2(380, 3056)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_10_13" type="Sprite2D" parent="Props"]
+position = Vector2(768, 3056)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="Camping_Tree_39_11" type="Sprite2D" parent="Props"]
+position = Vector2(2848, 3056)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_14_5" type="Sprite2D" parent="Props"]
+position = Vector2(2970, 3056)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_68")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_49_8" type="Sprite2D" parent="Props"]
+position = Vector2(3048, 3056)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_13_3" type="Sprite2D" parent="Props"]
+position = Vector2(3130, 3056)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_69")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_19_1" type="Sprite2D" parent="Props"]
+position = Vector2(3320, 3056)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_73")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_13" type="Sprite2D" parent="Props"]
+position = Vector2(122, 3088)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_16" type="Sprite2D" parent="Props"]
+position = Vector2(260, 3088)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_12" type="Sprite2D" parent="Props"]
+position = Vector2(488, 3088)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_73_9" type="Sprite2D" parent="Props"]
+position = Vector2(8, 3120)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_64")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Huge_7" type="Sprite2D" parent="Props"]
+position = Vector2(200, 3120)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_15" type="Sprite2D" parent="Props"]
+position = Vector2(348, 3120)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_3_4" type="Sprite2D" parent="Props"]
+position = Vector2(584, 3120)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_71")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_1_6" type="Sprite2D" parent="Props"]
+position = Vector2(680, 3120)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_52")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_13" type="Sprite2D" parent="Props"]
+position = Vector2(256, 3152)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_51_6" type="Sprite2D" parent="Props"]
+position = Vector2(452, 3152)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_50")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Garden_Bush_10_14" type="Sprite2D" parent="Props"]
+position = Vector2(836, 3152)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_105")
+centered = false
+offset = Vector2(-8, -32)
+material = SubResource("sway_bush")
+
+[node name="21_Beach_Big_Sea_Rock_Vers_1_5" type="Sprite2D" parent="Props"]
+position = Vector2(3584, 3152)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_43")
+centered = false
+offset = Vector2(-32, -64)
+
+[node name="Tree_Pine_Blue_Green_Big_17" type="Sprite2D" parent="Props"]
+position = Vector2(94, 3184)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_9" type="Sprite2D" parent="Props"]
+position = Vector2(506, 3184)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_10_3" type="Sprite2D" parent="Props"]
+position = Vector2(646, 3184)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_70")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_27_3" type="Sprite2D" parent="Props"]
+position = Vector2(700, 3184)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_60")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_49_9" type="Sprite2D" parent="Props"]
+position = Vector2(794, 3184)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_14" type="Sprite2D" parent="Props"]
+position = Vector2(-8, 3216)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_14" type="Sprite2D" parent="Props"]
+position = Vector2(186, 3216)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_14" type="Sprite2D" parent="Props"]
+position = Vector2(316, 3216)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Big_5" type="Sprite2D" parent="Props"]
+position = Vector2(828, 3216)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_15")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Huge_3" type="Sprite2D" parent="Props"]
+position = Vector2(640, 3248)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_9")
+centered = false
+offset = Vector2(-56, -128)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_9" type="Sprite2D" parent="Props"]
+position = Vector2(88, 3280)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_75_5" type="Sprite2D" parent="Props"]
+position = Vector2(230, 3280)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_65")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_10" type="Sprite2D" parent="Props"]
+position = Vector2(456, 3280)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_4_5" type="Sprite2D" parent="Props"]
+position = Vector2(710, 3280)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_48")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_8_6" type="Sprite2D" parent="Props"]
+position = Vector2(830, 3280)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_46")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Medium_16" type="Sprite2D" parent="Props"]
+position = Vector2(24, 3312)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_30")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Big_15" type="Sprite2D" parent="Props"]
+position = Vector2(134, 3312)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_19")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_13" type="Sprite2D" parent="Props"]
+position = Vector2(388, 3312)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_12" type="Sprite2D" parent="Props"]
+position = Vector2(582, 3312)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_15_8" type="Sprite2D" parent="Props"]
+position = Vector2(768, 3312)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_15" type="Sprite2D" parent="Props"]
+position = Vector2(66, 3344)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_15" type="Sprite2D" parent="Props"]
+position = Vector2(252, 3344)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_18" type="Sprite2D" parent="Props"]
+position = Vector2(314, 3344)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_49_10" type="Sprite2D" parent="Props"]
+position = Vector2(506, 3344)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Blue_Green_Huge_4" type="Sprite2D" parent="Props"]
+position = Vector2(632, 3344)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_9")
+centered = false
+offset = Vector2(-56, -128)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Fish_Crate_3_1" type="Sprite2D" parent="Props"]
+position = Vector2(1578, 3344)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_102")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="21_Beach_Big_Sea_Rock_Vers_1_6" type="Sprite2D" parent="Props"]
+position = Vector2(2816, 3344)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_43")
+centered = false
+offset = Vector2(-32, -64)
+
+[node name="Tree_Pine_Dark_Green_Big_11" type="Sprite2D" parent="Props"]
+position = Vector2(4, 3376)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Oak_Green_Big_11" type="Sprite2D" parent="Props"]
+position = Vector2(414, 3376)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_13")
+centered = false
+offset = Vector2(-40, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_1_7" type="Sprite2D" parent="Props"]
+position = Vector2(702, 3376)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_52")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_51_7" type="Sprite2D" parent="Props"]
+position = Vector2(826, 3376)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_50")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_51_8" type="Sprite2D" parent="Props"]
+position = Vector2(600, 3408)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_50")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="ferry" type="Sprite2D" parent="Props"]
+position = Vector2(1840, 3408)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_86")
+centered = false
+offset = Vector2(-32, -41)
+
+[node name="Tree_Pine_Dark_Green_Medium_16" type="Sprite2D" parent="Props"]
+position = Vector2(72, 3440)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Big_12" type="Sprite2D" parent="Props"]
+position = Vector2(136, 3440)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_17")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_75_6" type="Sprite2D" parent="Props"]
+position = Vector2(282, 3440)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_65")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_13_4" type="Sprite2D" parent="Props"]
+position = Vector2(440, 3440)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_69")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_13_5" type="Sprite2D" parent="Props"]
+position = Vector2(516, 3440)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_69")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_15_9" type="Sprite2D" parent="Props"]
+position = Vector2(666, 3440)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_15_10" type="Sprite2D" parent="Props"]
+position = Vector2(768, 3440)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_27_4" type="Sprite2D" parent="Props"]
+position = Vector2(838, 3440)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_60")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_17" type="Sprite2D" parent="Props"]
+position = Vector2(196, 3472)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_74_10" type="Sprite2D" parent="Props"]
+position = Vector2(376, 3472)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_18" type="Sprite2D" parent="Props"]
+position = Vector2(8, 3504)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_19" type="Sprite2D" parent="Props"]
+position = Vector2(64, 3504)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Huge_8" type="Sprite2D" parent="Props"]
+position = Vector2(134, 3504)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_16" type="Sprite2D" parent="Props"]
+position = Vector2(248, 3536)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Huge_10" type="Sprite2D" parent="Props"]
+position = Vector2(314, 3536)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_20")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_51_9" type="Sprite2D" parent="Props"]
+position = Vector2(444, 3536)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_50")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_38_9" type="Sprite2D" parent="Props"]
+position = Vector2(516, 3536)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_74_11" type="Sprite2D" parent="Props"]
+position = Vector2(608, 3536)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_54")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_50_10" type="Sprite2D" parent="Props"]
+position = Vector2(700, 3536)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="21_Beach_Big_Sea_Rock_Vers_1_7" type="Sprite2D" parent="Props"]
+position = Vector2(4096, 3536)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_43")
+centered = false
+offset = Vector2(-32, -64)
+
+[node name="Tree_Pine_Blue_Green_Huge_9" type="Sprite2D" parent="Props"]
+position = Vector2(70, 3600)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_13" type="Sprite2D" parent="Props"]
+position = Vector2(120, 3600)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_14_6" type="Sprite2D" parent="Props"]
+position = Vector2(354, 3600)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_68")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_38_10" type="Sprite2D" parent="Props"]
+position = Vector2(604, 3600)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_62")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Huge_10" type="Sprite2D" parent="Props"]
+position = Vector2(190, 3632)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_18")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_17" type="Sprite2D" parent="Props"]
+position = Vector2(284, 3632)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_63_7" type="Sprite2D" parent="Props"]
+position = Vector2(518, 3632)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_63")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_49_11" type="Sprite2D" parent="Props"]
+position = Vector2(34, 3664)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_51")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_19" type="Sprite2D" parent="Props"]
+position = Vector2(124, 3664)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_39_12" type="Sprite2D" parent="Props"]
+position = Vector2(418, 3664)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_58")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_14_7" type="Sprite2D" parent="Props"]
+position = Vector2(668, 3664)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_68")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_75_7" type="Sprite2D" parent="Props"]
+position = Vector2(456, 3696)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_65")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Medium_14" type="Sprite2D" parent="Props"]
+position = Vector2(34, 3728)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_33")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Green_Huge_18" type="Sprite2D" parent="Props"]
+position = Vector2(198, 3728)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_14")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_11" type="Sprite2D" parent="Props"]
+position = Vector2(282, 3728)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_14_8" type="Sprite2D" parent="Props"]
+position = Vector2(602, 3728)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_68")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_7_9" type="Sprite2D" parent="Props"]
+position = Vector2(696, 3728)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_45")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_63_8" type="Sprite2D" parent="Props"]
+position = Vector2(760, 3728)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_63")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_20" type="Sprite2D" parent="Props"]
+position = Vector2(132, 3760)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_25_6" type="Sprite2D" parent="Props"]
+position = Vector2(376, 3760)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_67")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_26_12" type="Sprite2D" parent="Props"]
+position = Vector2(870, 3760)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_47")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_15_11" type="Sprite2D" parent="Props"]
+position = Vector2(60, 3792)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_56")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Dark_Green_Medium_21" type="Sprite2D" parent="Props"]
+position = Vector2(264, 3792)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_32")
+centered = false
+offset = Vector2(-32, -80)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_14" type="Sprite2D" parent="Props"]
+position = Vector2(506, 3792)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_20" type="Sprite2D" parent="Props"]
+position = Vector2(126, 3824)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_27_5" type="Sprite2D" parent="Props"]
+position = Vector2(192, 3824)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_60")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Tree_Pine_Blue_Green_Big_21" type="Sprite2D" parent="Props"]
+position = Vector2(348, 3824)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_16")
+centered = false
+offset = Vector2(-32, -96)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_2_15" type="Sprite2D" parent="Props"]
+position = Vector2(452, 3824)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_49")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_1_8" type="Sprite2D" parent="Props"]
+position = Vector2(610, 3824)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_52")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_62_14" type="Sprite2D" parent="Props"]
+position = Vector2(704, 3824)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_66")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")
+
+[node name="Camping_Tree_50_11" type="Sprite2D" parent="Props"]
+position = Vector2(762, 3824)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("at_55")
+centered = false
+offset = Vector2(-32, -64)
+metadata/fade = true
+material = SubResource("sway_tree")

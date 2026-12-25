@@ -1,0 +1,239 @@
+[
+ {
+  "id": "fish_group_1",
+  "sheet": "water-props-v1",
+  "box": [
+   50,
+   78,
+   190,
+   170
+  ],
+  "foot": 1.0,
+  "deco": true
+ },
+ {
+  "id": "ruin_house_1",
+  "sheet": "water-props-v1",
+  "box": [
+   45,
+   140,
+   668,
+   502
+  ],
+  "foot": 0.2,
+  "fw": 0.9
+ },
+ {
+  "id": "boulder_1",
+  "sheet": "water-props-v1",
+  "box": [
+   660,
+   290,
+   748,
+   350
+  ],
+  "foot": 0.4
+ },
+ {
+  "id": "debris_1",
+  "sheet": "water-props-v1",
+  "box": [
+   50,
+   500,
+   125,
+   548
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "fish_group_2",
+  "sheet": "water-props-v1",
+  "box": [
+   105,
+   495,
+   345,
+   565
+  ],
+  "foot": 1.0,
+  "deco": true
+ },
+ {
+  "id": "log_1",
+  "sheet": "water-props-v1",
+  "box": [
+   440,
+   500,
+   545,
+   545
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "debris_2",
+  "sheet": "water-props-v1",
+  "box": [
+   655,
+   370,
+   760,
+   525
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "ruin_house_2",
+  "sheet": "water-props-v1",
+  "box": [
+   760,
+   148,
+   1352,
+   525
+  ],
+  "foot": 0.2,
+  "fw": 0.9
+ },
+ {
+  "id": "boulder_2",
+  "sheet": "water-props-v1",
+  "box": [
+   1355,
+   295,
+   1485,
+   415
+  ],
+  "foot": 0.4
+ },
+ {
+  "id": "fish_group_3",
+  "sheet": "water-props-v1",
+  "box": [
+   1345,
+   420,
+   1495,
+   530
+  ],
+  "foot": 1.0,
+  "deco": true
+ },
+ {
+  "id": "school_ruin",
+  "sheet": "water-props-v1",
+  "box": [
+   1488,
+   200,
+   1885,
+   465
+  ],
+  "foot": 0.25,
+  "fw": 0.9
+ },
+ {
+  "id": "debris_3",
+  "sheet": "water-props-v1",
+  "box": [
+   1490,
+   455,
+   1580,
+   505
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "rock_r",
+  "sheet": "water-props-v1",
+  "box": [
+   1795,
+   455,
+   1855,
+   510
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "ruin_house_4",
+  "sheet": "water-props-v1",
+  "box": [
+   45,
+   565,
+   668,
+   900
+  ],
+  "foot": 0.2,
+  "fw": 0.9
+ },
+ {
+  "id": "debris_4",
+  "sheet": "water-props-v1",
+  "box": [
+   655,
+   590,
+   960,
+   790
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "debris_5",
+  "sheet": "water-props-v1",
+  "box": [
+   1075,
+   655,
+   1425,
+   805
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "fish_group_4",
+  "sheet": "water-props-v1",
+  "box": [
+   1080,
+   810,
+   1260,
+   950
+  ],
+  "foot": 1.0,
+  "deco": true
+ },
+ {
+  "id": "fish_group_5",
+  "sheet": "water-props-v1",
+  "box": [
+   495,
+   930,
+   725,
+   1070
+  ],
+  "foot": 1.0,
+  "deco": true
+ },
+ {
+  "id": "ruin_house_5",
+  "sheet": "water-props-v1",
+  "box": [
+   1395,
+   565,
+   1965,
+   935
+  ],
+  "foot": 0.2,
+  "fw": 0.9
+ },
+ {
+  "id": "debris_6",
+  "sheet": "water-props-v1",
+  "box": [
+   1960,
+   760,
+   2000,
+   935
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ }
+]

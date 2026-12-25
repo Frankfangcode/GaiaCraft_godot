@@ -1,0 +1,63 @@
+{
+  "source": "res://assets/characters/Cute_Fantasy_Free",
+  "visual_asset_source": "existing_assets",
+  "map_mode": "tile_mode",
+  "cell_size": 32,
+  "props": {
+    "tree": {
+      "texture": "res://assets/tilesets/yongan/tree.png",
+      "collision_size": [
+        24,
+        24
+      ],
+      "collision_offset": [
+        0,
+        0
+      ]
+    },
+    "house": {
+      "texture": "res://assets/tilesets/yongan/house.png",
+      "collision_size": [
+        128,
+        64
+      ],
+      "collision_offset": [
+        0,
+        -32
+      ]
+    },
+    "shrub": {
+      "texture": "res://assets/tilesets/yongan/shrub.png",
+      "collision_size": [
+        24,
+        24
+      ],
+      "collision_offset": [
+        0,
+        0
+      ]
+    },
+    "rock": {
+      "texture": "res://assets/tilesets/yongan/rock.png",
+      "collision_size": [
+        24,
+        24
+      ],
+      "collision_offset": [
+        0,
+        0
+      ]
+    },
+    "chest": {
+      "texture": "res://assets/tilesets/yongan/chest.png",
+      "collision_size": [
+        24,
+        24
+      ],
+      "collision_offset": [
+        0,
+        0
+      ]
+    }
+  }
+}

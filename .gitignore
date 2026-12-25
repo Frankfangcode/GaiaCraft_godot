@@ -1,3 +1,12 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# export output
+/build/
+
+# 原始長版音樂（123MB YouTube 音檔），遊戲用的是剪好的 assets/audio/
+music/
+.screenshots/
+
+.DS_Store

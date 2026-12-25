@@ -1,62 +1,33 @@
-extends StaticBody2D
-## 食蛇龜 Coco — 解救互動，給予「龜的祝福」道具
+extends "res://scenes/eco/EcoInteractable.gd"
+## Rescue survives scene changes; reward is given once.
+const PORTRAIT = preload("res://assets/characters/coco/portrait.png")
+var _idle_time := 0.0
 
-var can_interact := false
-var _stage := 0   # 0=被困, 1=詢問後等解救, 2=已獲救
-var _prompt: Label
+func _setup() -> void:
+	interaction_name = "Coco"
+	interaction_verb = "聊聊 · "
 
-func _ready() -> void:
-	$InteractZone.body_entered.connect(_on_body_entered)
-	$InteractZone.body_exited.connect(_on_body_exited)
-	_create_prompt()
+func _process(delta: float) -> void:
+	super._process(delta)
+	_idle_time = fmod(_idle_time + delta, 5.0)
+	$Sprite2D.frame = 0 if _idle_time < 4.4 else (1 if _idle_time < 4.55 else (2 if _idle_time < 4.72 else 3))
 
-func _create_prompt() -> void:
-	_prompt = Label.new()
-	_prompt.text = "Z"
-	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_prompt.position = Vector2(-10, -30)
-	_prompt.add_theme_font_size_override("font_size", 12)
-	_prompt.add_theme_color_override("font_color", Color.WHITE)
-	_prompt.add_theme_color_override("font_outline_color", Color.BLACK)
-	_prompt.add_theme_constant_override("outline_size", 3)
-	_prompt.visible = false
-	add_child(_prompt)
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not can_interact:
+func interact() -> void:
+	if InventoryManager.has_item("Turtle_Blessing"):
+		await DialogueManager.say("Coco 輕輕點頭。\n「我在這片山林等你。帶著祝福，到水位計看看吧！」", PORTRAIT)
 		return
-	if not event.is_action_pressed("interact"):
+	if QuestManager.flag("coco_rescued"):
+		await DialogueManager.say("Coco 伸長脖子，望向小鎮上面的校門口。\n「阿公在那裡等你。他有好多水底寮的老故事，去陪他坐一下吧！」\n（到永安現場時，也可以找步道旁的食蛇龜看板掃一掃。）", PORTRAIT)
 		return
-	if DialogueManager.is_active:
+	await DialogueManager.say("「你好，我是 Coco，一隻食蛇龜。\n哎呀……腳邊卡住了一個廢棄罐子。」", PORTRAIT)
+	var answer := await DialogueManager.choose("Coco 縮了縮腳，望向你。", ["幫 Coco 移開罐子", "等一下再回來"], PORTRAIT)
+	if answer != 0:
 		return
-
-	match _stage:
-		0:
-			_stage = 1
-			DialogueManager.show_dialogue(
-				"咦——你是新來的人類嗎？\n" +
-				"這個罐子卡很緊，可以幫我嗎？")
-		1:
-			_stage = 2
-			InventoryManager.add_item("Turtle_Blessing")
-			DialogueManager.show_dialogue(
-				"謝謝你。我在這山裡住了好幾十年。\n" +
-				"以前人很多，熱鬧得很。後來水來了，人都走了，就剩我們還在。\n\n" +
-				"你要去找老村莊？帶著我的祝福去吧。\n" +
-				"水位計要用龜的氣息才能打開——是老輩人設計的機關。\n\n" +
-				"【獲得：龜的祝福】")
-		2:
-			DialogueManager.show_dialogue(
-				"（Coco 點點頭）去吧，我在這裡等你回來。")
-	_prompt.visible = false
-
-func _on_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D:
-		can_interact = true
-		if not DialogueManager.is_active:
-			_prompt.visible = true
-
-func _on_body_exited(body: Node2D) -> void:
-	if body is CharacterBody2D:
-		can_interact = false
-		_prompt.visible = false
+	QuestManager.set_flag("coco_rescued")
+	QuestManager.set_flag("qr_task_station", "st05")
+	GameFeel.play_cue("reward")
+	var t := create_tween()
+	t.tween_property($Sprite2D, "position:y", -28.0, 0.14).set_trans(Tween.TRANS_SINE)
+	t.tween_property($Sprite2D, "position:y", -24.0, 0.24).set_trans(Tween.TRANS_SINE)
+	await DialogueManager.say("「謝謝你！罐子卡了好久，你一來就幫我拿開了。」\n\n（你把罐子帶下山，沒有留在林子裡。）", PORTRAIT)
+	await DialogueManager.say("「阿公在小鎮上面的校門口等你。他有好多水底寮的老故事——\n去陪他坐一下吧！」\n\n延伸探索：到永安現場，步道旁的食蛇龜看板可以用「掃描看板」掃 QR Code。", PORTRAIT)

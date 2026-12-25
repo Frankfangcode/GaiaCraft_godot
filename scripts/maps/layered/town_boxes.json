@@ -1,0 +1,347 @@
+[
+ {
+  "id": "school_banyan",
+  "sheet": "town-props-v1",
+  "box": [
+   55,
+   10,
+   950,
+   325
+  ],
+  "foot": 0.12,
+  "fw": 0.95
+ },
+ {
+  "id": "signpost",
+  "sheet": "town-props-v2",
+  "box": [
+   1018,
+   283,
+   1092,
+   362
+  ],
+  "foot": 0.2
+ },
+ {
+  "id": "road_sign",
+  "sheet": "town-props-v2",
+  "box": [
+   1043,
+   432,
+   1080,
+   485
+  ],
+  "foot": 0.2
+ },
+ {
+  "id": "tower_hut",
+  "sheet": "town-props-v1",
+  "box": [
+   398,
+   538,
+   628,
+   838
+  ],
+  "foot": 0.15,
+  "erase": [
+   [
+    0,
+    0,
+    230,
+    8
+   ],
+   [
+    0,
+    8,
+    20,
+    30
+   ]
+  ],
+  "fw": 0.9
+ },
+ {
+  "id": "bus_stop",
+  "sheet": "town-props-v1",
+  "box": [
+   360,
+   725,
+   398,
+   815
+  ],
+  "foot": 0.15
+ },
+ {
+  "id": "house_blue",
+  "sheet": "town-props-v1",
+  "box": [
+   672,
+   548,
+   747,
+   652
+  ],
+  "foot": 0.12,
+  "fw": 0.75
+ },
+ {
+  "id": "house_a",
+  "sheet": "town-props-v2",
+  "box": [
+   745,
+   512,
+   868,
+   705
+  ],
+  "foot": 0.12,
+  "erase": [
+   [
+    0,
+    150,
+    22,
+    193
+   ],
+   [
+    118,
+    0,
+    123,
+    193
+   ]
+  ],
+  "fw": 0.75
+ },
+ {
+  "id": "house_b",
+  "sheet": "town-props-v2",
+  "box": [
+   860,
+   498,
+   978,
+   662
+  ],
+  "foot": 0.12,
+  "fw": 0.75
+ },
+ {
+  "id": "post_a",
+  "sheet": "town-props-v2",
+  "box": [
+   973,
+   643,
+   1002,
+   692
+  ],
+  "foot": 0.3,
+  "nocollide": true
+ },
+ {
+  "id": "stall_red",
+  "sheet": "town-props-v2",
+  "box": [
+   1003,
+   538,
+   1082,
+   622
+  ],
+  "foot": 0.2,
+  "fw": 0.45
+ },
+ {
+  "id": "stall_blue",
+  "sheet": "town-props-v2",
+  "box": [
+   1108,
+   543,
+   1197,
+   628
+  ],
+  "foot": 0.2,
+  "fw": 0.45
+ },
+ {
+  "id": "well",
+  "sheet": "town-props-v2",
+  "box": [
+   1058,
+   613,
+   1122,
+   682
+  ],
+  "foot": 0.3,
+  "fw": 0.5
+ },
+ {
+  "id": "benches",
+  "sheet": "town-props-v2",
+  "box": [
+   1008,
+   678,
+   1172,
+   718
+  ],
+  "foot": 0.4,
+  "fw": 0.9,
+  "nocollide": true
+ },
+ {
+  "id": "barrels",
+  "sheet": "town-props-v2",
+  "box": [
+   1195,
+   568,
+   1268,
+   637
+  ],
+  "foot": 0.3,
+  "fw": 0.5
+ },
+ {
+  "id": "post_b",
+  "sheet": "town-props-v2",
+  "box": [
+   1198,
+   643,
+   1232,
+   692
+  ],
+  "foot": 0.3,
+  "nocollide": true
+ },
+ {
+  "id": "house_c",
+  "sheet": "town-props-v2",
+  "box": [
+   1228,
+   503,
+   1348,
+   622
+  ],
+  "foot": 0.12,
+  "fw": 0.75
+ },
+ {
+  "id": "stump",
+  "sheet": "town-props-v2",
+  "box": [
+   1308,
+   612,
+   1348,
+   702
+  ],
+  "foot": 0.3,
+  "nocollide": true
+ },
+ {
+  "id": "house_d",
+  "sheet": "town-props-v1",
+  "box": [
+   1338,
+   466,
+   1532,
+   708
+  ],
+  "foot": 0.12,
+  "erase": [
+   [
+    0,
+    0,
+    45,
+    60
+   ],
+   [
+    150,
+    0,
+    194,
+    22
+   ]
+  ],
+  "fw": 0.8
+ },
+ {
+  "id": "tea_shop",
+  "sheet": "town-props-v1",
+  "box": [
+   1548,
+   612,
+   2000,
+   847
+  ],
+  "foot": 0.12,
+  "fw": 0.9
+ },
+ {
+  "id": "dock_sign",
+  "sheet": "town-props-v1",
+  "box": [
+   1572,
+   893,
+   1738,
+   952
+  ],
+  "foot": 0.3
+ },
+ {
+  "id": "boat_1",
+  "sheet": "town-props-v1",
+  "box": [
+   1133,
+   893,
+   1262,
+   962
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "boat_2",
+  "sheet": "town-props-v1",
+  "box": [
+   1302,
+   888,
+   1432,
+   972
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "boat_3",
+  "sheet": "town-props-v1",
+  "box": [
+   1178,
+   953,
+   1302,
+   1012
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "boat_4",
+  "sheet": "town-props-v1",
+  "box": [
+   1418,
+   928,
+   1582,
+   1062
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "boat_5",
+  "sheet": "town-props-v1",
+  "box": [
+   1598,
+   948,
+   1702,
+   1012
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "boat_6",
+  "sheet": "town-props-v1",
+  "box": [
+   1623,
+   1008,
+   1702,
+   1052
+  ],
+  "foot": 0.5
+ }
+]

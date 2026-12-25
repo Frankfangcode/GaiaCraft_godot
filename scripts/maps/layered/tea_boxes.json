@@ -1,0 +1,316 @@
+[
+ {
+  "id": "lookout_deck",
+  "sheet": "tea-props-v2",
+  "box": [
+   752,
+   102,
+   978,
+   248
+  ],
+  "foot": 0.55,
+  "fw": 0.95
+ },
+ {
+  "id": "tree_top",
+  "sheet": "tea-props-v2",
+  "box": [
+   583,
+   152,
+   702,
+   302
+  ],
+  "foot": 0.14,
+  "fw": 0.4,
+  "erase": [
+   [
+    0,
+    0,
+    22,
+    150
+   ],
+   [
+    60,
+    0,
+    119,
+    22
+   ]
+  ]
+ },
+ {
+  "id": "rocks_top_a",
+  "sheet": "tea-props-v2",
+  "box": [
+   555,
+   283,
+   602,
+   322
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "rocks_top_b",
+  "sheet": "tea-props-v2",
+  "box": [
+   603,
+   300,
+   652,
+   342
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "rock_top_c",
+  "sheet": "tea-props-v2",
+  "box": [
+   718,
+   312,
+   792,
+   368
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "farmstead",
+  "sheet": "tea-props-v2",
+  "box": [
+   852,
+   248,
+   1342,
+   752
+  ],
+  "foot": 0.72,
+  "fw": 0.88
+ },
+ {
+  "id": "shrine",
+  "sheet": "tea-props-v2",
+  "box": [
+   784,
+   512,
+   878,
+   618
+  ],
+  "foot": 0.3,
+  "fw": 0.8
+ },
+ {
+  "id": "palms_left",
+  "sheet": "tea-props-v2",
+  "box": [
+   583,
+   368,
+   702,
+   652
+  ],
+  "foot": 0.12,
+  "fw": 0.35,
+  "erase": [
+   [
+    68,
+    95,
+    119,
+    195
+   ],
+   [
+    0,
+    180,
+    30,
+    284
+   ],
+   [
+    0,
+    0,
+    38,
+    100
+   ]
+  ]
+ },
+ {
+  "id": "signpost_mid",
+  "sheet": "tea-props-v2",
+  "box": [
+   648,
+   628,
+   742,
+   722
+  ],
+  "foot": 0.25,
+  "fw": 0.4
+ },
+ {
+  "id": "bench_mid",
+  "sheet": "tea-props-v2",
+  "box": [
+   708,
+   708,
+   792,
+   762
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "trees_right_a",
+  "sheet": "tea-props-v2",
+  "box": [
+   1058,
+   296,
+   1250,
+   425
+  ],
+  "foot": 0.14,
+  "fw": 0.9,
+  "erase": [
+   [
+    0,
+    104,
+    192,
+    129
+   ]
+  ]
+ },
+ {
+  "id": "trees_right_b",
+  "sheet": "tea-props-v2",
+  "box": [
+   1268,
+   395,
+   1400,
+   548
+  ],
+  "foot": 0.14,
+  "fw": 0.9,
+  "erase": [
+   [
+    0,
+    60,
+    25,
+    153
+   ]
+  ]
+ },
+ {
+  "id": "rock_mid",
+  "sheet": "tea-props-v2",
+  "box": [
+   1058,
+   786,
+   1102,
+   818
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "palms_bottom",
+  "sheet": "tea-props-v2",
+  "box": [
+   738,
+   818,
+   902,
+   1062
+  ],
+  "foot": 0.12,
+  "fw": 0.4,
+  "erase": [
+   [
+    0,
+    0,
+    70,
+    130
+   ],
+   [
+    0,
+    150,
+    60,
+    244
+   ]
+  ]
+ },
+ {
+  "id": "trees_bottom",
+  "sheet": "tea-props-v2",
+  "box": [
+   1042,
+   848,
+   1238,
+   1002
+  ],
+  "foot": 0.14,
+  "fw": 0.9,
+  "erase": [
+   [
+    0,
+    95,
+    70,
+    154
+   ],
+   [
+    0,
+    0,
+    90,
+    30
+   ]
+  ]
+ },
+ {
+  "id": "rocks_bottom",
+  "sheet": "tea-props-v2",
+  "box": [
+   698,
+   978,
+   792,
+   1062
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "signpost_bottom",
+  "sheet": "tea-props-v2",
+  "box": [
+   1038,
+   958,
+   1112,
+   1052
+  ],
+  "foot": 0.25,
+  "fw": 0.4
+ },
+ {
+  "id": "bench_bottom",
+  "sheet": "tea-props-v2",
+  "box": [
+   1118,
+   1028,
+   1202,
+   1078
+  ],
+  "foot": 0.5
+ },
+ {
+  "id": "bush_bottom",
+  "sheet": "tea-props-v2",
+  "box": [
+   1212,
+   1008,
+   1268,
+   1058
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ },
+ {
+  "id": "rock_bottom_r",
+  "sheet": "tea-props-v2",
+  "box": [
+   1212,
+   1068,
+   1252,
+   1098
+  ],
+  "foot": 0.5,
+  "nocollide": true
+ }
+]
