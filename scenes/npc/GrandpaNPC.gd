@@ -130,14 +130,14 @@ func _patrol() -> void:
 				await DialogueManager.say("阿公：阿公早上遠遠看，是一叢開了、一叢還是花苞。同一條溪邊的花，也不一定同時開。")
 			await DialogueManager.say("阿公：你知道嗎？烏來杜鵑本來就長在北勢溪邊。水庫蓋好、水淹上來，它的老家和阿公的老家一起沉到水底，有一陣子野外一株都找不到。")
 			await DialogueManager.say("阿公：現在這些，是大家一株一株種回來的。所以每年春天去看它開了沒，是巡守隊的功課。")
-			await DialogueManager.say("阿公：第四件事比較辛苦。八卦茶園的小路上，有人偷放「捕獸籠」抓食蛇龜。你去把籠子拆掉，茶園口的巡守隊員會告訴你在哪。")
+			await DialogueManager.say("阿公：第四件事比較辛苦。從學校旁邊的石階上去是茶山步道，那裡有人偷放「捕獸籠」抓食蛇龜。你去把籠子拆掉，步道口的巡守隊員會告訴你在哪。")
 			QuestManager.stage = 4
-			QuestManager.set_quest(4, "拆除捕獸籠", "到八卦茶園的小路找出 2 個捕獸籠（%d/2）並拆除" % QuestManager.count("traps_removed"))
+			QuestManager.set_quest(4, "拆除捕獸籠", "到學校旁邊的茶山步道找出 2 個捕獸籠（%d/2）並拆除" % QuestManager.count("traps_removed"))
 			if QuestManager.count("traps_removed") >= 2:
 				QuestManager.set_objective("籠子已經拆掉了，回報阿公")
 		4:
 			if QuestManager.count("traps_removed") < 2:
-				await DialogueManager.say("阿公：籠子還沒拆完（%d/2）。去八卦茶園，問問茶園口的巡守隊員。" % QuestManager.count("traps_removed"))
+				await DialogueManager.say("阿公：籠子還沒拆完（%d/2）。去學校旁邊的茶山步道，問問步道口的巡守隊員。" % QuestManager.count("traps_removed"))
 				return
 			await DialogueManager.say("阿公：兩個都拆了？好。\n這種事做一次沒用，要一直做。巡守隊這幾年就是這樣守下來的。")
 			await DialogueManager.say("阿公：最後一件事，去學校前面的棧橋，看盡頭的「水位計」，記下今天水庫的水位，順便看看水位高低會有什麼不一樣。\n這也是每天要記的。")

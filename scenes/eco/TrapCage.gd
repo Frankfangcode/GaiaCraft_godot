@@ -19,5 +19,5 @@ func interact() -> void:
 		if n >= 2:
 			QuestManager.set_objective("兩個籠子都拆了。回去跟阿公回報")
 		else:
-			QuestManager.set_objective("茶園的小路上還有捕獸籠（%d/2），找出來拆掉" % n)
+			QuestManager.set_objective("茶山步道上還有捕獸籠（%d/2），找出來拆掉" % n)
 	queue_free()

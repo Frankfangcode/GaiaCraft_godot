@@ -6,7 +6,7 @@ const KEY := "yongan.adventure.v1"
 const TOWN := "res://scenes/main/TownMapScene.tscn"
 const WATER := "res://scenes/main/WatermapScene.tscn"
 ## 大地圖重做過就換一個代號：舊存檔的進度照舊，只有人回到出生點，才不會卡進新的牆裡
-const MAP_REV := "yongan-geo-v2"
+const MAP_REV := "yongan-geo-v3"
 const TOWN_SPAWN := Vector2(4928, 2944)      # 直潭；要和 worldgen 的 spawn 一樣（finale_test 會檢查）
 var session_active := false
 var snapshot := {}

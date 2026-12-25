@@ -264,6 +264,67 @@ def paint_tea(rgb, tea_tiles, pitch=17.0):
     return out
 
 
+def paint_terraces(rgb, tiles, center, pitch=30.0):
+    """茶梯田：一層一層沿著山腰彎的石頭駁坎，每一層上面一排茶樹。center＝山頂（格）。"""
+    import contourpy
+    import ground as G
+    m = P.smooth_mask(tiles, sigma=4.0, wobble=0.08, seed=190)
+    G.paint_region(rgb, P.ragged(m, 191, 0.5), TEA_SOIL, 192, speck=0.07, tone_scale=30)
+    yy, xx = np.mgrid[0:PH, 0:PW].astype(np.float32)
+    cx, cy = (center[0] + .5) * T, (center[1] + .5) * T
+    f = np.hypot((xx - cx) * 0.62, yy - cy) + (P.noise(PH, PW, 80, 193, 1) - 0.5) * 14.0
+    ys, xs = np.nonzero(m)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    cg = contourpy.contour_generator(z=f[y0:y1, x0:x1])
+    r = np.random.default_rng(195)
+    puffs = _puffs(seed=13)
+    items = []
+    hi = float(f[m].max())
+    lv = float(f[m].min()) + 9.0
+    while lv < hi:
+        for kind, off in (('tea', 0.0), ('wall', pitch * 0.62)):
+            for line in cg.lines(lv + off):
+                seg = np.hypot(*(line[1:] - line[:-1]).T)
+                s = np.concatenate([[0], np.cumsum(seg)])
+                step = 7.4 if kind == 'tea' else 1.0
+                for q in np.arange(0, s[-1], step):
+                    px_, py_ = np.interp(q, s, line[:, 0]) + x0, np.interp(q, s, line[:, 1]) + y0
+                    X, Y = int(px_), int(py_)
+                    if 10 <= X < PW - 10 and 12 <= Y < PH - 10 and m[Y, X] and (kind == 'wall' or (m[Y, max(0, X - 7)] and m[Y, min(PW - 1, X + 7)])):
+                        items.append((Y, X, kind, q))
+        lv += pitch
+    out = np.zeros((PH, PW), bool)
+    items.sort(key=lambda a: (a[0] + (0 if a[2] == 'wall' else 4), a[1]))
+    for (Y, X, kind, q) in items:
+        if kind == 'wall':
+            for k in range(8):
+                course = k // 4
+                e = (q + course * 4) % 8.0
+                v = 0 if (k % 4 == 0 or e < 1.0) else (3 if k % 4 == 3 else 2)
+                c = STONES[v] * (0.92 + 0.12 * ((int((q + course * 4) // 8) * 5 + course * 3) % 4) / 3.0) * np.asarray((1.04, 1.0, 0.92), np.float32)
+                rgb[Y - k, X:X + 2] = c
+            rgb[Y - 8, X:X + 2] = (96, 152, 80)
+            rgb[Y + 1, X:X + 2] = rgb[Y + 1, X:X + 2] * 0.72
+        else:
+            body, col = puffs[int(r.integers(0, len(puffs)))]
+            a, b = X - 9, Y - 11 + int(r.integers(-1, 2))
+            rgb[b + 14:b + 20, a + 4:a + 17] *= 0.93
+            rgb[b:b + 18, a:a + 18][body] = col[body]
+            out[b:b + 18, a:a + 18] |= body
+    return out
+
+
+def stone_steps(rgb, tx, ty0, ty1, width=2.2):
+    """直的石階（tx 中心，ty0–ty1 格）"""
+    a, b = int((tx + .5 - width / 2) * T), int((tx + .5 + width / 2) * T)
+    y0, y1 = int(ty0 * T), int(ty1 * T)
+    rgb[y0 - 2:y1 + 2, a - 3:b + 3] = (96, 86, 78)
+    for y in range(y0, y1, 6):
+        rgb[y:y + 6, a:b] = (176, 168, 152)
+        rgb[y, a:b] = (214, 206, 190)
+        rgb[min(y1, y + 5), a:b] = (122, 112, 102)
+
+
 # ---------------------------------------------------------------- 山的光影
 def shade_field():
     s = zoom(L.SHADE.astype(np.float32), T, order=1, mode='nearest', grid_mode=True)[:PH, :PW]

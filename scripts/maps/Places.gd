@@ -6,6 +6,8 @@ const LIST := [
 	{"id": "zhitan", "name": "直潭", "sub": "湖邊的聚落", "label": true},
 	{"id": "school", "name": "永安國小", "sub": "舊校舍", "label": true},
 	{"id": "lost_village", "name": "失落的村莊", "sub": "直潭河岸", "label": true},
+	{"id": "tea_hill", "name": "茶山", "sub": "茶梯田與老厝", "label": true},
+	{"id": "tea_shop", "name": "千山茶莊", "sub": "直潭", "label": false},
 	{"id": "pier", "name": "直潭棧橋", "sub": "水位計", "label": false},
 	{"id": "orange", "name": "橘子園", "sub": "直潭", "label": false},
 	{"id": "tea_factory", "name": "老茶廠", "sub": "直潭巷", "label": true},

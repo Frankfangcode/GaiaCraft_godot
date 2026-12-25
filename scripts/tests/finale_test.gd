@@ -169,7 +169,7 @@ func run() -> void:
 		check(book._body.get_child_count() >= 1, "handbook tab builds: " + tab)
 		if _english:
 			_no_chinese(book._root, "handbook/" + tab)
-	check(book._minimap() != null and book._minimap().get_width() == 222 * 3, "handbook map picture covers the whole map")
+	check(book._minimap() != null and book._minimap().get_width() == 228 * 3, "handbook map picture covers the whole map")
 	# 地名：照真實位置、每個都站得上去、走過才能直接過去
 	var places = load("res://scripts/maps/Places.gd")
 	var here := {}
@@ -179,7 +179,13 @@ func run() -> void:
 	check(here.shuidiliao.y < here.zhitan.y and here.shuidiliao.x > here.zhitan.x, "Shuidiliao is up on the highway, north-east of Zhitan")
 	check(here.bagua.x < here.tutan.x and here.tutan.x < here.zhitan.x, "west to east: tea garden, Tutan, Zhitan")
 	check(here.entrance.y < here.tushitou.y and here.tushitou.y < here.qiandao.y and here.qiandao.y < here.bagua.y, "Tutan Road runs downhill past both lookouts")
-	check(here.school.y < here.lost_village.y and absf(here.school.x - here.lost_village.x) < 320.0, "the school sits right above the lost village")
+	# 直潭照原本手繪地圖的相對位置：學校在牆的左上、茶山在學校右上、茶莊在牆的右邊、水塔在牆的左邊
+	var things := scene.get_node("MapLayered/Props")
+	var wall: Vector2 = things.get_node("lost_village_wall").position
+	check(here.school.y < wall.y and here.school.x < wall.x, "the school is up and left of the lost village wall")
+	check(here.tea_hill.y < here.school.y and here.tea_hill.x > here.school.x, "the tea hill is up and right of the school")
+	check(things.get_node("tea_farmstead").position.y < here.school.y and scene.get_node("TeaGrandma").position.distance_to(things.get_node("tea_farmstead").position) < 320.0, "the farmhouse and the tea grandma are on the tea hill")
+	check(things.get_node("town_tea_shop").position.x > wall.x and things.get_node("tower_hut").position.x < wall.x, "tea shop right of the wall, water tower left")
 	check(not places.visited("bagua"), "unvisited place")
 	qm.set_flag("been_bagua")
 	await root.get_node("SceneChanger").travel(player, here.bagua)

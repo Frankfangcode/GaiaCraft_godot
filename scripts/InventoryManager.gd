@@ -27,7 +27,7 @@ var item_data := {
 	},
 	"Trap_Cage": {
 		"name": "拆下來的捕獸籠",
-		"description": "在八卦茶園的小路上拆掉的籠子。有人偷放來抓食蛇龜的。",
+		"description": "在茶山步道拆掉的籠子。有人偷放來抓食蛇龜的。",
 		"icon": "res://assets/items/trap_cage.png",
 	},
 	"Patrol_Badge": {

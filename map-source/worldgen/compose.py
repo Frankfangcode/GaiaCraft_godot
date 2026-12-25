@@ -164,8 +164,10 @@ def painted(fn):
 import terrain as TR
 import signs as SG
 
-tea_field = L.tea
-HEDGE_PX = painted(lambda rgb: TR.paint_tea(rgb, tea_field))
+tea_field = L.tea | L.terrace
+painted(lambda rgb: TR.paint_tea(rgb, L.tea))
+painted(lambda rgb: TR.paint_terraces(rgb, L.terrace, L.TERRACE_CENTER))
+painted(lambda rgb: [TR.stone_steps(rgb, *a) for a in ((196.4, 94.4, 97.6), (196.4, 89.2, 91.6), (182.2, 97.0, 98.0), (183.2, 100.6, 102.4))])
 WD.block |= tea_field
 WD.reserved |= binary_dilation(tea_field, iterations=1)
 
@@ -290,40 +292,64 @@ anchor('grandpa', 157, 87)
 anchor('spawn', 154, 92)          # 不要離「失落的村莊」觀景點太近，不然一開始鏡頭就飛走了
 anchor('coco', 158, 92)
 sign('zhitan', '直潭', 147, 92, 'blue', 'sign_zhitan')
-WD.put('old_signpost', 170, 94, foot=(1, 1), wtex=OLD + 'town_signpost.png', hires=True)
 anchor('food_cart', 151, 93)
-WD.put('old_dock_sign', 163.5, 97, foot=(4, 1), wtex=OLD + 'town_dock_sign.png', tag='reservoir_sign')
-# 直潭由上往下（對照地圖）：馬路 → 永安國小 → 千山茶莊、失落的村莊 → 湖邊
-WD.put('old_school', 187.5, 94, foot=(23, 3), kind='house', fade=True, wtex=OLD + 'town_school_banyan.png', tag='school')
-WD.put('School_Basketball_Net_1', 200, 97, foot=(2, 1), fade=True)
-WD.put('School_Flag_1', 182.5, 95, foot=(1, 1), fade=True)
-WD.put(TL.CUSTOM + 'SchoolBell.png', 179.5, 96, foot=(1, 1), fade=True, tag='school_bell',
+# ---- 直潭：照原本那張手繪地圖（assets/maps/TownMap.jpeg）的相對位置，1 格對 1 格放
+#      學校在左上、門口石階接馬路；水塔和藍屋頂小屋在牆的左邊；老房子、攤位、水井在牆的正後方；茶莊在牆的右邊，上面一小片茶園
+WD.put('old_school', 180.5, 93, foot=(23, 3), kind='house', fade=True, wtex=OLD + 'town_school_banyan.png', tag='school')
+WD.put('School_Basketball_Net_1', 191.5, 96, foot=(2, 1), fade=True)
+WD.put('School_Flag_1', 186.5, 94, foot=(1, 1), fade=True)
+WD.put(TL.CUSTOM + 'SchoolBell.png', 177, 95, foot=(1, 1), fade=True, tag='school_bell',
        im=pix(img(TL.CUSTOM + 'SchoolBell.png'), 40, (22, 36)),
        info=story('school_bell'), script='res://scripts/story/SchoolBell.gd', vars=dict(stamp_id='school_bell'))
-anchor('school_sign', 186, 98)
-anchor('student_id', 195, 97)
-WD.put('old_tea_shop', 177, 105, foot=(11, 3), kind='house', fade=True, wtex=OLD + 'town_tea_shop.png',
+anchor('school_sign', 184, 96)
+anchor('student_id', 189, 95)
+for x in (171.5, 174, 176.5, 179, 186, 188.5, 191):
+    WD.put('Garden_Bush_%d' % (9 + int(x) % 7), x, 97, foot=(1, 1), kind='bush', reserve=0, sway=0.3)
+WD.put('old_signpost', 194, 96, foot=(1, 1), wtex=OLD + 'town_signpost.png', hires=True)
+# 牆與牆後面的村子
+WD.put('old_lost_village_wall', 194.8, 108, foot=(21, 3), wtex=OLD + 'lost_village_wall.png', tag='lost_village_wall', hires=True)
+for i, x in enumerate(range(185, 206, 2)):
+    WD.put('City_Props_Flower_Bush_%d' % (1 + i % 6), x + 0.4, 105, foot=(0, 0), block=False, reserve=0, shadow=False)
+WD.put('old_house_a', 187.4, 104, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_a.png', light=WIN)
+WD.put('old_house_b', 190.6, 103, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_b.png')
+WD.put('old_stall_red', 193.6, 102, foot=(2, 1), wtex=OLD + 'town_stall_red.png')
+WD.put('old_stall_blue', 196.6, 102, foot=(2, 1), wtex=OLD + 'town_stall_blue.png')
+WD.put('old_well', 195, 104, foot=(2, 1), wtex=OLD + 'town_well.png')
+WD.put('old_house_c', 199.6, 103, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_c.png', light=WIN)
+WD.put('old_house_d', 203.2, 104, foot=(5, 2), kind='house', fade=True, wtex=OLD + 'town_house_d.png', light=WIN)
+# 水塔和藍屋頂小屋
+WD.put('old_tower_hut', 179, 107, foot=(5, 2), kind='house', fade=True, wtex=OLD + 'town_tower_hut.png', tag='tower_hut')
+# 茶莊、翡翠水庫的牌子
+WD.put('old_tea_shop', 212.2, 107, foot=(11, 3), kind='house', fade=True, wtex=OLD + 'town_tea_shop.png',
        info=info('town_tea_shop'), tag='tea_shop', light=dict(at=(0, -24), r=72, color='warm', kind='window'))
-# 「失落村莊美景」的牆，牆後面是一排老房子
-WD.put('old_lost_village_wall', 194.5, 106, foot=(21, 3), wtex=OLD + 'lost_village_wall.png', tag='lost_village_wall', hires=True)
-for i, x in enumerate(range(185, 205, 2)):
-    WD.put('City_Props_Flower_Bush_%d' % (1 + i % 6), x + 0.5, 103, foot=(0, 0), block=False, reserve=0, shadow=False)
-WD.put('old_house_a', 187, 102, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_a.png', light=WIN)
-WD.put('old_house_b', 191.5, 102, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_b.png')
-WD.put('old_house_d', 197.5, 102, foot=(5, 2), kind='house', fade=True, wtex=OLD + 'town_house_d.png', light=WIN)
-WD.put('old_house_c', 203, 102, foot=(3, 2), kind='house', fade=True, wtex=OLD + 'town_house_c.png', light=WIN)
-# 東邊的人家、活動中心、菜園、橘子園
-WD.put('24_Additional_Houses_Post_Apocalyptic_House_1', 207, 92, foot=(13, 5), kind='house', fade=True, light=WIN)
-WD.put('City_Props_Hanging_Clothes_1', 206, 95, foot=(4, 1))
-WD.put('Farmer_House_2', 212, 106, foot=(10, 4), kind='house', fade=True, tag='community_hall',
+WD.put('old_dock_sign', 209.5, 109, foot=(4, 1), wtex=OLD + 'town_dock_sign.png', tag='reservoir_sign')
+# ---- 茶山（學校右上方）：茶梯田夾著茶農老厝，最上面是觀景木棧台
+WD.put('old_farmstead', 207, 85, foot=(12, 5), kind='house', fade=True, wtex=OLD + 'tea_farmstead.png',
+       info=info('tea_farmstead'), tag='farmstead', script=STORY, vars=dict(stamp_id='farmstead'),
+       light=dict(at=(10, -30), r=56, color='warm', kind='window'))
+WD.put('old_lookout_deck', 198.4, 70, foot=(5, 2), wtex=OLD + 'tea_lookout_deck.png', info=info('tea_lookout_deck'), tag='telescope')
+WD.put('stone_tudigong', 200.5, 83, foot=(1, 1), tag='tudigong_hill', im=PA.stone_tudigong(1),
+       info=story('tudigong_hill'), script=STORY, vars=dict(stamp_id='tudigong_hill'),
+       light=dict(at=(0, -8), r=30, color='red', kind='tudigong'))
+WD.put('old_tea_signpost', 195.4, 85, foot=(1, 1), wtex=OLD + 'tea_signpost_mid.png', hires=True)
+WD.put('tea_plant', 199, 88, foot=(1, 1), tag='plant_tea', im=PA.tea_plant(),
+       info=story('plant_tea'), script=STORY, vars=dict(stamp_id='plant_tea'))
+anchor('tea_grandma', 202, 86)
+anchor('tea_info', 202, 88)
+anchor('patrol', 198, 96)
+anchor('trap1', 190, 76)
+anchor('trap2', 207, 70)
+# ---- 牆前面的草地：活動中心、菜園、橘子園；東邊湖岸的紅磚廢墟、公告牌、大樹
+WD.put('Farmer_House_2', 209, 118, foot=(10, 4), kind='house', fade=True, tag='community_hall',
        light=dict(at=(18, -20), r=52, color='warm', kind='window'))
-WD.put('Camping_Wood_Board_2', 206.5, 107, foot=(2, 1), tag='hall_board')
-anchor('chairperson', 212, 108)
-WD.put('Garden_Bush_Potted_5', 217.5, 107, foot=(1, 1))
-WD.put('old_well', 203, 95, foot=(2, 1), wtex=OLD + 'town_well.png')
+WD.put('Camping_Wood_Board_2', 203.2, 119, foot=(2, 1), tag='hall_board')
+anchor('chairperson', 209, 120)
+WD.put('old_ruin', 208, 130, foot=(6, 3), kind='house', fade=True, wtex=OLD + 'lake_obj_05.png', info=info('lake_obj_05'), tag='ruin')
+WD.put('old_bulletin', 203, 127, foot=(2, 1), wtex=OLD + 'lake_obj_12.png', info=info('lake_obj_12'), tag='bulletin', hires=True)
+WD.put('Tree_Oak_Green_Huge', 214.5, 125, foot=(2, 1), kind='tree', fade=True, sway=0.7)
 
 CROPS = ['Crop_Cabbage_Ripe', 'Crop_Cauliflower_Ripe', 'Crop_Chili_Pepper_Ripe', 'Crop_Grain_Ripe', 'Crop_Cabbage_Stage_1']
-fields = [(185, 111, 192, 114, 0), (62, 107, 71, 109, 1)]
+fields = [(187, 112, 193, 115, 0), (62, 107, 71, 109, 1)]
 for (x0, y0, x1, y1, ci) in fields:
     m = L.rect(x0, y0, x1, y1)
     G.autotile(can, m, G.B_SOIL)
@@ -333,20 +359,16 @@ for (x0, y0, x1, y1, ci) in fields:
     WD.block[y0:y1 + 1, x0:x1 + 1] = True
     WD.reserved[y0 - 1:y1 + 2, x0 - 1:x1 + 2] = True
 DR = ImageDraw.Draw(can)
-WD.put('Scarecrow', 190, 113, foot=(1, 1))
-WD.put('Garden_Big_Wood_Cart_Full_1', 184, 112, foot=(2, 1))
+WD.put('Scarecrow', 190, 114, foot=(1, 1))
 # 橘子園（叔叔說：先是米，後來有人種起橘子，再後來茶葉才進來）
-for gy in (114, 118, 122):
-    for gx in (199.5, 203.5, 207.5):
-        if gx < 214 - (gy - 114) * 0.2:
-            WD.put(ORANGE[int(R.integers(0, len(ORANGE)))], gx + R.random(), gy, foot=(1, 1), kind='tree', fade=True, reserve=0, sway=0.5)
-WD.reserved[111:124, 198:211] = True
-WD.put('Camping_Sign_2', 197.5, 113, foot=(1, 1), tag='orange_sign',
+for gy in (115, 119, 123):
+    for gx in (196.6, 200.2):
+        WD.put(ORANGE[int(R.integers(0, len(ORANGE)))], gx + R.random() * 0.6, gy, foot=(1, 1), kind='tree', fade=True, reserve=0, sway=0.5)
+WD.reserved[112:125, 195:203] = True
+WD.put('Camping_Sign_2', 196.4, 112, foot=(1, 1), tag='orange_sign',
        info=story('orange_grove'), script=STORY, vars=dict(stamp_id='orange_grove'))
-WD.put('Crate_Brown_Oranges', 198.5, 111, foot=(1, 1))
-WD.put('Crate_Dark_Brown_Oranges', 199.6, 111, foot=(1, 1), dx=2)
-for gx in (212.5, 215):
-    WD.put(BANANA[int(R.integers(0, 2))], gx, 120, foot=(1, 1), kind='tree', fade=True, reserve=0, sway=0.8)
+WD.put('Crate_Brown_Oranges', 198, 112, foot=(1, 1))
+WD.put('Crate_Dark_Brown_Oranges', 199.1, 112, foot=(1, 1), dx=2)
 
 # ---- 直潭的河岸：失落的村莊、棧橋、水位計
 STELE_PATH = TL.os.path.join(TL.HERE, 'oldprops', 'lost_village_stele.png')
@@ -362,7 +384,7 @@ anchor('sunken_view', 188, 118)
 WD.reserved[116:123, 186:191] = True          # 石階上不要撒石頭
 WD.anchors['sunken_focus'] = SUNK_FOCUS
 WD.anchors['turtle_focus'] = L.TURTLE_FOCUS
-for i, (tx, ty) in enumerate([(156, 94), (169, 95), (179, 112), (193, 123), (198, 128)]):
+for i, (tx, ty) in enumerate([(156, 94), (168, 103), (181, 112), (192, 122), (198, 128)]):
     anchor('turtle%d' % (i + 1), int(round(tx)), int(round(ty)))
 anchor('gauge', L.PIER_X1 + 1, L.PIER_Y1 - 1)
 anchor('captain', L.PIER_X0 - 1, L.PIER_Y1 - 1)
@@ -406,7 +428,7 @@ WD.put(TL.CUSTOM + 'Telescope.png', 79, 66, foot=(1, 1), fade=True, tag='spyglas
 WD.put('City_Props_Bench_1', 77, 69, foot=(2, 1))
 sign('tushitou', '土虱頭觀景臺', 77, 64, 'wood')
 # ============================================================ 千島湖觀景臺：木棧台、三塊年代石碑（要照時間順序摸）
-WD.put('old_lookout_deck', 56, 99, foot=(5, 2), wtex=OLD + 'tea_lookout_deck.png', info=info('tea_lookout_deck'), tag='telescope')
+WD.put('old_lookout_deck', 56, 99, foot=(5, 2), wtex=OLD + 'tea_lookout_deck.png')
 anchor('lookout', 60, 101)
 for i, yr in enumerate((1979, 1987, 1998)):
     WD.put(TL.CUSTOM + 'StoneStele.png', 59.6 + i * 1.9, 96 if i == 1 else 97, foot=(1, 1), tag='stele_%d' % yr,
@@ -419,33 +441,20 @@ WD.put('Farmer_House_1', 81.5, 112, foot=(8, 4), kind='house', fade=True, light=
 WD.put('old_stall_blue', 79, 116, foot=(2, 1), wtex=OLD + 'town_stall_blue.png')
 sign('tutan', '塗潭', 78.8, 119, 'blue')
 # ============================================================ 八卦茶園
-WD.put('old_farmstead', 50.5, 120, foot=(12, 5), kind='house', fade=True, wtex=OLD + 'tea_farmstead.png',
-       info=info('tea_farmstead'), tag='farmstead', script=STORY, vars=dict(stamp_id='farmstead'),
-       light=dict(at=(10, -30), r=56, color='warm', kind='window'))
+WD.put('Farmer_House_1', 50.5, 119, foot=(8, 4), kind='house', fade=True, light=dict(at=(-14, -18), r=44, color='warm', kind='window'))
+WD.put('City_Props_Hanging_Clothes_1', 56.5, 119, foot=(4, 1))
 sign('bagua', '八卦茶園', 60, 121, 'wood', 'sign_bagua')
-anchor('tea_grandma', 47, 121)
-anchor('tea_info', 54, 121)
-anchor('patrol', 43, 127)
-anchor('trap1', 43, 136)
-anchor('trap2', 25, 124)
-WD.put('stone_tudigong', 46, 104, foot=(1, 1), tag='tudigong_hill', im=PA.stone_tudigong(1),
-       info=story('tudigong_hill'), script=STORY, vars=dict(stamp_id='tudigong_hill'),
-       light=dict(at=(0, -8), r=30, color='red', kind='tudigong'))
-WD.put('Tree_Oak_Green_Big', 48.5, 103, foot=(1, 1), kind='tree', fade=True, sway=0.6)
-WD.put('tea_plant', 57.5, 121, foot=(1, 1), tag='plant_tea', im=PA.tea_plant(),
-       info=story('plant_tea'), script=STORY, vars=dict(stamp_id='plant_tea'))
+WD.put('City_Props_Bench_1', 46.6, 104, foot=(2, 1))
 sign('eyu', '鱷魚島', 21.5, 132, 'wood', 'sign_eyu')
 WD.put('City_Props_Bench_1', 24.5, 134, foot=(2, 1))
 # ============================================================ 塗潭：福德宮、紅磚廢墟
 WD.put(TL.CUSTOM + 'LandGodShrine.png', 103, 110, foot=(3, 2), fade=True, info=story('temple_tutan'), tag='temple_tutan',
        im=pix(img(TL.CUSTOM + 'LandGodShrine.png').transpose(Image.FLIP_LEFT_RIGHT), 48, (56, 77)), light=dict(at=(0, -20), r=52, color='red', kind='shrine'))
-WD.put('old_ruin', 96.5, 113, foot=(6, 3), kind='house', fade=True, wtex=OLD + 'lake_obj_05.png', info=info('lake_obj_05'), tag='ruin')
 # ============================================================ 勝安宮
 WD.put(TL.CUSTOM + 'LandGodShrine.png', 115, 86, foot=(5, 3), fade=True, info=story('temple_shengan'), tag='temple_shengan', kind='house',
        im=pix(img(TL.CUSTOM + 'LandGodShrine.png'), 56, (92, 126)), light=dict(at=(0, -34), r=70, color='red', kind='shrine'))
 # ============================================================ 永安景觀步道
 sign('trail_n', '永安景觀步道', 104, 129, 'wood', 'sign_trail_n')
-WD.put('old_bulletin', 96.5, 128, foot=(2, 1), wtex=OLD + 'lake_obj_12.png', info=info('lake_obj_12'), tag='bulletin', hires=True)
 anchor('azalea1', 101, 133)
 anchor('azalea2', 102, 140)
 anchor('azalea3', 109, 149)
@@ -540,7 +549,7 @@ for i in R.choice(len(ys), size=12, replace=False):
 WD.anchors['sunken_rect'] = SUNK_BOX   # art px
 
 # 地名 → 走得到的一格（名字和說明在 scripts/maps/Places.gd）。小地圖、左上角地名、直接過去都用這份
-PLACE_AT = dict(zhitan=(156, 91), school=(188, 98), lost_village=(194, 108), pier=(174, 113), orange=(196, 113), tea_factory=(175, 76),
+PLACE_AT = dict(zhitan=(156, 91), school=(183, 96), lost_village=(195, 111), tea_hill=(199, 86), tea_shop=(214, 110), pier=(174, 113), orange=(194, 113), tea_factory=(175, 76),
                 ganjiao=(145, 67), shuidiliao=(211, 17), old_trail=(211, 9), entrance=(97, 34), tushitou=(76, 67), qiandao=(60, 101),
                 fork=(75, 110), bagua=(52, 122), crocodile=(23, 134), tutan=(103, 112), shengan=(115, 88), trail_north=(100, 129), trail_south=(130, 160),
                 rd_highway_w=(120, 18), rd_highway_e=(180, 4), rd_tutan=(65, 50), rd_zhitan=(172, 53), rd_lake=(132, 84))
