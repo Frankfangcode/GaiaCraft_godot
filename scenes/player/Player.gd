@@ -132,6 +132,10 @@ func _physics_process(_delta: float) -> void:
 	tween.tween_callback(_on_move_finished)
 
 func can_step_from(from: Vector2, direction: Vector2) -> bool:
+	var camera := get_node_or_null("Camera2D") as Camera2D
+	var target := from + direction * TILE_SIZE
+	if camera and (target.x < camera.limit_left + 8 or target.x > camera.limit_right - 8 or target.y < camera.limit_top + 8 or target.y > camera.limit_bottom - 8):
+		return false
 	var transform := global_transform
 	transform.origin = from
 	if test_move(transform, direction * TILE_SIZE):

@@ -305,7 +305,7 @@ func _refresh_task_ui() -> void:
 	var active: bool = SaveGame.session_active and bool(QuestManager.flag("coco_rescued")) and str(QuestManager.flag("qr_task_station", "")) == STATION and not InventoryManager.has_item(ITEM)
 	# 參賽版：看板掃描是到永安現場的延伸探索，只在嚮導帶到這一步時顯示，不搶主線
 	active = active and str(AdventureGuide.info.get("title", "")) == "尋找食蛇龜看板"
-	_task_panel.visible = active and scene != null and scene.get_node_or_null("Player") != null and not DialogueManager.is_active and not InventoryUI.is_open
+	_task_panel.visible = active and scene != null and scene.get_node_or_null("Player") != null and not DialogueManager.is_active and not InventoryUI.is_open and not Finale.playing
 	_layout_task_panel()
 
 func _layout_task_panel() -> void:

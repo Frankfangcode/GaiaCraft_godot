@@ -147,6 +147,16 @@ func get_bottom_reserved_height() -> float:
 	return maxf(dpad_h, btn_h) + 8.0
 
 
+## 橫式畫面很矮：對話時操作區讓位，點對話框或選項就好
+func yields_to_dialogue() -> bool:
+	var s := get_viewport().get_visible_rect().size
+	return enabled and s.x > s.y
+
+
+func _yielding() -> bool:
+	return DialogueManager.is_active and yields_to_dialogue()
+
+
 func set_enabled(value: bool) -> void:
 	if enabled == value:
 		return
@@ -198,6 +208,8 @@ func _handle_press(index: int, pos: Vector2, pressed: bool) -> void:
 	if not enabled:
 		return
 
+	if pressed and _yielding():
+		return
 	if pressed:
 		# 先判斷按鈕（優先於搖桿）
 		for name in _buttons:
@@ -238,7 +250,7 @@ func _in_dpad(pos: Vector2) -> bool:
 	return pos.distance_to(_dpad_center) <= _dpad_half_size() + 14.0
 
 func is_control_position(pos: Vector2) -> bool:
-	if not enabled:
+	if not enabled or _yielding():
 		return false
 	if _in_dpad(pos):
 		return true
@@ -342,7 +354,7 @@ func _fire_button_impl(name: String, pressed: bool) -> void:
 # ════════════════════════════════════════════════════════════
 
 func _on_draw() -> void:
-	if not enabled:
+	if not enabled or _yielding():
 		return
 	_draw_dpad()
 	for name in _buttons:

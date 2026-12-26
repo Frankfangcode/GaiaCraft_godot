@@ -10,6 +10,9 @@ func check(ok: bool, message: String) -> void:
 		failures += 1
 
 func press(action: String) -> void:
+	# 對話剛關掉的 0.3 秒內會擋連按，照真人的節奏等一下
+	while Time.get_ticks_msec() - root.get_node("DialogueManager")._closed_at < 320:
+		await process_frame
 	var event := InputEventAction.new()
 	event.action = action
 	event.pressed = true

@@ -32,6 +32,8 @@ var _qbook_label: Label
 var _follow_ups: Array = []
 var _ai_badge: Label
 var _goal: Label
+var _roomy: Array = []        # 畫面太矮時先收起來的字
+var _small_icons: Array = []  # 畫面太矮時縮小的圖
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -112,7 +114,8 @@ func _build() -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	box.add_child(head)
-	head.add_child(UIKit.tex(PORTRAIT, 44))
+	var face := UIKit.tex(PORTRAIT, 44)
+	head.add_child(face)
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", 0)
@@ -121,7 +124,8 @@ func _build() -> void:
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	title.clip_text = true
 	titles.add_child(title)
-	titles.add_child(UIKit.label(Language.text("問得溫柔，沉在水底的記憶才會浮上來。"), 12, FieldTheme.MUTED))
+	var tagline := UIKit.label(Language.text("問得溫柔，沉在水底的記憶才會浮上來。"), 12, FieldTheme.MUTED)
+	titles.add_child(tagline)
 	var disclosure := HBoxContainer.new()
 	disclosure.add_theme_constant_override("separation", 6)
 	_ai_badge = UIKit.label("", 11, FieldTheme.PAPER, false)
@@ -163,6 +167,11 @@ func _build() -> void:
 	_goal = UIKit.label("", 11, FieldTheme.MUTED)
 	_goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_goal)
+	_roomy = [tagline, _lantern_count, _goal]
+	_small_icons = [face]
+	for t in FieldMemory.TOPICS:
+		_roomy.append(_lantern_icons[t.id].name)
+		_small_icons.append(_lantern_icons[t.id].icon)
 
 	# chat log
 	_scroll = ScrollContainer.new()
@@ -243,7 +252,14 @@ func _layout() -> void:
 	var vp := get_viewport().get_visible_rect().size
 	# 網頁版的 HTML 輸入列蓋在畫面最下方：面板只用它上面的空間
 	var reserve := WebBridge.text_bar_fraction() * vp.y + 6.0 if WebBridge.is_web() and not _qbook_panel.visible else 0.0
-	UIKit.fit_center(_panel, Vector2(vp.x, vp.y - reserve), Vector2(620, 860))
+	# 橫式手機很矮：收起裝飾文字、縮小燈，把高度留給阿公的話
+	var short := vp.x > vp.y and vp.y - reserve < 460.0 * UIKit.scale()
+	for node: Control in _roomy:
+		node.visible = not short
+	for i in _small_icons.size():
+		var icon_size := (44.0 if i == 0 else 34.0) * UIKit.scale() * (0.55 if short else 1.0)
+		_small_icons[i].custom_minimum_size = Vector2(icon_size, icon_size)
+	UIKit.fit_center(_panel, Vector2(vp.x, vp.y - reserve), Vector2(1200 if short else 620, 860))
 	_toast.size = Vector2(minf(420.0 * UIKit.scale(), vp.x - 40.0), 0)
 	_toast.position = Vector2((vp.x - _toast.size.x) * 0.5, _panel.position.y + 120 * UIKit.scale())
 	UIKit.fit_center(_qbook_panel, vp, Vector2(460, 520))
@@ -452,7 +468,7 @@ func apply_reply(data: Dictionary) -> void:
 		_add_bubble(true, reply, true, "help")
 		Journey.add_turn("grandpa", reply)
 		if not reply.contains("1925"):
-			_add_bubble(true, FieldMemory.HELP_TEXT, true, "help")
+			_add_bubble(true, Language.text(FieldMemory.HELP_TEXT), true, "help")
 		_follow_ups = []
 		_refresh_chips()
 		return
@@ -473,7 +489,7 @@ func apply_reply(data: Dictionary) -> void:
 			await get_tree().create_timer(1.0, true).timeout
 			if not is_open:
 				return
-			_add_bubble(true, Language.text("（你問得好溫柔，阿公想起叔叔的原話——）") + "\n「" + quote + "」", true, "quote")
+			_add_bubble(true, Language.text("（你問得好溫柔，阿公想起叔叔的原話——）") + "\n「" + Language.text(quote) + "」", true, "quote")
 			_refresh_lanterns()
 	if kindness == "rude":
 		_show_toast(Language.text("阿公有點難過……說好話，換個溫柔的方式問問看。"), Color("8e3b2e"))
@@ -494,7 +510,7 @@ func apply_reply(data: Dictionary) -> void:
 		await get_tree().create_timer(1.6, true).timeout
 		if not is_open:
 			return
-		_add_bubble(true, "六盞燈都亮了。阿安，你知道嗎？這些故事沉在水底那麼久，今天全被你問上來了。阿公要把它們交給你，你幫阿公記著，好不好？")
+		_add_bubble(true, Language.text("六盞燈都亮了。阿安，你知道嗎？這些故事沉在水底那麼久，今天全被你問上來了。阿公要把它們交給你，你幫阿公記著，好不好？"))
 		Journey.add_turn("grandpa", "六盞燈都亮了。這些故事今天全被你問上來了。")
 
 func _celebrate(topic: String) -> void:

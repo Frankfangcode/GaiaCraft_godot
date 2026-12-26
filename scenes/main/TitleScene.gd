@@ -110,6 +110,25 @@ func _build_start_menu() -> void:
 	_confirm.get_ok_button().text = "重新開始"
 	_confirm.get_cancel_button().text = "保留存檔"
 	_confirm.dialog_autowrap = true
+	_confirm.title = "開始新旅程"
+	var paper := FieldTheme.panel(false, 16)
+	paper.shadow_size = 0
+	paper.set_corner_radius_all(0)
+	_confirm.add_theme_stylebox_override("panel", paper)
+	_confirm.add_theme_color_override("title_color", FieldTheme.PAPER)
+	var border := FieldTheme.panel(true, 0)
+	border.expand_margin_top = 34
+	border.shadow_size = 0
+	_confirm.add_theme_stylebox_override("embedded_border", border)
+	_confirm.add_theme_stylebox_override("embedded_unfocused_border", border)
+	_confirm.get_label().add_theme_color_override("font_color", FieldTheme.INK)
+	for button: Button in [_confirm.get_ok_button(), _confirm.get_cancel_button()]:
+		var skin := UIKit.button("", button == _confirm.get_ok_button(), 14)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			button.add_theme_stylebox_override(state, skin.get_theme_stylebox(state))
+		for tint in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			button.add_theme_color_override(tint, skin.get_theme_color(tint))
+		skin.free()
 
 func _ask_new_game() -> void:
 	if _started:

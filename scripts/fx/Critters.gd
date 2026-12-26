@@ -206,7 +206,8 @@ func _step_ghost(delta: float, night: float) -> void:
 			want = _player.global_position + Vector2(-300.0, -6.0)
 		_ghost.pos = _ghost.pos.lerp(want, delta * 0.9)
 		if _ghost.a > 0.6 and SaveGame.session_active and not QuestManager.flag("stamp_green_fire") \
-				and not DialogueManager.is_active and not SceneChanger.is_transitioning and not Finale.playing and not get_tree().paused:
+				and not DialogueManager.is_active and not SceneChanger.is_transitioning and not Finale.playing and not get_tree().paused \
+				and not (is_instance_valid(_player.get("navigator")) and _player.navigator.active):
 			Passport.award("green_fire")
 			DialogueManager.say("（遠遠的，有一點綠色的光跟在後面。）\n長輩說：綠色的火是鬼火，紅色的火是土地公火，是好的。\n以前晚上的北宜公路沒有路燈，綠色的火會跟在車子後面跑，遇到對向來車又折回去。\n不是螢火蟲——到底是什麼，長輩自己也說不準。")
 

@@ -106,7 +106,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _toggle() -> void:
-	if SceneChanger.is_transitioning:
+	if SceneChanger.is_transitioning or (DialogueManager.is_active and not is_open):
 		return
 	GameFeel.play_cue("open")
 	is_open = not is_open

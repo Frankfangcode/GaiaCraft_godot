@@ -39,6 +39,11 @@ const HELP_TEXT := "阿安，阿公很擔心你。你說的話很重要——請
 const RUDE_WORDS := ["笨", "白痴", "白癡", "閉嘴", "無聊", "爛", "滾", "廢話", "老頭", "去死", "智障", "快點講", "煩死", "stupid", "shut up", "boring", "idiot"]
 const WARM_WORDS := ["請", "謝謝", "感謝", "辛苦", "阿公好", "您", "麻煩", "拜託", "好想聽", "thank", "please"]
 
+## 靜態函式拿不到 autoload 的名字，從場景樹找（測試直接載入這支時也能用）
+static func _t(source: String) -> String:
+	var language = Engine.get_main_loop().root.get_node_or_null("/root/Language")
+	return language.text(source) if language else source
+
 static func topic(id: String) -> Dictionary:
 	for t in TOPICS:
 		if t.id == id:
@@ -68,10 +73,10 @@ static func kindness_of(message: String) -> String:
 ## 連不上 AI 時的備援：用關鍵字找最接近的記憶燈，回傳和伺服器相同的格式。
 static func offline_reply(message: String, lit: Array) -> Dictionary:
 	if is_concern(message):
-		return {"reply": HELP_TEXT, "topic": "none", "told_story": false, "kindness": "neutral", "unanswered_question": "", "concern": "self_harm", "offline": true}
+		return {"reply": _t(HELP_TEXT), "topic": "none", "told_story": false, "kindness": "neutral", "unanswered_question": "", "concern": "self_harm", "offline": true}
 	var kindness := kindness_of(message)
 	if kindness == "rude":
-		return {"reply": "阿安，你這樣講，阿公聽了心裡揪一下。慢慢問，阿公慢慢想，好嗎？", "topic": "none", "told_story": false, "kindness": "rude", "unanswered_question": "", "offline": true}
+		return {"reply": _t("阿安，你這樣講，阿公聽了心裡揪一下。慢慢問，阿公慢慢想，好嗎？"), "topic": "none", "told_story": false, "kindness": "rude", "unanswered_question": "", "offline": true}
 	var best := {}
 	var best_score := 0
 	for t in TOPICS:
@@ -79,6 +84,8 @@ static func offline_reply(message: String, lit: Array) -> Dictionary:
 		for k in t.keys:
 			if message.contains(k):
 				score += 1
+		if message.strip_edges() in [str(t.hint), _t(t.hint)]:
+			score += 100
 		if score > best_score:
 			best_score = score
 			best = t
@@ -88,9 +95,9 @@ static func offline_reply(message: String, lit: Array) -> Dictionary:
 			if not lit.has(t.id):
 				next = t
 				break
-		var tip := "要不要問阿公：「%s」" % next.hint if not next.is_empty() else "六盞燈都亮了，阿公很開心。"
-		return {"reply": "阿公的耳朵今天有點不好，聽不太清楚……%s" % tip, "topic": "none", "told_story": false, "kindness": kindness, "unanswered_question": "", "offline": true}
-	var reply: String = best.offline
+		var tip := _t("要不要問阿公：「%s」" % next.hint) if not next.is_empty() else _t("六盞燈都亮了，阿公很開心。")
+		return {"reply": _t("阿公的耳朵今天有點不好，聽不太清楚……") + tip, "topic": "none", "told_story": false, "kindness": kindness, "unanswered_question": "", "offline": true}
+	var reply: String = _t(best.offline)
 	if kindness == "warm":
-		reply = "你這麼有禮貌，阿公聽了真歡喜。" + reply
+		reply = _t("你這麼有禮貌，阿公聽了真歡喜。") + reply
 	return {"reply": reply, "topic": best.id, "told_story": true, "kindness": kindness, "unanswered_question": "", "offline": true}

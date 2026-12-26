@@ -26,6 +26,8 @@ var _full_text := ""
 var _shown := 0.0
 var _typing := false
 var _speaker: Label
+const REOPEN_GUARD_MS := 300
+var _closed_at := -REOPEN_GUARD_MS
 var _speaker_name := ""
 var _pages: Array[String] = []
 var _portrait: Texture2D
@@ -188,10 +190,14 @@ func _paginate(text: String) -> void:
 		var candidate := page + ch
 		if not page.is_empty() and _text_height(candidate, metrics.text_width, _text_size()) > metrics.text_budget:
 			# Prefer a word/sentence boundary; preserve the exact unread text.
+			# 先找句子結束的地方；真的沒有，才在空格斷開
 			var split := page.length()
-			for i in range(page.length() - 1, int(page.length() * 0.45), -1):
-				if page[i] in " \n。！？；.!?;":
-					split = i + 1
+			for stops in ["\n。！？；.!?;", " "]:
+				for i in range(page.length() - 1, int(page.length() * 0.45), -1):
+					if page[i] in stops:
+						split = i + 1
+						break
+				if split < page.length():
 					break
 			_pages.append(page.left(split))
 			page = page.substr(split) + ch
@@ -222,12 +228,22 @@ func _layout(image: Texture2D, choice_count: int) -> void:
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_choice_scroll.position = Vector2(18, body_h + 20.0)
 	_choice_scroll.size = Vector2(metrics.width - 36.0, choice_h)
-	_speaker.custom_minimum_size.x = 0
-	_speaker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_speaker.size = Vector2(minf(metrics.width - 36.0, _speaker.get_theme_font("font").get_string_size(_speaker.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 16.0), 0)
-	_speaker.position.y = -_speaker.get_minimum_size().y + 7.0
+	_fit_speaker(metrics.width - 36.0)
 	_layout_size = get_viewport().get_visible_rect().size
 	_layout_scale = _ui_scale()
+
+## 名牌照「現在這個名字」重量一次大小。
+## Label 換行時會拿上一個名字的寬度來算高度：前一個人叫「阿公」，下一個名字很長，
+## 就會被當成好幾行，牌子變得很高、蓋住第一行字。所以先不換行，放不下才換行。
+func _fit_speaker(max_width: float) -> void:
+	_speaker.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var fitted := _speaker.get_minimum_size()
+	if fitted.x > max_width:
+		_speaker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_speaker.size.x = max_width
+		fitted = Vector2(max_width, _speaker.get_minimum_size().y)
+	_speaker.size = fitted
+	_speaker.position.y = -fitted.y + 7.0
 
 func _reflow() -> void:
 	# Keep the current page and all unread text, including intentional whitespace.
@@ -246,6 +262,8 @@ func _reflow() -> void:
 
 func _touch_reserved_height() -> float:
 	var tc := get_node_or_null("/root/TouchControls")
+	if tc and tc.has_method("yields_to_dialogue") and tc.yields_to_dialogue():
+		return 0.0
 	if tc and tc.has_method("get_bottom_reserved_height"):
 		return tc.get_bottom_reserved_height()
 	return 0.0
@@ -293,7 +311,7 @@ func _display_page(text: String, image: Texture2D) -> void:
 	_speaker.text = Language.text(_speaker_name if not _speaker_name.is_empty() else "旅途筆記")
 	_speaker.visible = _page_has_speaker
 	_full_text = text
-	_label.text = text.strip_edges(false, true)
+	_label.text = text.strip_edges(false, true).lstrip("\n")
 	_layout(image, _pending_options.size() if _pages.is_empty() else 0)
 	_label.visible_characters = 0
 	_shown = 0.0
@@ -371,6 +389,8 @@ func _set_choice_index(i: int) -> void:
 		_ensure_choice_visible.call_deferred(_choice_buttons[_choice_index])
 
 func _ensure_choice_visible(button) -> void:
+	# 選項剛建好時還沒排版，等一格再捲，不然會停在最底下
+	await get_tree().process_frame
 	# A fast tap may have confirmed and removed these buttons before layout settles.
 	if is_instance_valid(button) and _choice_scroll.is_ancestor_of(button):
 		_choice_scroll.ensure_control_visible(button)
@@ -407,6 +427,7 @@ func _close() -> void:
 		return
 	_panel.visible = false
 	is_active = false
+	_closed_at = Time.get_ticks_msec()
 	dialogue_ended.emit()
 
 ## Godot routes mouse clicks and emulated touch clicks through the panel GUI.
@@ -459,6 +480,9 @@ func _finish_typing() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_active:
+		# 剛關掉的那一瞬間還在連按：吃掉，不然會立刻重開同一段對話
+		if event.is_action_pressed("interact") and Time.get_ticks_msec() - _closed_at < REOPEN_GUARD_MS:
+			get_viewport().set_input_as_handled()
 		return
 	if _choosing and not _typing:
 		if event.is_action_pressed("ui_up"):
@@ -474,8 +498,8 @@ func _input(event: InputEvent) -> void:
 	if not event.is_action_pressed("interact"):
 		return
 	get_viewport().set_input_as_handled()
+	AdventureGuide.dialogue_tapped()
 	if _typing:
-		AdventureGuide.dialogue_tapped()
 		_finish_typing()
 		return
 	if _choosing:

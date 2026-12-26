@@ -25,7 +25,7 @@ func _ready() -> void:
 	InventoryManager.changed.connect(refresh)
 
 func tutorial_step() -> int:
-	if QuestManager.flag("tutorial_done"):
+	if QuestManager.flag("tutorial_done") or QuestManager.flag("coco_rescued"):
 		return 3
 	if QuestManager.flag("tutorial_talked"):
 		return 2
@@ -100,9 +100,9 @@ func resolve() -> Dictionary:
 		return _step("帶故事回家", "返回岸上，把鐵茶罐交給阿公", "TeleportToSurface")
 	match tutorial_step():
 		0:
-			return _step("和 Coco 一起出發 · 1/3", "點前方的金色圓圈，試著走到 Coco 身邊", "", coco_marker())
+			return _step("和 Coco 一起出發 · 1/3", "點前方的金色圓圈，試著走到 Coco 身邊" if TouchControls.enabled else "用方向鍵走到金色圓圈，或直接點它", "", coco_marker())
 		1, 2:
-			return _step("和 Coco 一起出發 · 2/3", "直接點 Coco，聽聽牠想說什麼", "Coco")
+			return _step("和 Coco 一起出發 · 2/3", "直接點 Coco，聽聽牠想說什麼" if TouchControls.enabled else "靠近 Coco 按 Z，或直接點牠", "Coco")
 	if not InventoryManager.has_item("Turtle_Blessing") and not QuestManager.flag("coco_rescued"):
 		return _step("幫幫 Coco", "點 Coco，幫牠移開腳邊的罐子", "Coco")
 	# 2026 參賽版主線：記憶燈 → 巡守任務 → 巡守相機 → 水底寮的約定
@@ -135,10 +135,10 @@ func resolve() -> Dictionary:
 			candidates.sort_custom(func(a, b): return player.global_position.distance_squared_to(a.global_position) < player.global_position.distance_squared_to(b.global_position))
 			path = str(scene.get_path_to(candidates[0]))
 		return _step(QuestManager.quest_title, QuestManager.objective, path)
-	if Journey.camera_given and Journey.photos.is_empty():
-		return _step("巡守相機", "找阿公，選「巡守相機」，拍一張你身邊的生物", "Grandpa")
 	if Journey.letter_unlocked() and Journey.letter.is_empty():
 		return _step("水底寮的約定", "找阿公，選「寫下我們的約定」", "Grandpa")
+	if Journey.camera_given and Journey.photos.is_empty() and Journey.letter.is_empty():
+		return _step("巡守相機", "找阿公，選「巡守相機」，拍一張你身邊的生物", "Grandpa")
 	if QuestManager.stage == 0:
 		return _step("守護永安", "找阿公，領取巡守隊的任務", "Grandpa")
 	if Journey.lit_count() < 6:

@@ -22,7 +22,7 @@ var _root: Control
 var _sky: Control
 var _panel: PanelContainer
 var _content: VBoxContainer
-var _footer: HBoxContainer
+var _footer: HFlowContainer
 var _line: LineEdit
 var _step := ""
 var _fly_token := 0
@@ -105,9 +105,10 @@ func _build() -> void:
 	_content.add_theme_constant_override("separation", 10)
 	scroll.add_child(_content)
 	# 按鈕固定在信紙下緣，不會被長信擠出畫面
-	_footer = HBoxContainer.new()
-	_footer.alignment = BoxContainer.ALIGNMENT_CENTER
-	_footer.add_theme_constant_override("separation", 8)
+	_footer = HFlowContainer.new()               # 英文按鈕比較長，放不下就換行，不要把信紙撐寬
+	_footer.alignment = FlowContainer.ALIGNMENT_CENTER
+	_footer.add_theme_constant_override("h_separation", 8)
+	_footer.add_theme_constant_override("v_separation", 6)
 	frame.add_child(_footer)
 	_layout()
 
@@ -179,7 +180,7 @@ func submit(raw: String) -> void:
 	if FieldMemory.is_concern(promise):
 		# 求救訊息不寫成約定，直接給求助資訊
 		WebBridge.hide_text_bar()
-		_show_letter({"title": "阿公很擔心你", "text": FieldMemory.HELP_TEXT, "ok": false, "concern": "self_harm"}, false)
+		_show_letter({"title": Language.text("阿公很擔心你"), "text": Language.text(FieldMemory.HELP_TEXT), "ok": false, "concern": "self_harm"}, false)
 		return
 	_step = "writing"
 	busy = true
@@ -217,32 +218,35 @@ func submit(raw: String) -> void:
 	_show_letter(letter, true)
 
 ## 連不上 AI 時，用旅程紀錄組一封信（不產生新的事實）
+static func _sep() -> String:
+	return ", " if Language.locale == "en" else "、"
+
 static func offline_letter(promise: String) -> Dictionary:
 	var parts := PackedStringArray()
-	parts.append("阿安：")
+	parts.append(Language.text("阿安："))
 	if QuestManager.stage >= 7:
-		parts.append("今天你替阿公跑完了巡守隊的工作，臂章戴起來真好看。")
+		parts.append(Language.text("今天你替阿公跑完了巡守隊的工作，臂章戴起來真好看。"))
 	elif QuestManager.flag("slider_reported"):
-		parts.append("今天你替阿公巡守，看到紅耳龜沒有抓，是拍照、記下來。")
+		parts.append(Language.text("今天你替阿公巡守，看到紅耳龜沒有抓，是拍照、記下來。"))
 	elif QuestManager.stage >= 1:
-		parts.append("今天你替阿公跑了一段巡守的路。")
+		parts.append(Language.text("今天你替阿公跑了一段巡守的路。"))
 	else:
-		parts.append("今天你陪阿公坐了一下午。")
+		parts.append(Language.text("今天你陪阿公坐了一下午。"))
 	var traps := QuestManager.count("traps_removed")
 	if traps > 0:
-		parts.append("你拆掉了 %d 個捕獸籠，山上的食蛇龜會謝謝你。" % traps)
+		parts.append(Language.text("你拆掉了 %d 個捕獸籠，山上的食蛇龜會謝謝你。" % traps))
 	var lit := Journey.lit_ids().map(func(id): return FieldMemory.topic(id).get("lantern", ""))
 	if not lit.is_empty():
-		parts.append("你問得溫柔，阿公想起了「%s」的故事。" % "、".join(PackedStringArray(lit)))
+		parts.append(Language.text("你問得溫柔，阿公想起了「%s」的故事。" % _sep().join(PackedStringArray(lit))))
 	var names := Journey.photo_names()
 	if not names.is_empty():
-		parts.append("你在自己住的地方拍了%s，只拍照、沒有帶走，這就是巡守隊。" % "、".join(PackedStringArray(names.slice(0, 3))))
+		parts.append(Language.text("你在自己住的地方拍了%s，只拍照、沒有帶走，這就是巡守隊。" % _sep().join(PackedStringArray(names.slice(0, 3)))))
 	if not Journey.questions.is_empty():
-		parts.append("你問的問題，阿公答不出來，年輕人下次回永安，會帶去問庄裡的叔叔。")
-	parts.append("你說要「%s」。阿公記住了，你也要記住。" % promise)
-	parts.append("水底寮沉在水下，可是有人記得，它就不會不見。")
-	parts.append("阿公")
-	return {"title": "水底寮的約定", "text": "\n".join(parts), "echo": promise, "ok": true, "offline": true}
+		parts.append(Language.text("你問的問題，阿公答不出來，年輕人下次回永安，會帶去問庄裡的叔叔。"))
+	parts.append(Language.text("你說要「%s」。阿公記住了，你也要記住。" % promise))
+	parts.append(Language.text("水底寮沉在水下，可是有人記得，它就不會不見。"))
+	parts.append(Language.text("阿公"))
+	return {"title": Language.text("水底寮的約定"), "text": "\n".join(parts), "echo": promise, "ok": true, "offline": true}
 
 # ---------------- step 3: 信 ----------------
 func _show_letter(letter: Dictionary, fresh: bool) -> void:
@@ -263,7 +267,7 @@ func _show_letter(letter: Dictionary, fresh: bool) -> void:
 		typing.tween_property(body, "visible_ratio", 1.0, clampf(body.text.length() / 26.0, 2.0, 9.0))
 	if str(letter.get("concern", "none")) != "none":
 		if not str(letter.get("text", "")).contains("1925"):
-			_content.add_child(UIKit.label(FieldMemory.HELP_TEXT, 14, Color("6b2416")))
+			_content.add_child(UIKit.label(Language.text(FieldMemory.HELP_TEXT), 14, Color("6b2416")))
 		var back_help := UIKit.button(Language.text("回到永安"), true)
 		back_help.pressed.connect(close)
 		_footer.add_child(back_help)
@@ -306,10 +310,7 @@ func _show_letter(letter: Dictionary, fresh: bool) -> void:
 			if is_instance_valid(save):
 				save.disabled = false)
 	var rewrite := UIKit.button(Language.text("重新約定"), false)
-	rewrite.pressed.connect(func():
-		Journey.letter = {}
-		Journey.save()
-		_show_promise())
+	rewrite.pressed.connect(_show_promise)      # 新的信寫好之前，舊的信留著
 	buttons.add_child(rewrite)
 	var back := UIKit.button(Language.text("回到永安"), true)
 	back.pressed.connect(close)
